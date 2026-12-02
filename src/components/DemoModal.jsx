@@ -51,7 +51,7 @@ export default function DemoModal({ isOpen, onClose }) {
           </div>
           <div>
             <h3 className="demo-modal-title" id="demo-modal-heading">Try Gyan VaniAi Live Demo</h3>
-            <span className="demo-url-badge">connect.gyanvaniai.online</span>
+            <span className="demo-url-badge">connect.gyanvaniai.com</span>
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export default function DemoModal({ isOpen, onClose }) {
             )}
             {agreed ? (
               <a
-                href="https://connect.gyanvaniai.online/"
+                href="https://connect.gyanvaniai.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary demo-launch-btn"

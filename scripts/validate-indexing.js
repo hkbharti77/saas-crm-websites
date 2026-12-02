@@ -340,7 +340,7 @@ function runAudit() {
       // Check if external link points to old domain or non-canonical
       if (rawHref.startsWith('http://') || rawHref.startsWith('https://')) {
         for (const oldDomain of OLD_DOMAINS) {
-          if (rawHref.includes(`://${oldDomain}`) && !rawHref.includes('connect.gyanvaniai.online') && !rawHref.includes('api.gyanvaniai.online')) {
+          if (rawHref.includes(`://${oldDomain}`) && !rawHref.includes('connect.gyanvaniai.com') && !rawHref.includes('api.gyanvaniai.online')) {
             report.warnings.push({
               type: 'OUTDATED_DOMAIN_LINK',
               sourceRoute: route,

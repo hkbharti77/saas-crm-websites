@@ -15,7 +15,7 @@ export const LEGAL_META = {
   operatingModel: 'Remote-First / Virtual Operations (India)',
   correspondenceMode:
     'Electronic correspondence via contact@gyanvaniai.com (no walk-in physical office)',
-  demoPortalUrl: 'https://connect.gyanvaniai.online/',
+  demoPortalUrl: 'https://connect.gyanvaniai.com/',
   grievanceOfficer: {
     name: 'Himanshu Bharti',
     designation: 'Lead Privacy Compliance Officer & Grievance Redressal Officer',
@@ -454,8 +454,8 @@ export const TERMS_SECTIONS = [
     number: '05',
     title: 'Live Demo Platform & 7-Day Retention',
     shortTitle: 'Live Demo & 7-Day Purge',
-    summary: 'Non-production rules for connect.gyanvaniai.online, 7-day automatic purge, and prohibition on uploading live customer PII into public sandboxes.',
-    keywords: ['demo', 'sandbox', '7 days', 'trial', 'evaluation', 'connect.gyanvaniai.online', 'purge'],
+    summary: 'Non-production rules for connect.gyanvaniai.com, 7-day automatic purge, and prohibition on uploading live customer PII into public sandboxes.',
+    keywords: ['demo', 'sandbox', '7 days', 'trial', 'evaluation', 'connect.gyanvaniai.com', 'purge'],
   },
   {
     id: 'suspension-export',
