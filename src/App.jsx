@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback, Suspense, lazy, Component } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -124,11 +124,13 @@ function App() {
     }
   };
   const location = useLocation();
+  const navigate = useNavigate();
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isLiveDemoOpen, setIsLiveDemoOpen] = useState(false);
   const [modalPrefill, setModalPrefill] = useState('');
   const [modalInquiryType, setModalInquiryType] = useState('');
   const hasTriggeredRef = useRef({});
+  const lastUrlTriggerRef = useRef('');
 
   // DPDP Act 2023 / GDPR Gating: Only mount Vercel Analytics if affirmative consent is present
   const [hasAnalyticsConsent, setHasAnalyticsConsent] = useState(() => {
@@ -166,18 +168,71 @@ function App() {
     }
   }, []);
 
-  // Scroll to hash target when present
+  // Handle /#contact popup-only mode on the landing page, plus smooth hash scrolling for other section anchors
   useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace('#', '');
-      const element = document.getElementById(targetId);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
+    const isContactHashOnHome = location.pathname === '/' && location.hash === '#contact';
+    const triggerKey = `${location.key}|${location.pathname}|${location.search}|${location.hash}`;
+    const alreadyHandledTrigger = lastUrlTriggerRef.current === triggerKey;
+
+    if (isContactHashOnHome) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (!alreadyHandledTrigger) {
+        hasTriggeredRef.current['/'] = true;
+        import('./components/ContactModal').catch(() => {});
+        const modalTimer = setTimeout(() => {
+          lastUrlTriggerRef.current = triggerKey;
+          setIsDemoModalOpen(true);
+        }, 0);
+        return () => clearTimeout(modalTimer);
       }
+      return undefined;
     }
-  }, [location.pathname, location.hash]);
+
+    const targetId = location.hash ? location.hash.replace('#', '') : '';
+    if (!targetId) return undefined;
+
+    let cancelled = false;
+    let pollTimer = null;
+    let observer = null;
+
+    const scrollToTarget = () => {
+      if (cancelled) return false;
+      const element = document.getElementById(targetId);
+      if (!element) return false;
+      setTimeout(() => {
+        if (!cancelled) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+      return true;
+    };
+
+    if (!scrollToTarget()) {
+      const startedAt = Date.now();
+      const tryResolve = () => {
+        if (cancelled) return;
+        if (scrollToTarget()) {
+          if (observer) observer.disconnect();
+          if (pollTimer) clearInterval(pollTimer);
+          return;
+        }
+        if (Date.now() - startedAt > 4000) {
+          if (observer) observer.disconnect();
+          if (pollTimer) clearInterval(pollTimer);
+        }
+      };
+
+      observer = new MutationObserver(tryResolve);
+      observer.observe(document.body, { childList: true, subtree: true });
+      pollTimer = setInterval(tryResolve, 60);
+    }
+
+    return () => {
+      cancelled = true;
+      if (observer) observer.disconnect();
+      if (pollTimer) clearInterval(pollTimer);
+    };
+  }, [location.key, location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     AOS.init({
@@ -265,7 +320,7 @@ function App() {
     : pageTransitionVariants;
 
   const handleRouteExitComplete = useCallback(() => {
-    if (!window.location.hash) {
+    if (!window.location.hash || window.location.hash === '#contact') {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, []);
@@ -377,6 +432,11 @@ function App() {
                 setIsDemoModalOpen(false);
                 setModalPrefill('');
                 setModalInquiryType('');
+                lastUrlTriggerRef.current = '';
+                if (location.pathname === '/' && location.hash === '#contact') {
+                  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                  navigate('/', { replace: true });
+                }
               }}
               prefillMessage={modalPrefill}
               prefillInquiryType={modalInquiryType}

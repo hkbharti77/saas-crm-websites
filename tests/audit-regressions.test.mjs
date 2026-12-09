@@ -776,6 +776,13 @@ test('Client-side legal PDF exporter generates valid multi-page PDF 1.4 binaries
   }
 });
 
+test('/#contact opens ContactModal popup only over the default landing page and restores / on close', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8');
+  assert.ok(appSrc.includes("location.hash === '#contact'"), 'App.jsx must handle /#contact hash');
+  assert.ok(appSrc.includes('setIsDemoModalOpen(true)'), 'App.jsx must open ContactModal for /#contact');
+  assert.ok(appSrc.includes("navigate('/', { replace: true })"), 'App.jsx must return cleanly to default landing page / on modal close');
+});
+
 
 
 
