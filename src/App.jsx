@@ -59,6 +59,7 @@ const DemoModal = lazy(() => import('./components/DemoModal'));
 // Lazy: pulls react-phone-number-input (~210KB) — only loaded when the modal is actually opened
 const ContactModal = lazy(() => import('./components/ContactModal'));
 import MobileStickyCTA from './components/MobileStickyCTA';
+import WhatsappBotWidget from './components/WhatsappBotWidget';
 
 class ChunkErrorBoundary extends Component {
   constructor(props) {
@@ -452,6 +453,7 @@ function App() {
           </Suspense>
         )}
         <MobileStickyCTA />
+        <WhatsappBotWidget />
         <Analytics beforeSend={handleVercelBeforeSend} />
         {hasAnalyticsConsent && <SpeedInsights />}
       </div>

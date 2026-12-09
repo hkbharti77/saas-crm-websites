@@ -14,7 +14,7 @@ const ContactSection = lazyWithRetry(() => import('../components/ContactSection'
 import SeoHead from '../components/SeoHead';
 import { ScrollReveal } from '../components/transitions/ScrollReveal';
 import { defaultFaqs } from '../data/faqs';
-import { faqSchema } from '../utils/schemas';
+import { faqSchema, localBusinessSchema } from '../utils/schemas';
 import { fetchLandingPageData } from '../services/landingPageService';
 
 // CSS Layout Containment specs for below-the-fold lazy sections (CLS Elimination: 0.281 -> 0.000)
@@ -245,11 +245,11 @@ export default function Home() {
         description={seo.description || "Autonomous AI CRM platform with official Meta WhatsApp Coexistence, sub-300ms RAG, and Voice AI calling. SaaS plans from ₹1,999 / $19 & custom sprints."}
         canonical={seo.canonical || "https://www.gyanvaniai.com/"}
         image={seo.image || "https://www.gyanvaniai.com/hero_dashboard.webp"}
-        keywords={seo.keywords || "Autonomous AI CRM, Revenue Operations, WhatsApp CRM, AI Lead Qualification, Sales Automation"}
+        keywords={seo.keywords || "Autonomous AI CRM, Revenue Operations, WhatsApp CRM, AI Lead Qualification, Sales Automation, Website Development with WhatsApp Booking Bihar, WhatsApp Appointment Automation Patna, Custom Software & Mobile App Development Bihar"}
         robots={seo.robots}
         aeoQuestion={seo.aeoQuestion || "What is Gyan VaniAi AI CRM Platform?"}
         aeoAnswer={seo.aeoAnswer || "Gyan VaniAi is an Enterprise AI CRM platform with official Meta WhatsApp Coexistence support, sub-300ms RAG chatbots, conversational voice agents, and end-to-end sales automation."}
-        schema={faqSchema(sections.faq?.items || defaultFaqs)}
+        schema={[localBusinessSchema, faqSchema(sections.faq?.items || defaultFaqs)]}
       />
 
       {/* Semantic AEO Entity Schema & Machine Context for AI Answer Engines */}

@@ -44,6 +44,8 @@
     },
     "globalCoverage": [
       "India",
+      "India - Bihar (Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Arrah)",
+      "India - Delhi NCR (Noida)",
       "North America",
       "Europe",
       "Middle East (GCC & MENA)",
@@ -140,6 +142,42 @@
         "Transparent zero-markup cost comparison",
         "Instant monthly ROI projections for revenue teams",
         "Multi-category messaging simulation"
+      ]
+    },
+    {
+      "id": "website-whatsapp-booking-bihar",
+      "name": "Website Development with WhatsApp Booking & Appointment Integration (Bihar & India)",
+      "url": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar",
+      "description": "Custom SEO/GEO-optimized business websites built with automated WhatsApp booking & appointment scheduling, slot reminders, UPI checkout links, custom software, and mobile apps across Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, and all of Bihar.",
+      "keyBenefits": [
+        "Instant WhatsApp booking confirmation & calendar sync",
+        "Automated appointment reminders & follow-ups",
+        "Built for Bihar clinics, salons, coaching centers, hotels & businesses",
+        "Custom CRM, software & mobile app integration with 100% IP ownership"
+      ]
+    },
+    {
+      "id": "custom-web-development",
+      "name": "Custom Web Application & Booking Portal Development",
+      "url": "https://www.gyanvaniai.com/services/web-development",
+      "description": "Fast React & Next.js websites, appointment portals, and SaaS dashboards integrated with WhatsApp Business API and CRM backends.",
+      "keyBenefits": [
+        "Sub-second page load speeds & Core Web Vitals optimization",
+        "Direct WhatsApp booking & lead capture workflows",
+        "Structured Schema.org SEO & AI Search (GEO/AEO) architecture",
+        "100% IP and source code ownership"
+      ]
+    },
+    {
+      "id": "custom-mobile-app-development",
+      "name": "Custom Android & iOS Mobile App Development",
+      "url": "https://www.gyanvaniai.com/services/mobile-app-development",
+      "description": "React Native and Flutter mobile applications integrated with WhatsApp alerts, offline sync, booking modules, and custom CRM/ERP backends.",
+      "keyBenefits": [
+        "Single codebase for Android & iOS with native performance",
+        "WhatsApp order & appointment notification hooks",
+        "Offline-first local sync for field teams",
+        "Full Google Play & Apple App Store release support"
       ]
     }
   ],
@@ -317,6 +355,14 @@
     {
       "q": "What is Model Context Protocol (MCP) in Gyan VaniAi?",
       "a": "Gyan VaniAi implements Model Context Protocol (MCP) to standardize how AI agents securely discover and invoke internal CRM tools, database queries, and external APIs with granular permission enforcement."
+    },
+    {
+      "q": "Does Gyan VaniAi build websites integrated with WhatsApp booking and appointments in Bihar?",
+      "a": "Yes. Registered in Bihar (Simri Bakhtiarpur) and serving Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, and all Bihar districts, Gyan VaniAi builds SEO-optimized websites with automated WhatsApp booking and appointment confirmation workflows at https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar."
+    },
+    {
+      "q": "Can Gyan VaniAi develop custom software, WhatsApp automation, and Android/iOS mobile apps in Bihar?",
+      "a": "Yes. Gyan VaniAi engineers custom business software, CRM/ERP systems, Meta WhatsApp automation, and React Native / Flutter mobile apps for startups, healthcare clinics, coaching institutes, hotels, and enterprises across Bihar, India, and worldwide with 100% IP ownership."
     }
   ]
 }

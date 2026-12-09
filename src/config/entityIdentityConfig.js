@@ -98,5 +98,32 @@ export const CANONICAL_DIRECTORY_BIOS = {
   shortBio:
     'Gyan VaniAi is an enterprise AI CRM and software engineering platform offering native Meta Tech Provider WhatsApp Coexistence, sub-300ms RAG assistants, sub-600ms full-duplex Voice AI calling agents, and fixed-timeline Transparent Engineering Partnerships with 100% IP ownership.',
   directoryBoilerplate:
-    'Gyan VaniAi (www.gyanvaniai.com) builds autonomous AI CRM platforms and production AI engineering systems for growth-stage and enterprise teams across India and globally. Unlike traditional WhatsApp API tools that disconnect your mobile app, Gyan VaniAi supports official Meta WhatsApp Coexistence with 1-click Embedded Signup, zero markup on Meta conversation rates, sub-300ms tenant-isolated RAG knowledge retrieval, and sub-600ms full-duplex Voice AI calling over WebSockets and SIP. Available as transparent SaaS CRM plans (starting at ₹1,999 / $19 per month) or fixed-timeline Transparent Engineering Partnerships (starting at ₹24,999 / $299 with 100% IP ownership).',
+    'Gyan VaniAi (www.gyanvaniai.com) builds autonomous AI CRM platforms, custom websites with integrated WhatsApp booking & appointment automation, Android/iOS mobile applications, and production AI engineering systems for growth-stage and enterprise teams across Bihar (Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, Simri Bakhtiarpur), Delhi NCR, India, and globally. Unlike traditional WhatsApp API tools that disconnect your mobile app, Gyan VaniAi supports official Meta WhatsApp Coexistence with 1-click Embedded Signup, zero markup on Meta conversation rates, sub-300ms tenant-isolated RAG knowledge retrieval, and sub-600ms full-duplex Voice AI calling over WebSockets and SIP. Available as transparent SaaS CRM plans (starting at ₹1,999 / $19 per month) or fixed-timeline Transparent Engineering Partnerships (starting at ₹24,999 / $299 with 100% IP ownership).',
+};
+
+export const BIHAR_REGIONAL_COVERAGE = {
+  state: 'Bihar',
+  country: 'India',
+  geoRegion: 'IN-BR',
+  registeredHub: 'Dakbangla Chowk, Simri Bakhtiarpur, Bihar 852127',
+  citiesServed: [
+    'Patna',
+    'Simri Bakhtiarpur',
+    'Saharsa',
+    'Muzaffarpur',
+    'Gaya',
+    'Bhagalpur',
+    'Darbhanga',
+    'Purnia',
+    'Begusarai',
+    'Arrah',
+    'Bihar Sharif',
+    'Katihar',
+  ],
+  coreSolutions: [
+    'Website Development with Integrated WhatsApp Booking & Appointment Scheduling',
+    'Official Meta WhatsApp Business API & Coexistence Automation',
+    'Custom Business Software, CRM, HRMS & ERP Systems',
+    'Cross-Platform Android & iOS Mobile App Development with WhatsApp Alerts',
+  ],
 };

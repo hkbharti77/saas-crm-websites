@@ -71,5 +71,13 @@ export const defaultFaqs = [
   {
     question: 'Can I use your WhatsApp automation without changing my existing phone number?',
     answer: 'Yes, through our WhatsApp Coexistence platform. You keep your existing personal number active on your phone app while our system handles business automation, broadcasts, and team inbox management on the same number simultaneously. This is unique to our Meta Tech Provider certified solution.'
+  },
+  {
+    question: 'Do you build websites with integrated WhatsApp booking and appointment scheduling in Bihar?',
+    answer: 'Yes. With our registered office in Bihar (Dakbangla Chowk, Simri Bakhtiarpur) and teams serving Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, Delhi NCR, and all of India, Gyan VaniAi builds custom high-speed websites integrated directly with WhatsApp booking and appointment workflows—sending instant slot confirmations, automated reminders, Google Calendar sync, and UPI payment links.'
+  },
+  {
+    question: 'Can Gyan VaniAi develop custom software, CRM, and Android/iOS mobile apps with WhatsApp automation for businesses in Bihar?',
+    answer: 'Yes. We engineer tailor-made websites, Android and iOS mobile applications, CRM/ERP software, and official Meta WhatsApp automation platforms for clinics, diagnostic centers, coaching institutes, hotels, real estate teams, retailers, and growing enterprises across Bihar, India, and worldwide with full 100% IP ownership.'
   }
 ];

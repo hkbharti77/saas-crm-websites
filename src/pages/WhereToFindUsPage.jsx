@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { localBusinessSchema } from '../utils/schemas';
 import { 
   Building2, 
   CheckCircle2, 
@@ -42,7 +43,7 @@ export default function WhereToFindUsPage() {
         title="Official Brand Presence & Verified Listings | Where to Find Us | Gyan VaniAi"
         description="Verify official company profiles, office location on Google Maps, social channels, and B2B directories for Gyan VaniAi Technologies."
         canonical="https://www.gyanvaniai.com/resources/where-to-find-us"
-        schema={{
+        schema={[{
           "@context": "https://schema.org",
           "@type": "WebPage",
           "name": "Where to Find Gyan VaniAi - Official Brand Verification",
@@ -60,7 +61,7 @@ export default function WhereToFindUsPage() {
               "https://www.facebook.com/gyanvaniai/"
             ]
           }
-        }}
+        }, localBusinessSchema]}
       />
 
       {/* Hero Section */}
@@ -118,6 +119,15 @@ export default function WhereToFindUsPage() {
                   <a href="https://wa.me/918700620913" target="_blank" rel="noopener noreferrer" className="where-link">+91 87006 20913</a>
                 </strong>
                 <span className="where-nap-note">Live WhatsApp Coexistence demo number</span>
+              </div>
+              <div className="where-nap-item">
+                <span className="where-nap-label">Bihar &amp; All-India Service Reach</span>
+                <strong className="where-nap-val">
+                  <Link to="/services/website-whatsapp-booking-bihar" className="where-link">
+                    Patna, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga &amp; Across Bihar
+                  </Link>
+                </strong>
+                <span className="where-nap-note">Websites with WhatsApp Booking, Automation, Software &amp; Mobile Apps</span>
               </div>
             </div>
           </div>
@@ -252,6 +262,9 @@ export default function WhereToFindUsPage() {
               <Link to="/security" className="where-nav-link">Security & Trust Center</Link>
               <Link to="/pricing" className="where-nav-link">Transparent Pricing</Link>
               <Link to="/services/whatsapp-coexistence" className="where-nav-link">WhatsApp Coexistence</Link>
+              <Link to="/services/website-whatsapp-booking-bihar" className="where-nav-link">Websites &amp; WhatsApp Booking (Bihar)</Link>
+              <Link to="/services/web-development" className="where-nav-link">Web Development</Link>
+              <Link to="/services/mobile-app-development" className="where-nav-link">Mobile App Development</Link>
             </div>
           </div>
         </div>

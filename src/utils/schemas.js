@@ -93,6 +93,23 @@ export const organizationSchema = {
       "name": "India"
     },
     {
+      "@type": "State",
+      "name": "Bihar",
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "India"
+      }
+    },
+    { "@type": "City", "name": "Patna" },
+    { "@type": "City", "name": "Simri Bakhtiarpur" },
+    { "@type": "City", "name": "Saharsa" },
+    { "@type": "City", "name": "Muzaffarpur" },
+    { "@type": "City", "name": "Gaya" },
+    { "@type": "City", "name": "Bhagalpur" },
+    { "@type": "City", "name": "Darbhanga" },
+    { "@type": "City", "name": "Purnia" },
+    { "@type": "City", "name": "Begusarai" },
+    {
       "@type": "Country",
       "name": "United States"
     },
@@ -119,6 +136,8 @@ export const organizationSchema = {
   "spatialCoverage": [
     "Global",
     "India",
+    "Bihar",
+    "Patna, Bihar",
     "North America",
     "Europe",
     "Middle East",
@@ -127,6 +146,9 @@ export const organizationSchema = {
   "knowsAbout": [
     "Artificial Intelligence",
     "CRM Development",
+    "Website Development with WhatsApp Booking Integration",
+    "WhatsApp Appointment Scheduling & Reminder Automation",
+    "Custom Software & Mobile App Development (Bihar & India)",
     "WhatsApp Business API",
     "WhatsApp Coexistence Mode",
     "Meta Tech Provider Architecture",
@@ -176,6 +198,7 @@ export const localBusinessSchema = {
   "@id": "https://www.gyanvaniai.com/#localbusiness",
   "name": "Gyan VaniAi Technologies",
   "alternateName": ["Gyan VaniAi", "Gyan Vani AI"],
+  "description": "Gyan VaniAi Technologies engineers custom business websites with WhatsApp booking and appointment automation, WhatsApp Business API workflows, custom CRM/ERP software, and Android/iOS mobile apps across Bihar (Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai), Delhi NCR, India, and worldwide.",
   "image": "https://www.gyanvaniai.com/hero_dashboard.webp",
   "url": "https://www.gyanvaniai.com/",
   "hasMap": "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
@@ -189,6 +212,30 @@ export const localBusinessSchema = {
     "addressRegion": "Bihar",
     "postalCode": "852127",
     "addressCountry": "IN"
+  },
+  "areaServed": [
+    { "@type": "State", "name": "Bihar", "containedInPlace": { "@type": "Country", "name": "India" } },
+    { "@type": "City", "name": "Patna" },
+    { "@type": "City", "name": "Simri Bakhtiarpur" },
+    { "@type": "City", "name": "Saharsa" },
+    { "@type": "City", "name": "Muzaffarpur" },
+    { "@type": "City", "name": "Gaya" },
+    { "@type": "City", "name": "Bhagalpur" },
+    { "@type": "City", "name": "Darbhanga" },
+    { "@type": "City", "name": "Purnia" },
+    { "@type": "City", "name": "Begusarai" },
+    { "@type": "City", "name": "Noida" },
+    { "@type": "Country", "name": "India" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Website, WhatsApp Booking, Software & Mobile App Solutions in Bihar & India",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development with WhatsApp Booking & Appointment Integration" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Official Meta WhatsApp Automation & Coexistence Mode" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Business Software, CRM, HRMS & ERP Development" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Android & iOS Mobile App Development with WhatsApp Alerts" } }
+    ]
   },
   "sameAs": [
     "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
@@ -474,5 +521,26 @@ export const services = [
     description: "Centralized lead database with source tracking, funnel analytics, and automated nurturing campaigns.",
     image: "https://www.gyanvaniai.com/lead-hero.webp",
     features: ["Source Attribution", "Funnel Analytics", "Lead Scoring", "Nurture Campaigns", "ROI Tracking"]
+  },
+  {
+    name: "Website Development with WhatsApp Booking & Appointment Automation in Bihar",
+    url: "/services/website-whatsapp-booking-bihar",
+    description: "Custom SEO/GEO-optimized business websites, appointment & booking portals, WhatsApp automation, custom software, and Android/iOS mobile apps across Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai & across Bihar.",
+    image: "https://www.gyanvaniai.com/web_development_hero.jpg",
+    features: ["WhatsApp Appointment Booking", "Website + WhatsApp API Sync", "Automated Booking Reminders", "Custom Software & Mobile Apps", "Bihar & Pan-India Support"]
+  },
+  {
+    name: "Custom Web Application & WhatsApp Booking Websites",
+    url: "/services/web-development",
+    description: "High-speed React websites and client portals with built-in WhatsApp appointment booking, lead capture forms, and automated confirmations.",
+    image: "https://www.gyanvaniai.com/web_development_hero.jpg",
+    features: ["Sub-Second Page Load", "WhatsApp Booking Integration", "SEO & AI Discovery Ready", "Custom API Workflows"]
+  },
+  {
+    name: "Custom Android & iOS Mobile App Development",
+    url: "/services/mobile-app-development",
+    description: "Cross-platform Android and iOS mobile apps built with React Native and Flutter featuring WhatsApp booking alerts, offline sync, and CRM integration.",
+    image: "https://www.gyanvaniai.com/mobile_app_dev_hero.jpg",
+    features: ["Android & iOS Single Codebase", "WhatsApp Order & Booking Alerts", "Offline-First Sync", "CRM & ERP Connected"]
   }
 ];

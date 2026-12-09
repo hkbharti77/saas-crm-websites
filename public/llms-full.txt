@@ -85,6 +85,8 @@ Detailed comparisons:
 ## 6. Custom AI CRM, Agents & Voice Telephony Capabilities
 
 - **WhatsApp Coexistence Mode** (`https://www.gyanvaniai.com/services/whatsapp-coexistence`): Dual-surface mobile + Cloud API operation on one phone number with real-time bidirectional sync.
+- **Website Development with WhatsApp Booking & Appointment Integration (Bihar & India)** (`https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar`, `https://www.gyanvaniai.com/services/web-development`): Custom high-speed React/Next.js websites with automated WhatsApp booking & appointment flows, instant slot confirmation messages, automated reminders, UPI payment links, and calendar synchronization for clinics, salons, hotels, coaching centers, real estate, and local enterprises across Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, Simri Bakhtiarpur, and all of Bihar.
+- **Custom Android & iOS Mobile App Development** (`https://www.gyanvaniai.com/services/mobile-app-development`): React Native and Flutter applications with offline-first sync, CRM dashboards, and real-time WhatsApp notifications.
 - **WhatsApp Catalog & Native Commerce CRM** (`https://www.gyanvaniai.com/services/whatsapp-catalog-crm`): In-chat catalog browsing, UPI/Stripe checkout links, and live inventory sync.
 - **Autonomous AI Agents & RAG Pipelines** (`https://www.gyanvaniai.com/services/ai-agent-development`): Multi-agent orchestration, tenant-isolated `< 300ms` retrieval, PII masking, and Model Context Protocol (MCP) tool execution.
 - **Voice Bot & Telephony AI** (`https://www.gyanvaniai.com/services/voice-bot-assistant`, `https://www.gyanvaniai.com/services/whatsapp-calling-agent`, `https://www.gyanvaniai.com/services/phone-call-agent`, `https://www.gyanvaniai.com/services/ivr-solutions`, `https://www.gyanvaniai.com/services/human-handoff-systems`): `< 400ms` turn-taking, `< 600ms` full-duplex WebSocket/SIP calling, sentiment-triggered human escalation.
@@ -130,9 +132,10 @@ Supported providers with automated cross-provider fallback routing: Google Gemin
 
 ---
 
-## 10. Global Service Reach
+## 10. Global & Regional Service Reach (Bihar, Delhi NCR, India & Worldwide)
 
-Serving startups, SMEs, and enterprises across India, United States, Canada, United Kingdom, Germany, France, Netherlands, Switzerland, UAE, Saudi Arabia, Qatar, Singapore, Australia, South Africa, Nigeria, Kenya, Brazil, and Worldwide.
+- **Bihar, India (Regional & Local Hub):** Serving businesses, clinics, educational institutes, retail, hospitality, real estate, and startups in **Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Arrah, Bihar Sharif, Katihar**, and across every district of Bihar for **websites integrated with WhatsApp booking & appointment automation**, **WhatsApp Business API automation**, **custom software**, and **mobile app development**.
+- **All-India & International Reach:** Operational HQ in Noida (Delhi NCR), serving startups, SMEs, and enterprises across India, United States, Canada, United Kingdom, Germany, France, Netherlands, Switzerland, UAE, Saudi Arabia, Qatar, Singapore, Australia, South Africa, Nigeria, Kenya, Brazil, and Worldwide.
 
 ---
 

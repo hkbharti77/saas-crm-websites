@@ -8,6 +8,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import EnterpriseBackground from './components/EnterpriseBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import WhatsappBotWidget from './components/WhatsappBotWidget';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -103,6 +104,7 @@ function ServerApp() {
         </main>
         <Footer />
         <CookieConsentBanner />
+        <WhatsappBotWidget />
       </div>
     </ThemeProvider>
   );

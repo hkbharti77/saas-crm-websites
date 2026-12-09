@@ -494,7 +494,7 @@ export default function ContactModal({
                   className="enterprise-whatsapp-link"
                 >
                   <WhatsAppIcon size={12} color="#25D366" />
-                  Chat on WhatsApp (+91 87006 20913)
+                  Chat on WhatsApp
                 </a>
               </div>
             </form>

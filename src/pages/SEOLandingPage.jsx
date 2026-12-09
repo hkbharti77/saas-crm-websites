@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { localBusinessSchema } from '../utils/schemas';
 import { ArrowRight, CheckCircle2, X, Check, Inbox, Filter, Star, UserCheck, UserPlus, Mail, Trophy, PhoneCall, Mic, BrainCircuit, Bot, Calendar, Headset, Database, Building2, ShieldCheck, Zap, Layers, BarChart3, Users, MessageSquare, Truck, Plane, Utensils, GraduationCap, Factory, Smartphone, Landmark, Sliders, Globe, Server, Clock, FileText, Shield, PhoneForwarded, Cpu, Boxes, Send, Award, Workflow, Laptop } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
 import FAQ from '../components/FAQ';
@@ -324,6 +325,7 @@ const seoDataMap = {
       'Bulk Broadcast & Segmented Campaign Engine with Zero Markup on Meta Fees',
       'Conversational AI FAQ Auto-Replies & Contextual Handoff to Live Agents',
       'Interactive WhatsApp Product Catalogs with In-Chat Checkout & UPI Links',
+      'Automated WhatsApp Appointment Booking, Slot Confirmation & Reminder Alerts',
       'Bidirectional CRM Synchronization & Webhook Data Ingestion'
     ],
     benefits: [
@@ -369,6 +371,7 @@ const seoDataMap = {
     ],
     relatedLinks: [
       { url: '/services/whatsapp-coexistence', text: 'WhatsApp Coexistence Mode' },
+      { url: '/services/website-whatsapp-booking-bihar', text: 'Websites & WhatsApp Booking in Bihar' },
       { url: '/services/whatsapp-calling-agent', text: 'WhatsApp Calling Agent Bots' },
       { url: '/pricing', text: 'WhatsApp CRM Pricing' },
       { url: '/blog/whatsapp-business-api-automation', text: 'Meta WhatsApp Cloud API Guide' },
@@ -525,6 +528,7 @@ const seoDataMap = {
       'Multi-Tenant SaaS Dashboards & Role-Based Client Portals',
       'Perfect Core Web Vitals Optimization (Sub-Second First Contentful Paint)',
       'Semantic SEO & Structured Schema Architecture (JSON-LD, OpenGraph)',
+      'Built-in WhatsApp Booking, Appointment Scheduling & Instant Slot Reminders',
       'High-Throughput Backend REST & GraphQL API Microservices',
       'Interactive Data Visualizations & High-Performance UI Components',
       'Comprehensive Security Hardening (SOC2 readiness, CSP headers, OWASP)'
@@ -571,6 +575,7 @@ const seoDataMap = {
       { title: 'Zero Legacy CMS Vulnerabilities', desc: 'Modern decoupled architectures eliminate WordPress plugin hacks, database exploits, and sluggish maintenance drag.' }
     ],
     relatedLinks: [
+      { url: '/services/website-whatsapp-booking-bihar', text: 'Websites + WhatsApp Booking in Bihar' },
       { url: '/services/mobile-app-development', text: 'Mobile App Development' },
       { url: '/services/ai-development', text: 'AI Software Development' },
       { url: '/services/crm-development', text: 'Custom CRM Development' },
@@ -582,7 +587,8 @@ const seoDataMap = {
       { question: 'Can our custom web portal integrate with our internal CRM, ERP, and payment gateways?', answer: 'Yes. We build robust REST and GraphQL API connectors to integrate your web portal with any internal software, including custom CRMs, SAP, Salesforce, Stripe, Razorpay, WhatsApp Business API, and automated email services with real-time webhooks.' },
       { question: 'What security standards do your web applications follow?', answer: 'We adhere to OWASP Top 10 security guidelines, enforce strict Content Security Policies (CSP), implement HTTPS/HSTS encryption, protect against SQL injection and Cross-Site Scripting (XSS), and design architectures ready for SOC2 and GDPR compliance.' },
       { question: 'Do you provide post-launch maintenance, updates, and hosting management?', answer: 'Yes. We offer continuous DevOps and maintenance agreements covering automated security patches, cloud hosting management (AWS, Vercel, Cloudflare), uptime monitoring, database backups, and feature enhancements.' },
-      { question: 'What is the typical timeline for developing a custom enterprise web application?', answer: 'A custom corporate website or digital product landing architecture typically ships in 3 to 5 weeks. Complex multi-tenant SaaS dashboards, customer portals, and enterprise web applications with backend databases take 6 to 10 weeks.' }
+      { question: 'What is the typical timeline for developing a custom enterprise web application?', answer: 'A custom corporate website or digital product landing architecture typically ships in 3 to 5 weeks. Complex multi-tenant SaaS dashboards, customer portals, and enterprise web applications with backend databases take 6 to 10 weeks.' },
+      { question: 'Do you integrate WhatsApp appointment booking into websites for businesses in Bihar and across India?', answer: 'Yes. Whether you operate in Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Simri Bakhtiarpur, Delhi NCR, or globally, we connect your website forms and booking calendars directly to official Meta WhatsApp Business API so visitors receive instant slot confirmations, automated reminders, and Google Maps/UPI payment links on WhatsApp.' }
     ],
     faqs: [
       { q: 'Do you build SEO-friendly websites?', a: 'Yes. We implement semantic HTML, meta tags, structured data, sitemaps, and performance best practices for search and AI discovery.' },
@@ -616,6 +622,7 @@ const seoDataMap = {
       'Push Notification Engine with Deep Linking (Firebase Cloud Messaging, APNs)',
       'Native Hardware Integration (GPS Geolocation, Camera OCR, Bluetooth BLE)',
       'High-Throughput Backend REST & GraphQL Microservices Architecture',
+      'WhatsApp Booking Alerts, Order Updates & Automated Client Notifications',
       'Complete App Store & Google Play Store Submission and Compliance Clearance'
     ],
     benefits: [
@@ -660,6 +667,7 @@ const seoDataMap = {
       { title: '4.8+ Average App Store User Ratings', desc: 'Smooth performance, instant loading speeds, and responsive native touch controls delight end users.' }
     ],
     relatedLinks: [
+      { url: '/services/website-whatsapp-booking-bihar', text: 'Websites, Apps & WhatsApp Booking (Bihar)' },
       { url: '/services/web-development', text: 'Web Application Development' },
       { url: '/services/crm-development', text: 'CRM Development' },
       { url: '/services/ai-development', text: 'AI Software Development' }
@@ -1806,6 +1814,120 @@ const seoDataMap = {
       'Bureaucratic Hierarchical File Tracking System',
       'Multilingual Citizen WhatsApp Automation'
     ]
+  },
+  'website-whatsapp-booking-bihar': {
+    metaTitle: 'Website & WhatsApp Booking Development in Bihar | Gyan VaniAi',
+    metaDescription: 'Build websites integrated with WhatsApp booking & appointment automation, WhatsApp API workflows, custom software & mobile apps in Patna, Simri Bakhtiarpur, Gaya, Muzaffarpur, Bhagalpur & across Bihar.',
+    keywords: 'Website Development in Bihar, Website with WhatsApp Booking Bihar, WhatsApp Appointment Booking System Patna, Software Development Company in Bihar, Mobile App Development Bihar, WhatsApp Automation Bihar, Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia, Saharsa, Simri Bakhtiarpur',
+    geo: {
+      region: 'IN-BR',
+      city: 'Patna & Simri Bakhtiarpur, Bihar',
+      targetCountry: 'IN',
+      latitude: 25.723578,
+      longitude: 85.428694
+    },
+    areaServed: [
+      { '@type': 'State', name: 'Bihar' },
+      { '@type': 'City', name: 'Patna' },
+      { '@type': 'City', name: 'Simri Bakhtiarpur' },
+      { '@type': 'City', name: 'Saharsa' },
+      { '@type': 'City', name: 'Muzaffarpur' },
+      { '@type': 'City', name: 'Gaya' },
+      { '@type': 'City', name: 'Bhagalpur' },
+      { '@type': 'City', name: 'Darbhanga' },
+      { '@type': 'City', name: 'Purnia' },
+      { '@type': 'City', name: 'Begusarai' },
+      { '@type': 'Country', name: 'India' },
+      'Worldwide'
+    ],
+    heroEyebrow: 'BIHAR & PAN-INDIA DIGITAL ENGINEERING',
+    h1: 'Websites with WhatsApp Booking, Software & Mobile Apps in Bihar',
+    subtitle: 'Helping businesses across Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, and Purnia launch SEO-ready websites integrated with automated WhatsApp booking, appointment scheduling, custom CRM/ERP software, and Android/iOS mobile apps.',
+    overviewTitle: 'Website, WhatsApp Appointment Booking, Software & App Development for Bihar Businesses',
+    overview: 'Gyan VaniAi Technologies — registered in Bihar (Dakbangla Chowk, Simri Bakhtiarpur 852127) with operational teams serving Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, and all of India — engineers fast websites directly connected to official Meta WhatsApp booking and appointment workflows. When a customer selects a service or books an appointment on your website or mobile app, Gyan VaniAi automatically sends instant WhatsApp confirmations, interactive slot reminders, fallback follow-ups, Google Calendar events, and UPI payment links while recording every lead in your custom CRM.',
+    whoForTitle: 'Built for Clinics, Coaching Centers, Hotels, Real Estate & Growing Enterprises in Bihar',
+    whoFor: 'Doctors, diagnostic clinics, dental studios, coaching institutes, schools, hotels, beauty salons, real estate builders, retail stores, and B2B distributors in Patna and across Bihar looking to automate bookings, rank on Google and AI Search (ChatGPT, Gemini, Perplexity), and own custom software and mobile apps.',
+    deliverablesTitle: 'Bihar Website, WhatsApp Booking & Software Deliverables',
+    deliverables: [
+      'SEO, GEO & AI-Search Optimized Business Website or Booking Portal',
+      'Direct Website-to-WhatsApp Booking & Appointment Confirmation Engine',
+      'Automated 10-Min Multi-Template WhatsApp Fallback & Reminder Sequences',
+      'Official Meta WhatsApp Coexistence & Multi-Agent Shared CRM Inbox',
+      'Custom Business Software (CRM, Billing, GST Invoicing, HRMS & ERP)',
+      'Cross-Platform Android & iOS Mobile Apps (React Native / Flutter)',
+      'Google Maps Local SEO, Schema.org Markup & Bilingual Hindi/English Flows'
+    ],
+    benefits: [
+      'Website + WhatsApp Booking Sync',
+      'Patna & All-Bihar Local SEO/GEO',
+      'Custom Software & Mobile Apps',
+      '100% Code & IP Ownership'
+    ],
+    image: '/web_development_hero.jpg',
+    imageAlt: 'Website development with WhatsApp appointment booking and mobile app architecture for Bihar businesses by Gyan VaniAi',
+    capabilitiesTitle: 'Integrated Website, WhatsApp & App Engineering Capabilities',
+    capabilities: [
+      { title: 'Website + Live WhatsApp Appointment Booking', desc: 'Visitors pick a date, service, or consultation slot right on your website and immediately receive automated WhatsApp confirmations and reminders.' },
+      { title: 'Bihar Local SEO, Google Maps & AI/LLM Visibility', desc: 'Structured Schema.org LocalBusiness, Service, and FAQ markup so users searching from Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, and across Bihar discover your website first on Google and AI assistants.' },
+      { title: 'WhatsApp Automation & Fallback Reliability', desc: 'Official Meta Business API workflows with sequential template fallback, 24-hour duplicate protection, and bilingual Hindi/Hinglish/English AI replies.' },
+      { title: 'Custom Software, CRM & Billing Systems', desc: 'Tailor-made lead management, patient/student portals, GST-ready invoicing, inventory, and staff dashboards tailored for regional businesses.' },
+      { title: 'Android & iOS Mobile App Development', desc: 'Launch branded customer booking apps and field-staff companion apps on Google Play and Apple App Store synced in real time with WhatsApp and your web backend.' },
+      { title: 'In-Chat UPI Payments & Calendar Sync', desc: 'Confirm paid appointments via Razorpay/UPI links inside WhatsApp and sync bookings automatically to Google Calendar and Outlook.' }
+    ],
+    workflowHeading: 'How Website-to-WhatsApp Booking Works Automatically',
+    workflowSubtitle: 'From a Bihar visitor finding your business on Google or AI Search to confirmed appointment booking on WhatsApp.',
+    engineBanner: {
+      tag: 'BIHAR WEBSITE + WHATSAPP BOOKING ENGINE',
+      title: 'Turn Every Website Visitor & App User into a Confirmed WhatsApp Booking',
+      desc: 'Combine sub-second SEO/AEO websites, automated WhatsApp booking messages, custom CRM software, and Android/iOS apps under one roof.'
+    },
+    customSteps: [
+      { stepNum: '01', category: 'Discovery', icon: <Globe size={20} />, title: 'Google & AI Search Visibility', desc: 'Customer in Patna, Muzaffarpur, Gaya, or anywhere in Bihar finds your website via Google Search, Maps, Gemini, or ChatGPT.' },
+      { stepNum: '02', category: 'Booking UI', icon: <Calendar size={20} />, title: 'Website / Mobile App Booking', desc: 'Visitor chooses their preferred date, time slot, service, or consultation type in an intuitive mobile-first booking flow.' },
+      { stepNum: '03', category: 'WhatsApp', icon: <MessageSquare size={20} />, title: 'Instant WhatsApp Confirmation', desc: 'Official Meta Cloud API immediately sends a branded booking confirmation message with slot details and location pin.' },
+      { stepNum: '04', category: 'Fallback', icon: <Clock size={20} />, title: 'Smart Multi-Template Fallback', desc: 'If a primary notification fails, backup templates auto-retry cleanly while preventing duplicate messages in 24h.' },
+      { stepNum: '05', category: 'Payment', icon: <CheckCircle2 size={20} />, title: 'Optional UPI Booking Deposit', desc: 'Collect consultation or reservation fees via instant UPI / Razorpay payment links directly inside the WhatsApp conversation.' },
+      { stepNum: '06', category: 'CRM Sync', icon: <Database size={20} />, title: 'Unified Software & App Sync', desc: 'Appointment status updates live inside your custom web dashboard, CRM inbox, and staff Android/iOS mobile app.' },
+      { stepNum: '07', category: 'Reminder', icon: <Zap size={20} />, title: 'Automated Reminders & Rebooking', desc: 'Scheduled WhatsApp reminders minimize no-shows and invite happy customers back for repeat bookings.' }
+    ],
+    outcomesTitle: 'Built to Grow Bihar Businesses Online',
+    outcomesSubtitle: 'Helping clinics, institutes, hotels, salons, and enterprises in Bihar replace manual phone-tag with automated digital bookings.',
+    outcomes: [
+      { title: 'Zero Missed Booking Inquiries', desc: 'Every website form or app request receives an immediate WhatsApp reply 24/7—even outside clinic or office hours.' },
+      { title: 'Up to 60% Fewer No-Shows', desc: 'Automated WhatsApp appointment confirmations and timely pre-visit reminders keep customer calendars locked in.' },
+      { title: 'Higher Local & AI Rankings in Bihar', desc: 'Semantic SEO + Schema.org GEO signals help your business appear for high-intent queries across Bihar cities.' },
+      { title: 'Full Ownership Across Web, Mobile & CRM', desc: 'Own 100% of your website, mobile app source code, customer database, and WhatsApp integration with transparent INR pricing.' }
+    ],
+    relatedLinks: [
+      { url: '/services/web-development', text: 'Custom Web Application Development' },
+      { url: '/services/whatsapp-automation', text: 'WhatsApp Business API Automation' },
+      { url: '/services/mobile-app-development', text: 'Android & iOS Mobile App Development' },
+      { url: '/services/crm-development', text: 'Custom AI CRM Development' },
+      { url: '/services/whatsapp-coexistence', text: 'WhatsApp Coexistence Mode' },
+      { url: '/pricing', text: 'Transparent INR Pricing & Sprints' }
+    ],
+    customFaqs: [
+      { question: 'Who builds websites with WhatsApp booking and appointment integration in Bihar?', answer: 'Gyan VaniAi Technologies — registered in Bihar (Dakbangla Chowk, Simri Bakhtiarpur) and serving Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, and all districts of Bihar — builds custom fast websites natively integrated with official WhatsApp booking confirmations, reminders, and CRM tracking.' },
+      { question: 'What types of businesses in Bihar benefit most from Website + WhatsApp Booking integration?', answer: 'Hospitals, doctors, diagnostic labs, coaching institutes, schools, colleges, hotels, restaurants, salons, clinics, real estate agencies, and D2C/local service brands across Patna and Bihar use our system so customers can book slots online and get instant WhatsApp confirmations and reminders.' },
+      { question: 'Do you also build custom software and Android/iOS mobile apps in Bihar along with the website?', answer: 'Yes. In addition to SEO-ready websites and WhatsApp automation, we build custom billing/CRM/ERP software and cross-platform Android & iOS mobile applications (React Native and Flutter) synced with your website bookings and WhatsApp notifications.' },
+      { question: 'How fast can you launch a website with WhatsApp appointment automation for a Bihar business?', answer: 'Turnkey WhatsApp & booking setup launches in 5 business days (Tier 01 starting at ₹24,999), and full custom business websites or CRM + booking platforms typically ship in 2 to 4 weeks with complete source code ownership.' },
+      { question: 'Will my business keep its existing WhatsApp Business number on mobile?', answer: 'Yes. Using Gyan VaniAi WhatsApp Coexistence Mode, your staff can continue using WhatsApp Business on your regular mobile phone while automated website booking messages and shared CRM team replies run on the same number.' },
+      { question: 'How does your SEO, GEO, and AI search optimization help Bihar customers find our website?', answer: 'We structure your website with sub-second loading speeds, city-level Schema.org LocalBusiness & Service JSON-LD, Clean URLs, llms.txt discovery, and FAQ sections so both Google Search/Maps and AI assistants like ChatGPT, Gemini, and Perplexity surface your business.' }
+    ],
+    faqs: [
+      { q: 'Can visitors book appointments on our website and get instant WhatsApp confirmation in Bihar?', a: 'Yes. Our booking module connects website and mobile app forms to official Meta WhatsApp Business API so visitors get instant confirmations and automated reminders.' },
+      { q: 'Do you serve Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, and rural/town hubs across Bihar?', a: 'Yes. We have a registered office in Simri Bakhtiarpur, Bihar and actively serve clients in Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, and all across Bihar and India.' },
+      { q: 'Can you build custom software and mobile apps alongside the website and WhatsApp automation?', a: 'Yes. We build full-stack websites, custom CRM/ERP software, and Android/iOS apps with 100% IP and source code ownership.' }
+    ],
+    contactEyebrow: 'LAUNCH IN BIHAR & BEYOND',
+    contactTitle: 'Ready to Build Your Website, WhatsApp Booking System, Software or Mobile App?',
+    contactSubtitle: 'Connect with Gyan VaniAi to launch your website with WhatsApp appointment automation across Patna, Bihar, India, or globally.',
+    contactChecklist: [
+      'Fast SEO/AEO Website with Live WhatsApp Booking & Appointments',
+      'Official Meta WhatsApp Automation & Bilingual Hindi/English Replies',
+      'Custom CRM/ERP Software & Android/iOS Mobile App Engineering',
+      'Transparent INR Pricing Starting ₹1,999/mo SaaS or Custom Sprint Ownership'
+    ]
   }
 };
 
@@ -1903,7 +2025,7 @@ export default function SEOLandingPage() {
         name: pageData.h1,
         serviceType: pageData.h1,
         provider: { '@id': `${SITE}/#organization` },
-        areaServed: ['Europe', 'Asia', 'Africa', 'Worldwide'],
+        areaServed: pageData.areaServed || ['Europe', 'Asia', 'Africa', 'Worldwide'],
         description: pageData.metaDescription,
         url: pageUrl,
         image: ogImage
@@ -1933,6 +2055,10 @@ export default function SEOLandingPage() {
     'Gyan VaniAi'
   ].join(', ');
 
+  const seoSchemas = pageId === 'website-whatsapp-booking-bihar'
+    ? (faqSchema ? [primarySchema, localBusinessSchema, breadcrumbSchema, faqSchema] : [primarySchema, localBusinessSchema, breadcrumbSchema])
+    : (faqSchema ? [primarySchema, breadcrumbSchema, faqSchema] : [primarySchema, breadcrumbSchema]);
+
   return (
     <>
       <SeoHead
@@ -1941,10 +2067,11 @@ export default function SEOLandingPage() {
         keywords={pageKeywords}
         canonical={pageUrl}
         image={ogImage}
-        schema={faqSchema ? [primarySchema, breadcrumbSchema, faqSchema] : [primarySchema, breadcrumbSchema]}
+        schema={seoSchemas}
         preloadImage={pageId === 'enterprise' ? '/gyan_vaniai_crm_hero.webp' : pageData.image}
         aeoQuestion={`What is ${pageData.h1}?`}
         aeoAnswer={pageData.overview}
+        geo={pageData.geo || null}
       />
 
       <div className="seo-landing-page">

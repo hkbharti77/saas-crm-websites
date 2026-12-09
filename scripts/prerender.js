@@ -29,6 +29,7 @@ const routes = [
   '/services/crm-development',
   '/services/ai-chatbots',
   '/services/whatsapp-automation',
+  '/services/website-whatsapp-booking-bihar',
   '/services/voice-bot-assistant',
   '/services/whatsapp-calling-agent',
   '/services/phone-call-agent',

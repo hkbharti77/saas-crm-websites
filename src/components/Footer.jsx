@@ -228,6 +228,9 @@ export default function Footer({
               <Link to="/services/whatsapp-catalog-crm" className="footer-link">WhatsApp Catalog CRM</Link>
               <Link to="/tools/whatsapp-pricing-calculator" className="footer-link">Pricing Calculator</Link>
               <Link to="/services/crm-development" className="footer-link">Custom AI CRM</Link>
+              <Link to="/services/web-development" className="footer-link">Websites &amp; Booking Portals</Link>
+              <Link to="/services/mobile-app-development" className="footer-link">Mobile App Development</Link>
+              <Link to="/services/website-whatsapp-booking-bihar" className="footer-link">WhatsApp Booking (Bihar)</Link>
               <Link to="/industries/enterprise" className="footer-link">Enterprise CRM</Link>
             </div>
             <div className="link-group">
