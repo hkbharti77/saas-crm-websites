@@ -1,37 +1,87 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import {
+  ShieldCheck,
+  Cookie,
+  SlidersHorizontal,
+  Check,
+  Lock,
+  Sparkles,
+  BarChart3,
+  Eye,
+  Megaphone,
+  ChevronDown,
+  X,
+  RotateCcw,
+} from 'lucide-react';
 import { getVisitorGeo } from '../utils/geoDetection';
 import { BACKEND_URL } from '../config/apiConfig';
+import { MOTION_EASE } from '../lib/motion.config';
 import './CookieConsentBanner.css';
 
 const COOKIE_CONSENT_KEY = 'gyanvaniai_cookie_consent';
+
+const ESSENTIAL_PREFS = {
+  necessary: true,
+  functional: false,
+  analytics: false,
+  sessionReplay: false,
+  marketing: false,
+};
+
+const ALL_PREFS = {
+  necessary: true,
+  functional: true,
+  analytics: true,
+  sessionReplay: true,
+  marketing: true,
+};
+
+const BALANCED_PREFS = {
+  necessary: true,
+  functional: true,
+  analytics: true,
+  sessionReplay: false,
+  marketing: false,
+};
 
 const COOKIE_CATEGORIES = [
   {
     key: 'necessary',
     label: 'Strictly Necessary',
-    description: 'Required for core website functions: session management, security, load balancing, and fraud prevention. Cannot be disabled.',
+    shortLabel: 'Essential',
+    summary: 'Authentication tokens, CSRF guard & load balancing',
+    description:
+      'Required for core website functions: session management, security, load balancing, and fraud prevention. Cannot be disabled.',
     alwaysOn: true,
     legalBasis: 'Legitimate Interest — GDPR Art.6(1)(f)',
     retention: 'Session / 24h',
+    icon: Lock,
     examples: [{ name: 'gyanvani_session', purpose: 'Authentication session token', duration: '24h', provider: '1st Party' }],
   },
   {
     key: 'functional',
     label: 'Functional',
+    shortLabel: 'Functional',
+    summary: 'Saved theme mode, language & form convenience',
     description: 'Enables enhanced features: theme preferences, language settings, form auto-fill, and media embeds.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / DPDP Act 2023 §6',
     retention: '30 days',
+    icon: Sparkles,
     examples: [{ name: 'gyanvani_prefs', purpose: 'UI preferences & theme', duration: '30d', provider: '1st Party' }],
   },
   {
     key: 'analytics',
     label: 'Analytics & Performance',
+    shortLabel: 'Analytics',
+    summary: 'GA4 page telemetry, error monitoring & Core Web Vitals',
     description: 'Helps us understand visitor behaviour: pages visited, time on site, error tracking, and A/B testing.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / CCPA §1798.120',
     retention: '90 days',
+    icon: BarChart3,
     examples: [
       { name: '_ga', purpose: 'Google Analytics visitor ID', duration: '2yr', provider: 'Google' },
       { name: '_gid', purpose: 'GA session ID', duration: '24h', provider: 'Google' },
@@ -40,10 +90,14 @@ const COOKIE_CATEGORIES = [
   {
     key: 'sessionReplay',
     label: 'Session Replay & Heatmaps',
-    description: 'Captures anonymised user interaction telemetry (mouse movements, clicks, scrolling) via Microsoft Clarity to identify interface friction and UX defects.',
+    shortLabel: 'Session Replay',
+    summary: 'Anonymised click & scroll diagnostics via Clarity',
+    description:
+      'Captures anonymised user interaction telemetry (mouse movements, clicks, scrolling) via Microsoft Clarity to identify interface friction and UX defects.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) & ePrivacy Art.5(3) / DPDP Act 2023 §6',
     retention: '30 days',
+    icon: Eye,
     examples: [
       { name: '_clck', purpose: 'Microsoft Clarity user identifier', duration: '1yr', provider: 'Microsoft' },
       { name: '_clsk', purpose: 'Microsoft Clarity session state', duration: '24h', provider: 'Microsoft' },
@@ -52,20 +106,35 @@ const COOKIE_CATEGORIES = [
   {
     key: 'marketing',
     label: 'Marketing & Personalisation',
+    shortLabel: 'Marketing',
+    summary: 'Campaign attribution & Meta conversion matching',
     description: 'Delivers relevant ads and measures campaign performance. May share data with third-party ad networks.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / DPDP Act 2023 §6',
     retention: '365 days',
+    icon: Megaphone,
     examples: [
       { name: '_fbp', purpose: 'Meta Pixel — ad targeting', duration: '90d', provider: 'Meta' },
-      { name: 'fr',   purpose: 'Facebook ad tracking',     duration: '90d', provider: 'Meta' },
+      { name: 'fr', purpose: 'Facebook ad tracking', duration: '90d', provider: 'Meta' },
     ],
   },
 ];
 
+const CONSENT_PRESETS = [
+  { id: 'strict', label: 'Essential Only', count: '1/5', prefs: ESSENTIAL_PREFS },
+  { id: 'balanced', label: 'Balanced', count: '3/5', prefs: BALANCED_PREFS },
+  { id: 'full', label: 'Full Experience', count: '5/5', prefs: ALL_PREFS },
+];
+
+const prefsMatch = (a, b) =>
+  COOKIE_CATEGORIES.every((cat) => Boolean(a[cat.key]) === Boolean(b[cat.key]));
+
 const CookieConsentBanner = () => {
+  const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
+  const [hasInlineEdits, setHasInlineEdits] = useState(false);
+  const [inspectedCatKey, setInspectedCatKey] = useState(null);
   const [showFloating, setShowFloating] = useState(() => {
     try {
       if (typeof window !== 'undefined') {
@@ -83,52 +152,91 @@ const CookieConsentBanner = () => {
     try {
       if (typeof window !== 'undefined') {
         const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
-        if (saved) { const p = JSON.parse(saved); if (p.preferences) return p.preferences; }
+        if (saved) {
+          const p = JSON.parse(saved);
+          if (p.preferences) return { ...ESSENTIAL_PREFS, ...p.preferences, necessary: true };
+        }
       }
     } catch {
       /* ignore */
     }
-    return { necessary: true, functional: false, analytics: false, sessionReplay: false, marketing: false };
+    return { ...ESSENTIAL_PREFS };
   });
 
   useEffect(() => {
     let timer;
-    const isTest = typeof window !== 'undefined' && (
-      window.location.search.includes('show_cookies=1') ||
-      window.location.hash.includes('cookie-consent')
-    );
+    const isTest =
+      typeof window !== 'undefined' &&
+      (window.location.search.includes('show_cookies=1') || window.location.hash.includes('cookie-consent'));
     try {
       const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
       if (!saved || isTest) {
         timer = setTimeout(() => setVisible(true), isTest ? 250 : 900);
       }
-    } catch { timer = setTimeout(() => setVisible(true), 900); }
-    const handleOpen = () => { setVisible(true); setShowFloating(false); };
+    } catch {
+      timer = setTimeout(() => setVisible(true), 900);
+    }
+    const handleOpen = () => {
+      setHasInlineEdits(false);
+      setInspectedCatKey(null);
+      setVisible(true);
+      setShowFloating(false);
+    };
     window.addEventListener('open-cookie-banner', handleOpen);
-    return () => { clearTimeout(timer); window.removeEventListener('open-cookie-banner', handleOpen); };
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('open-cookie-banner', handleOpen);
+    };
   }, []);
 
-  const saveConsent = async (status, customPrefs = null) => {
-    const finalPrefs = customPrefs || {
-      necessary: true,
-      functional: status === 'all',
-      analytics: status === 'all',
-      sessionReplay: status === 'all',
-      marketing: status === 'all',
+  useEffect(() => {
+    if (!showPreferences || typeof window === 'undefined') return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowPreferences(false);
+      }
     };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showPreferences]);
+
+  const saveConsent = useCallback(async (status, customPrefs = null) => {
+    const finalPrefs = customPrefs
+      ? { ...ESSENTIAL_PREFS, ...customPrefs, necessary: true }
+      : {
+          necessary: true,
+          functional: status === 'all',
+          analytics: status === 'all',
+          sessionReplay: status === 'all',
+          marketing: status === 'all',
+        };
+    setPreferences(finalPrefs);
+    setHasInlineEdits(false);
     try {
-      localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({ status, preferences: finalPrefs, timestamp: new Date().toISOString(), version: '2.0' }));
+      localStorage.setItem(
+        COOKIE_CONSENT_KEY,
+        JSON.stringify({ status, preferences: finalPrefs, timestamp: new Date().toISOString(), version: '2.0' })
+      );
       window.dispatchEvent(new CustomEvent('cookie-consent-updated', { detail: { preferences: finalPrefs, status } }));
     } catch {
       /* ignore */
     }
-    setVisible(false); setShowPreferences(false); setShowFloating(true);
+    setVisible(false);
+    setShowPreferences(false);
+    setShowFloating(true);
 
     let geo = { city: null, region: null, country: null, countryCode: null };
     try {
       if (finalPrefs.analytics || status === 'all') {
         const geoData = await getVisitorGeo();
-        if (geoData) geo = { city: geoData.city || null, region: geoData.region || null, country: geoData.countryName || geoData.country || null, countryCode: geoData.country || null };
+        if (geoData) {
+          geo = {
+            city: geoData.city || null,
+            region: geoData.region || null,
+            country: geoData.countryName || geoData.country || null,
+            countryCode: geoData.country || null,
+          };
+        }
       }
     } catch {
       /* ignore */
@@ -157,117 +265,411 @@ const CookieConsentBanner = () => {
     } catch {
       // Non-blocking error handling
     }
-  };
+  }, []);
 
   const handleAcceptAll = () => saveConsent('all');
-  const handleEssentialOnly = () => saveConsent('essential', { necessary: true, functional: false, analytics: false, sessionReplay: false, marketing: false });
-  const handleRejectAll = () => saveConsent('rejected', { necessary: true, functional: false, analytics: false, sessionReplay: false, marketing: false });
-  const handleSavePrefs = () => saveConsent('custom', preferences);
-  const togglePref = (key) => { if (key === 'necessary') return; setPreferences(p => ({ ...p, [key]: !p[key] })); };
-  const acceptedCount = Object.values(preferences).filter(Boolean).length;
+  const handleEssentialOnly = () => saveConsent('essential', ESSENTIAL_PREFS);
+  const handleRejectAll = () => saveConsent('rejected', ESSENTIAL_PREFS);
+  const handleSavePrefs = () => {
+    if (prefsMatch(preferences, ALL_PREFS)) {
+      saveConsent('all', ALL_PREFS);
+      return;
+    }
+    if (prefsMatch(preferences, ESSENTIAL_PREFS)) {
+      saveConsent('essential', ESSENTIAL_PREFS);
+      return;
+    }
+    saveConsent('custom', preferences);
+  };
+
+  const togglePref = (key) => {
+    if (key === 'necessary') {
+      setInspectedCatKey('necessary');
+      return;
+    }
+    setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
+    setHasInlineEdits(true);
+    setInspectedCatKey(key);
+  };
+
+  const applyPreset = (preset) => {
+    setPreferences({ ...preset.prefs });
+    setHasInlineEdits(true);
+  };
+
+  const acceptedCount = COOKIE_CATEGORIES.filter((cat) => Boolean(preferences[cat.key])).length;
+  const statusSummary =
+    acceptedCount === COOKIE_CATEGORIES.length
+      ? `${acceptedCount}/${COOKIE_CATEGORIES.length} All Active`
+      : acceptedCount === 1
+        ? `1/${COOKIE_CATEGORIES.length} Essential Only`
+        : `${acceptedCount}/${COOKIE_CATEGORIES.length} Custom`;
+
+  const inspectedCategory = inspectedCatKey
+    ? COOKIE_CATEGORIES.find((cat) => cat.key === inspectedCatKey) || null
+    : null;
+
+  const activePresetId = CONSENT_PRESETS.find((preset) => prefsMatch(preferences, preset.prefs))?.id || null;
+
+  const bannerMotion = prefersReducedMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
+    : {
+        initial: { opacity: 0, y: 24, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 18, scale: 0.98 },
+        transition: { duration: 0.28, ease: MOTION_EASE.enter },
+      };
+
+  const modalMotion = prefersReducedMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
+    : {
+        initial: { opacity: 0, y: 18, scale: 0.97 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 14, scale: 0.98 },
+        transition: { duration: 0.24, ease: MOTION_EASE.enter },
+      };
 
   return (
     <>
-      {visible && (
-        <div className="cookie-consent-banner" role="dialog" aria-modal="true" aria-label="Cookie Consent">
-          <div className="cookie-consent-container">
-            <div className="cookie-content-left">
-              <div className="cookie-title-row">
-                <span className="cookie-icon" aria-hidden="true">🍪</span>
-                <h3 className="cookie-heading">We use cookies to enhance your experience</h3>
-                <span className="cookie-compliance-meta" aria-label="Compliance frameworks">
-                  GDPR · DPDP 2023 · CCPA
-                </span>
-              </div>
-              <p className="cookie-description">
-                We use cookies and similar technologies for security, analytics, and personalisation.{' '}
-                <Link to="/privacy" className="cookie-privacy-link">Privacy Policy</Link>
-                {' · '}
-                <Link to="/privacy#cookie-consent-data" className="cookie-privacy-link">Cookie Policy</Link>
-              </p>
-            </div>
-            <div className="cookie-actions-row">
-              <button type="button" className="cookie-btn cookie-btn-reject" onClick={handleRejectAll}>Reject All</button>
-              <button type="button" className="cookie-btn cookie-btn-outline" onClick={handleEssentialOnly}>Essential Only</button>
-              <button type="button" className="cookie-btn cookie-btn-outline cookie-btn-pref" onClick={() => setShowPreferences(true)}>
-                <svg className="cookie-gear-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                Manage Preferences
-              </button>
-              <button type="button" className="cookie-btn cookie-btn-primary" onClick={handleAcceptAll}>Accept All</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showFloating && !visible && !showPreferences && (
-        <button className="cookie-floating-pill" onClick={() => { setVisible(true); setShowFloating(false); }} aria-label="Cookie Preferences" title="Manage cookie preferences">🍪</button>
-      )}
-
-      {showPreferences && (
-        <div
-          className="cookie-modal-overlay"
-          role="presentation"
-          onClick={() => setShowPreferences(false)}
-          onKeyDown={(e) => { if (e.key === 'Escape') setShowPreferences(false); }}
-        >
-          <div className="cookie-modal-card" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Cookie Preferences">
-            <div className="cookie-modal-header">
-              <div className="cookie-title-row">
-                <span className="cookie-icon">⚙️</span>
-                <h3>Cookie Preferences</h3>
-              </div>
-              <button type="button" className="cookie-modal-close" onClick={() => setShowPreferences(false)} aria-label="Close">✕</button>
-            </div>
-            <div className="cookie-modal-compliance">
-              <span className="cookie-compliance-label">Legal basis:</span>
-              <span className="cookie-law-badge">GDPR Art.6 &amp; 7</span>
-              <span className="cookie-law-badge">DPDP Act 2023 §6</span>
-              <span className="cookie-law-badge">CCPA §1798.120</span>
-            </div>
-            <p className="cookie-modal-intro">
-              Customise which cookies you allow. Withdrawal of consent applies going forward and is logged for legal compliance.
-            </p>
-            <div className="cookie-pref-list">
-              {COOKIE_CATEGORIES.map(cat => (
-                <div key={cat.key} className="cookie-pref-item">
-                  <div className="cookie-pref-main">
-                    <div className="cookie-pref-text">
-                      <button type="button" className="cookie-pref-expand-btn" onClick={() => setExpandedCat(expandedCat === cat.key ? null : cat.key)}>
-                        <h4>{cat.label}</h4>
-                        <span className="cookie-expand-chevron">{expandedCat === cat.key ? '▲' : '▼'}</span>
-                      </button>
-                      <p>{cat.description}</p>
-                      <span className="cookie-legal-basis">{cat.legalBasis} · Retention: {cat.retention}</span>
-                    </div>
-                    {cat.alwaysOn ? (
-                      <div className="cookie-switch-badge">Always Active</div>
-                    ) : (
-                      <label className="cookie-switch">
-                        <input type="checkbox" checked={preferences[cat.key]} onChange={() => togglePref(cat.key)} />
-                        <span className="slider" />
-                      </label>
-                    )}
+      <AnimatePresence>
+        {visible && !showPreferences && (
+          <motion.div
+            key="cookie-banner"
+            className="cookie-consent-banner"
+            role="dialog"
+            aria-modal="false"
+            aria-label="Privacy and Cookie Controls"
+            {...bannerMotion}
+          >
+            <div className="cookie-banner-accent" aria-hidden="true" />
+            <div className="cookie-consent-container">
+              <div className="cookie-banner-header">
+                <div className="cookie-title-row">
+                  <span className="cookie-icon-badge" aria-hidden="true">
+                    <ShieldCheck size={18} strokeWidth={2.2} />
+                  </span>
+                  <div className="cookie-title-stack">
+                    <h3 className="cookie-heading">Your privacy choices</h3>
+                    <span className="cookie-compliance-meta" aria-label="Compliance frameworks">
+                      GDPR · DPDP 2023 · CCPA
+                    </span>
                   </div>
-                  {expandedCat === cat.key && (
-                    <div className="cookie-detail-table">
-                      <table><thead><tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Provider</th></tr></thead>
-                        <tbody>{cat.examples.map((ex, i) => (<tr key={i}><td><code>{ex.name}</code></td><td>{ex.purpose}</td><td>{ex.duration}</td><td>{ex.provider}</td></tr>))}</tbody>
-                      </table>
+                </div>
+
+                <button
+                  type="button"
+                  className={`cookie-status-pill ${acceptedCount > 1 ? 'cookie-status-pill-active' : ''}`}
+                  onClick={() => setShowPreferences(true)}
+                  aria-label={`Currently ${statusSummary}. Open detailed cookie studio`}
+                >
+                  <span className="cookie-status-dot" aria-hidden="true" />
+                  <span>{statusSummary}</span>
+                </button>
+              </div>
+
+              <p className="cookie-description">
+                Toggle optional categories directly below or pick a quick privacy option. Non-essential tracking remains off unless enabled.{' '}
+                <Link to="/privacy" className="cookie-privacy-link">
+                  Privacy Policy
+                </Link>
+                {' · '}
+                <Link to="/privacy#cookie-consent-data" className="cookie-privacy-link">
+                  Cookie Audit
+                </Link>
+              </p>
+
+              <div className="cookie-quick-toggles" role="group" aria-label="Interactive cookie category toggles">
+                {COOKIE_CATEGORIES.map((cat) => {
+                  const IconComponent = cat.icon;
+                  const isEnabled = Boolean(preferences[cat.key]);
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      className={`cookie-chip ${isEnabled ? 'cookie-chip-active' : ''} ${cat.alwaysOn ? 'cookie-chip-locked' : ''}`}
+                      aria-pressed={isEnabled}
+                      onClick={() => togglePref(cat.key)}
+                      onMouseEnter={() => setInspectedCatKey(cat.key)}
+                      onFocus={() => setInspectedCatKey(cat.key)}
+                      title={cat.alwaysOn ? `${cat.label}: Always required` : `Toggle ${cat.label}`}
+                    >
+                      <span className="cookie-chip-icon" aria-hidden="true">
+                        <IconComponent size={14} strokeWidth={2.1} />
+                      </span>
+                      <span className="cookie-chip-label">{cat.shortLabel}</span>
+                      <span className="cookie-chip-state" aria-hidden="true">
+                        {cat.alwaysOn ? <Lock size={12} /> : isEnabled ? <Check size={12} strokeWidth={2.6} /> : <span className="cookie-chip-dot" />}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="cookie-live-hint" aria-live="polite">
+                {inspectedCategory ? (
+                  <>
+                    <strong className="cookie-hint-title">{inspectedCategory.label}:</strong>{' '}
+                    <span>{inspectedCategory.summary}</span>{' '}
+                    <span className="cookie-hint-meta">
+                      ({inspectedCategory.retention} ·{' '}
+                      {inspectedCategory.alwaysOn ? 'Required' : preferences[inspectedCategory.key] ? 'Enabled' : 'Blocked'})
+                    </span>
+                  </>
+                ) : (
+                  <span>Click any pill above to allow or block tracking categories live before saving.</span>
+                )}
+              </div>
+
+              <div className="cookie-actions-row">
+                <button type="button" className="cookie-btn cookie-btn-reject" onClick={handleRejectAll}>
+                  Reject All
+                </button>
+
+                {hasInlineEdits ? (
+                  <div className="cookie-custom-actions">
+                    <button
+                      type="button"
+                      className="cookie-btn cookie-btn-customize cookie-btn-details-icon"
+                      onClick={() => setShowPreferences(true)}
+                      aria-label="Inspect full cookie table and legal details"
+                      title="Inspect full cookie audit details"
+                    >
+                      <SlidersHorizontal size={15} />
+                      <span>Details</span>
+                    </button>
+                    <button type="button" className="cookie-btn cookie-btn-save" onClick={handleSavePrefs}>
+                      Save ({acceptedCount}/5)
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="cookie-btn cookie-btn-customize" onClick={() => setShowPreferences(true)}>
+                    <SlidersHorizontal size={15} />
+                    <span>Customize</span>
+                  </button>
+                )}
+
+                <button type="button" className="cookie-btn cookie-btn-primary" onClick={handleAcceptAll}>
+                  <Check size={15} strokeWidth={2.4} />
+                  <span>Accept All</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showFloating && !visible && !showPreferences && (
+          <motion.button
+            key="cookie-floating-pill"
+            type="button"
+            className="cookie-floating-pill"
+            onClick={() => {
+              setHasInlineEdits(false);
+              setInspectedCatKey(null);
+              setVisible(true);
+              setShowFloating(false);
+            }}
+            aria-label="Manage cookie preferences"
+            title="Manage cookie preferences"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Cookie size={18} strokeWidth={2.1} aria-hidden="true" />
+            <span className="cookie-floating-label">Privacy</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showPreferences && (
+          <motion.div
+            key="cookie-modal-overlay"
+            className="cookie-modal-overlay"
+            role="presentation"
+            onClick={() => setShowPreferences(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.08 : 0.2 }}
+          >
+            <motion.div
+              className="cookie-modal-card"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Cookie Preferences Studio"
+              {...modalMotion}
+            >
+              <div className="cookie-modal-header">
+                <div className="cookie-title-row">
+                  <span className="cookie-icon-badge" aria-hidden="true">
+                    <SlidersHorizontal size={18} strokeWidth={2.2} />
+                  </span>
+                  <div className="cookie-title-stack">
+                    <h3 className="cookie-modal-title">Cookie &amp; Privacy Studio</h3>
+                    <span className="cookie-compliance-meta">GDPR Art.6 &amp; 7 · DPDP Act 2023 §6 · CCPA §1798.120</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="cookie-modal-close"
+                  onClick={() => setShowPreferences(false)}
+                  aria-label="Close cookie studio"
+                >
+                  <X size={18} strokeWidth={2.2} />
+                </button>
+              </div>
+
+              <div className="cookie-preset-bar" role="group" aria-label="Quick privacy presets">
+                <span className="cookie-preset-caption">Quick preset:</span>
+                <div className="cookie-preset-pills">
+                  {CONSENT_PRESETS.map((preset) => {
+                    const isActive = activePresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`cookie-preset-btn ${isActive ? 'cookie-preset-btn-active' : ''}`}
+                        aria-pressed={isActive}
+                        onClick={() => applyPreset(preset)}
+                      >
+                        <span>{preset.label}</span>
+                        <span className="cookie-preset-count">{preset.count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <p className="cookie-modal-intro">
+                Customise individual telemetry and storage categories below. Your selection takes effect immediately and is recorded for audit compliance.
+              </p>
+
+              <div className="cookie-pref-list">
+                {COOKIE_CATEGORIES.map((cat) => {
+                  const IconComponent = cat.icon;
+                  const isEnabled = Boolean(preferences[cat.key]);
+                  const isExpanded = expandedCat === cat.key;
+                  return (
+                    <div
+                      key={cat.key}
+                      className={`cookie-pref-item ${isEnabled ? 'cookie-pref-item-active' : ''}`}
+                    >
+                      <div className="cookie-pref-main">
+                        <div className="cookie-pref-text">
+                          <button
+                            type="button"
+                            className="cookie-pref-expand-btn"
+                            aria-expanded={isExpanded}
+                            onClick={() => setExpandedCat(isExpanded ? null : cat.key)}
+                          >
+                            <span className={`cookie-cat-icon ${isEnabled ? 'cookie-cat-icon-active' : ''}`} aria-hidden="true">
+                              <IconComponent size={15} strokeWidth={2.1} />
+                            </span>
+                            <h4>{cat.label}</h4>
+                            <span className="cookie-cat-count">
+                              {cat.examples.length} {cat.examples.length === 1 ? 'cookie' : 'cookies'}
+                            </span>
+                            <ChevronDown
+                              size={15}
+                              className={`cookie-expand-chevron ${isExpanded ? 'cookie-expand-chevron-open' : ''}`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          <p>{cat.description}</p>
+                          <span className="cookie-legal-basis">
+                            {cat.legalBasis} · Retention: {cat.retention}
+                          </span>
+                        </div>
+                        {cat.alwaysOn ? (
+                          <div className="cookie-switch-badge">
+                            <Lock size={12} aria-hidden="true" />
+                            <span>Always Active</span>
+                          </div>
+                        ) : (
+                          <label className="cookie-switch" aria-label={`Toggle ${cat.label}`}>
+                            <input type="checkbox" checked={isEnabled} onChange={() => togglePref(cat.key)} />
+                            <span className="cookie-switch-slider" />
+                          </label>
+                        )}
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            className="cookie-detail-table"
+                            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+                            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                            transition={{ duration: 0.18, ease: MOTION_EASE.enter }}
+                          >
+                            <table>
+                              <thead>
+                                <tr>
+                                  <th>Cookie</th>
+                                  <th>Purpose</th>
+                                  <th>Duration</th>
+                                  <th>Provider</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {cat.examples.map((ex, i) => (
+                                  <tr key={i}>
+                                    <td>
+                                      <code>{ex.name}</code>
+                                    </td>
+                                    <td>{ex.purpose}</td>
+                                    <td>{ex.duration}</td>
+                                    <td>{ex.provider}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
+                  );
+                })}
+              </div>
+
+              <div className="cookie-modal-footer">
+                <div className="cookie-footer-meta">
+                  <span className="cookie-accepted-count">
+                    {acceptedCount} of {COOKIE_CATEGORIES.length} categories enabled
+                  </span>
+                  {acceptedCount > 1 && (
+                    <button
+                      type="button"
+                      className="cookie-reset-link"
+                      onClick={() => applyPreset(CONSENT_PRESETS[0])}
+                    >
+                      <RotateCcw size={13} aria-hidden="true" />
+                      <span>Reset to Essential</span>
+                    </button>
                   )}
                 </div>
-              ))}
-            </div>
-            <div className="cookie-modal-footer">
-              <span className="cookie-accepted-count">{acceptedCount} of {COOKIE_CATEGORIES.length} categories enabled</span>
-              <div className="cookie-footer-btns">
-                <button type="button" className="cookie-btn cookie-btn-outline" onClick={handleRejectAll}>Reject All</button>
-                <button type="button" className="cookie-btn cookie-btn-primary" onClick={handleSavePrefs}>Save Preferences</button>
+
+                <div className="cookie-footer-btns">
+                  <button type="button" className="cookie-btn cookie-btn-reject" onClick={handleRejectAll}>
+                    Reject All
+                  </button>
+                  <button type="button" className="cookie-btn cookie-btn-customize" onClick={handleEssentialOnly}>
+                    Essential Only
+                  </button>
+                  <button type="button" className="cookie-btn cookie-btn-primary" onClick={handleSavePrefs}>
+                    <Check size={15} strokeWidth={2.4} />
+                    <span>Save Preferences</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
