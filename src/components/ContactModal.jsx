@@ -5,6 +5,7 @@ import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import { trackContactFormSubmit } from '../utils/analytics';
 import { API_BASE_URL } from '../config/apiConfig';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './ContactModal.css';
 
 const WhatsAppIcon = ({ size = 16, color = "currentColor" }) => (
@@ -488,7 +489,7 @@ export default function ContactModal({
               <div className="enterprise-instant-chat">
                 <span>Prefer instant chat?</span>
                 <a
-                  href="https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20connect%20regarding%20an%20inquiry."
+                  href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding an inquiry.')}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="enterprise-whatsapp-link"

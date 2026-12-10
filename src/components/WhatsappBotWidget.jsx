@@ -1,9 +1,11 @@
 import React from 'react';
 import { trackWhatsAppClick } from '../utils/analytics';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './WhatsappBotWidget.css';
 
-const WHATSAPP_DIRECT_URL =
-  'https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20connect%20with%20your%20WhatsApp%20AI%20Assistant.';
+const WHATSAPP_DIRECT_URL = buildWhatsAppUrl(
+  'Hi Gyan VaniAi, I would like to connect with your WhatsApp AI Assistant.'
+);
 
 const WhatsAppGlyph = ({ size = 27, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={color} aria-hidden="true">

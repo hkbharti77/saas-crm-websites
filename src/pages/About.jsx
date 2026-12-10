@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { CANONICAL_GOOGLE_MAPS_URL } from '../config/entityIdentityConfig';
 import './About.css';
 
 const diffPillars = [
@@ -314,7 +315,7 @@ export default function About() {
                   </li>
                   <li className="about-facts-item">
                     <span className="fact-label">Office &amp; Location</span>
-                    <a href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6" target="_blank" rel="noopener noreferrer" className="fact-link">
+                    <a href={CANONICAL_GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="fact-link">
                       <span>Gyan VaniAi Technologies ↗</span>
                     </a>
                   </li>
@@ -360,7 +361,7 @@ export default function About() {
                     <span>DPDP Act 2023 &amp; SOC-2 compliant data controls</span>
                   </div>
                   <div className="about-citation-actions">
-                    <a href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6" target="_blank" rel="noopener noreferrer" className="about-action-btn">
+                    <a href={CANONICAL_GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="about-action-btn">
                       <span>Google Maps</span>
                       <ExternalLink size={14} />
                     </a>

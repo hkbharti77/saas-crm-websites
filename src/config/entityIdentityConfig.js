@@ -4,6 +4,24 @@
  * and the AI Visibility Command Center. Kept pure for deterministic unit testing.
  */
 
+export const CANONICAL_GOOGLE_MAPS_URL =
+  'https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw';
+
+export const CANONICAL_WHATSAPP_NUMBER = '918700620913';
+
+/**
+ * Builds a canonical direct WhatsApp chat URL without using the wa.me shortener.
+ * @param {string} [message] - Optional pre-filled chat message.
+ * @returns {string} Full api.whatsapp.com chat link.
+ */
+export function buildWhatsAppUrl(message = '') {
+  const base = `https://api.whatsapp.com/send?phone=${CANONICAL_WHATSAPP_NUMBER}`;
+  if (!message || typeof message !== 'string' || !message.trim()) {
+    return base;
+  }
+  return `${base}&text=${encodeURIComponent(message.trim())}`;
+}
+
 export const CANONICAL_ENTITY = {
   brandName: 'Gyan VaniAi',
   legalName: 'Gyan VaniAi Technologies',
@@ -18,9 +36,10 @@ export const CANONICAL_ENTITY = {
   email: 'contact@gyanvaniai.com',
   telephone: '+91-87006-20913',
   foundingDate: '2024',
-  googleMapsUrl: 'https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6',
+  googleMapsUrl: CANONICAL_GOOGLE_MAPS_URL,
+  whatsappUrl: buildWhatsAppUrl(),
   sameAs: [
-    'https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6',
+    CANONICAL_GOOGLE_MAPS_URL,
     'https://github.com/gyanvaniai',
     'https://www.linkedin.com/company/gyan-vaniai',
     'https://www.facebook.com/gyanvaniai/',

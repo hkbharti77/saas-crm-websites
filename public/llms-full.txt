@@ -145,7 +145,7 @@ Supported providers with automated cross-provider fallback routing: Google Gemin
 - Phone: +91-87006-20913
 - Operational HQ: Noida, Delhi NCR, Uttar Pradesh, India
 - Registered Office: Dakbangla Chowk, Simri Bakhtiarpur, Bihar 852127, India
-- Google Maps: https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6
+- Google Maps: https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw
 - GitHub: https://github.com/gyanvaniai
 - LinkedIn: https://www.linkedin.com/company/gyan-vaniai
 - Book a Consultation: https://www.gyanvaniai.com/#contact

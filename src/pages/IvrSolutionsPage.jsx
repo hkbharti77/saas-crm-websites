@@ -25,6 +25,7 @@ import {
   Headphones
 } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './IvrSolutionsPage.css';
 
 const SITE = 'https://www.gyanvaniai.com';
@@ -234,7 +235,7 @@ export default function IvrSolutionsPage() {
                     Deploy Smart IVR <ArrowRight size={18} />
                   </button>
                   <a
-                    href="https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20am%20interested%20in%20Smart%20IVR%20Solutions."
+                    href={buildWhatsAppUrl('Hi Gyan VaniAi, I am interested in Smart IVR Solutions.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ivr-btn-hero-whatsapp"

@@ -35,6 +35,7 @@ import {
   HERO_INACTIVITY_RESUME_MS,
   resolveHeroPlaybackState,
 } from '../utils/heroPlayback';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import Card3DTilt from './ui/Card3DTilt';
 import './Hero.css';
 
@@ -434,7 +435,7 @@ export default function Hero({
                     id="btn-hero-whatsapp"
                     href={
                       whatsappCta?.destination ||
-                      'https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20book%20a%20consultation.'
+                      buildWhatsAppUrl('Hi Gyan VaniAi, I would like to book a consultation.')
                     }
                     target="_blank"
                     rel="noopener noreferrer"

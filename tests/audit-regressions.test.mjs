@@ -783,6 +783,58 @@ test('/#contact opens ContactModal popup only over the default landing page and 
   assert.ok(appSrc.includes("navigate('/', { replace: true })"), 'App.jsx must return cleanly to default landing page / on modal close');
 });
 
+test('Canonical contact URLs avoid URL shorteners across config, source files, public manifests, and SSG output', async () => {
+  const {
+    CANONICAL_ENTITY,
+    CANONICAL_GOOGLE_MAPS_URL,
+    buildWhatsAppUrl,
+  } = await import('../src/config/entityIdentityConfig.js');
+
+  assert.ok(CANONICAL_GOOGLE_MAPS_URL.startsWith('https://www.google.com/maps/place/'));
+  assert.equal(CANONICAL_ENTITY.googleMapsUrl, CANONICAL_GOOGLE_MAPS_URL);
+  assert.equal(CANONICAL_ENTITY.whatsappUrl, 'https://api.whatsapp.com/send?phone=918700620913');
+  assert.equal(
+    buildWhatsAppUrl('Hello Gyan VaniAi'),
+    'https://api.whatsapp.com/send?phone=918700620913&text=Hello%20Gyan%20VaniAi'
+  );
+
+  const SHORTENER_URL_PATTERN =
+    /https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl|wa\.me|bit\.ly|tinyurl\.com|t\.co\/|youtu\.be|lnkd\.in|rb\.gy|is\.gd|shorturl\.at|ow\.ly|buff\.ly)/i;
+
+  const textExts = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.html', '.json', '.txt', '.xml']);
+  function collectTextFiles(dir) {
+    if (!fs.existsSync(dir)) return [];
+    const results = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        results.push(...collectTextFiles(full));
+      } else if (textExts.has(path.extname(entry.name).toLowerCase())) {
+        results.push(full);
+      }
+    }
+    return results;
+  }
+
+  const filesToCheck = [
+    path.join(ROOT, 'index.html'),
+    ...collectTextFiles(path.join(ROOT, 'src')),
+    ...collectTextFiles(path.join(ROOT, 'public')),
+    ...collectTextFiles(path.join(ROOT, 'dist')),
+  ];
+
+  const violations = [];
+  for (const file of filesToCheck) {
+    const content = fs.readFileSync(file, 'utf8');
+    const match = content.match(SHORTENER_URL_PATTERN);
+    if (match) {
+      violations.push(`${path.relative(ROOT, file)} -> ${match[0]}`);
+    }
+  }
+
+  assert.deepEqual(violations, [], 'Public website source, manifests, and dist build must contain zero shortened URLs');
+});
+
 
 
 

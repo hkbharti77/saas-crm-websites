@@ -5,6 +5,7 @@ import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import { trackContactFormSubmit, trackEmailClick } from '../utils/analytics';
 import { API_BASE_URL } from '../config/apiConfig';
+import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './ContactSection.css';
 
 const WhatsAppIcon = ({ size = 18, color = "currentColor" }) => (
@@ -186,7 +187,7 @@ export default function ContactSection({
                 <h3 className="h3 contact-channel-label">Office Location</h3>
                 <p style={{ margin: 0 }}>
                   <a
-                    href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6"
+                    href={CANONICAL_GOOGLE_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     id="link-office-maps-contact"
@@ -202,7 +203,7 @@ export default function ContactSection({
                 <h3 className="h3 contact-channel-label">WhatsApp Direct</h3>
                 <p style={{ margin: 0 }}>
                   <a
-                    href="https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20connect%20regarding%20your%20AI%20CRM%20solutions."
+                    href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding your AI CRM solutions.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     id="link-whatsapp-contact"

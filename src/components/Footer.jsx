@@ -4,6 +4,7 @@ import { Mail, MapPin } from 'lucide-react';
 import { trackEmailClick, trackNewsletterSubscribe } from '../utils/analytics';
 import { fetchLandingPageData } from '../services/landingPageService';
 import { API_BASE_URL } from '../config/apiConfig';
+import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './Footer.css';
 
 const FacebookIcon = ({ size = 20 }) => (
@@ -41,9 +42,9 @@ export default function Footer({
   const [footerData, setFooterData] = useState({
     tagline: customTagline || 'Autonomous AI CRM and revenue operations software engineered for high-velocity teams.',
     socialLinks: customSocialLinks || {
-      whatsapp: 'https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20connect%20regarding%20your%20AI%20CRM%20solutions.',
+      whatsapp: buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding your AI CRM solutions.'),
       email: 'mailto:contact@gyanvaniai.com',
-      maps: 'https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6',
+      maps: CANONICAL_GOOGLE_MAPS_URL,
       facebook: 'https://www.facebook.com/gyanvaniai/',
       linkedin: 'https://www.linkedin.com/company/gyan-vaniai',
       github: 'https://github.com/gyanvaniai',
@@ -249,7 +250,7 @@ export default function Footer({
             <div className="link-group">
               <h3 className="link-title">Company</h3>
               <Link to="/about" className="footer-link">About Us</Link>
-              <a href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6" target="_blank" rel="noopener noreferrer" className="footer-link">Office Location ↗</a>
+              <a href={CANONICAL_GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="footer-link">Office Location ↗</a>
               <Link to="/pricing" className="footer-link">Pricing Plans</Link>
               <Link to="/#contact" className="footer-link">Contact</Link>
               <Link to="/security" className="footer-link">Security Center</Link>

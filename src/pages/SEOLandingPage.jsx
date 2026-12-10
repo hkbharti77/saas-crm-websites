@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { localBusinessSchema } from '../utils/schemas';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import { ArrowRight, CheckCircle2, X, Check, Inbox, Filter, Star, UserCheck, UserPlus, Mail, Trophy, PhoneCall, Mic, BrainCircuit, Bot, Calendar, Headset, Database, Building2, ShieldCheck, Zap, Layers, BarChart3, Users, MessageSquare, Truck, Plane, Utensils, GraduationCap, Factory, Smartphone, Landmark, Sliders, Globe, Server, Clock, FileText, Shield, PhoneForwarded, Cpu, Boxes, Send, Award, Workflow, Laptop } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
 import FAQ from '../components/FAQ';
@@ -2117,7 +2118,7 @@ export default function SEOLandingPage() {
                     {pageData.ctaButtonText || 'Get a Free Consultation'} <ArrowRight size={20} />
                   </button>
                   <a
-                    href="https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20would%20like%20to%20book%20a%20consultation."
+                    href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to book a consultation.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{

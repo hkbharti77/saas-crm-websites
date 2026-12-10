@@ -23,6 +23,7 @@ import {
   Bot
 } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
+import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import './LegalPage.css';
 
 const SITE = 'https://www.gyanvaniai.com';
@@ -239,7 +240,7 @@ export default function LegalPage() {
                     Schedule Practice Demo <ArrowRight size={18} />
                   </button>
                   <a
-                    href="https://wa.me/918700620913?text=Hi%20Gyan%20VaniAi%2C%20I%20am%20interested%20in%20Legal%20Practice%20CRM%20Software."
+                    href={buildWhatsAppUrl('Hi Gyan VaniAi, I am interested in Legal Practice CRM Software.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="lg-btn-hero-whatsapp"

@@ -3,6 +3,8 @@
  * Optimized for Google, Bing, Yandex, and AI search engines
  */
 
+import { CANONICAL_GOOGLE_MAPS_URL } from '../config/entityIdentityConfig';
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -84,7 +86,7 @@ export const organizationSchema = {
         "latitude": 25.723578,
         "longitude": 85.428694
       },
-      "hasMap": "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6"
+      "hasMap": CANONICAL_GOOGLE_MAPS_URL
     }
   ],
   "areaServed": [
@@ -132,7 +134,7 @@ export const organizationSchema = {
   ],
   "priceRange": "$$",
   "foundingDate": "2024",
-  "hasMap": "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
+  "hasMap": CANONICAL_GOOGLE_MAPS_URL,
   "spatialCoverage": [
     "Global",
     "India",
@@ -164,7 +166,7 @@ export const organizationSchema = {
     "Answer Engine Optimization (AEO)"
   ],
   "sameAs": [
-    "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
+    CANONICAL_GOOGLE_MAPS_URL,
     "https://github.com/gyanvaniai",
     "https://www.facebook.com/gyanvaniai/",
     "https://www.linkedin.com/company/gyan-vaniai"
@@ -201,7 +203,7 @@ export const localBusinessSchema = {
   "description": "Gyan VaniAi Technologies engineers custom business websites with WhatsApp booking and appointment automation, WhatsApp Business API workflows, custom CRM/ERP software, and Android/iOS mobile apps across Bihar (Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai), Delhi NCR, India, and worldwide.",
   "image": "https://www.gyanvaniai.com/hero_dashboard.webp",
   "url": "https://www.gyanvaniai.com/",
-  "hasMap": "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
+  "hasMap": CANONICAL_GOOGLE_MAPS_URL,
   "email": "contact@gyanvaniai.com",
   "telephone": "+91-87006-20913",
   "priceRange": "$$",
@@ -238,7 +240,7 @@ export const localBusinessSchema = {
     ]
   },
   "sameAs": [
-    "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
+    CANONICAL_GOOGLE_MAPS_URL,
     "https://github.com/gyanvaniai",
     "https://www.facebook.com/gyanvaniai/",
     "https://www.linkedin.com/company/gyan-vaniai"

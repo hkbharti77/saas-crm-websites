@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { localBusinessSchema } from '../utils/schemas';
+import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import { 
   Building2, 
   CheckCircle2, 
@@ -55,7 +56,7 @@ export default function WhereToFindUsPage() {
             "url": "https://www.gyanvaniai.com",
             "logo": "https://www.gyanvaniai.com/logo.webp",
             "sameAs": [
-              "https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6",
+              CANONICAL_GOOGLE_MAPS_URL,
               "https://github.com/gyanvaniai",
               "https://www.linkedin.com/company/gyan-vaniai",
               "https://www.facebook.com/gyanvaniai/"
@@ -95,7 +96,7 @@ export default function WhereToFindUsPage() {
               <div className="where-nap-item">
                 <span className="where-nap-label">Office Headquarters</span>
                 <strong className="where-nap-val">
-                  <a href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6" target="_blank" rel="noopener noreferrer" className="where-link">Gyan VaniAi Technologies</a>
+                  <a href={CANONICAL_GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="where-link">Gyan VaniAi Technologies</a>
                 </strong>
                 <span className="where-nap-note">Dakbangla Chowk, Simri Bakhtiarpur, Bihar 852127 · Verified Google Maps</span>
               </div>
@@ -116,7 +117,7 @@ export default function WhereToFindUsPage() {
               <div className="where-nap-item">
                 <span className="where-nap-label">Official WhatsApp Helpline</span>
                 <strong className="where-nap-val">
-                  <a href="https://wa.me/918700620913" target="_blank" rel="noopener noreferrer" className="where-link">+91 87006 20913</a>
+                  <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="where-link">+91 87006 20913</a>
                 </strong>
                 <span className="where-nap-note">Live WhatsApp Coexistence demo number</span>
               </div>
@@ -151,7 +152,7 @@ export default function WhereToFindUsPage() {
               </div>
               <div className="where-map-actions">
                 <a
-                  href="https://maps.app.goo.gl/Ts3kKh9L8fe4m9AP6"
+                  href={CANONICAL_GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary where-map-directions-btn"

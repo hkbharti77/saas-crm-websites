@@ -325,6 +325,16 @@ function runAudit() {
     while ((linkMatch = linkRegex.exec(html)) !== null) {
       const rawHref = linkMatch[1].trim();
 
+      const SHORTENED_LINK_PATTERN = /^https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl|wa\.me|bit\.ly|tinyurl\.com|t\.co\/|youtu\.be|lnkd\.in|rb\.gy|is\.gd|shorturl\.at|ow\.ly|buff\.ly)/i;
+      if (SHORTENED_LINK_PATTERN.test(rawHref)) {
+        report.warnings.push({
+          type: 'SHORTENED_EXTERNAL_LINK',
+          sourceRoute: route,
+          href: rawHref,
+          message: `Link on ${route} uses URL shortener ${rawHref}; replace with canonical destination URL`
+        });
+      }
+
       // Ignore anchor only, javascript, tel, mailto, whatsapp
       if (
         !rawHref ||
@@ -332,7 +342,7 @@ function runAudit() {
         rawHref.startsWith('javascript:') ||
         rawHref.startsWith('mailto:') ||
         rawHref.startsWith('tel:') ||
-        rawHref.startsWith('https://wa.me')
+        rawHref.startsWith('https://api.whatsapp.com')
       ) {
         continue;
       }
