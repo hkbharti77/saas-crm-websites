@@ -368,7 +368,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://www.gyanvaniai.com/portfolio_ai.webp</image:loc>
-      <image:title>Building Zero-Hallucination Secure RAG Pipelines for Enterprise Systems</image:title>
+      <image:title>Building Citation-Grounded Secure RAG Pipelines for Enterprise Systems</image:title>
     </image:image>
   </url>
   <url>
@@ -411,6 +411,12 @@
   </url>
 
   <!-- Technical Guides & Resources -->
+  <url>
+    <loc>https://www.gyanvaniai.com/resources</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
   <url>
     <loc>https://www.gyanvaniai.com/guides/crm-migration</loc>
     <lastmod>2026-11-23</lastmod>

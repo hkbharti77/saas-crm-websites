@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import { getPrerenderRoutes } from '../src/config/seoRouteRegistry.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -9,67 +10,7 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
 const ssrOutDir = path.resolve(rootDir, 'dist-ssr');
 
-const routes = [
-  '/',
-  '/about',
-  '/blog',
-  '/pricing',
-  '/pricing/starter',
-  '/pricing/growth',
-  '/pricing/scale',
-  '/pricing/enterprise',
-  '/security',
-  '/documentation',
-  '/privacy',
-  '/terms',
-  '/unsubscribe',
-  '/services/whatsapp-coexistence',
-  '/services/sales-automation',
-  '/services/lead-management',
-  '/services/crm-development',
-  '/services/ai-chatbots',
-  '/services/whatsapp-automation',
-  '/services/website-whatsapp-booking-bihar',
-  '/services/voice-bot-assistant',
-  '/services/whatsapp-calling-agent',
-  '/services/phone-call-agent',
-  '/services/ivr-solutions',
-  '/services/human-handoff-systems',
-  '/services/ai-development',
-  '/services/ai-agent-development',
-  '/services/hrms-development',
-  '/services/erp-development',
-  '/services/web-development',
-  '/services/mobile-app-development',
-  '/industries/healthcare',
-  '/industries/education',
-  '/industries/finance',
-  '/industries/manufacturing',
-  '/industries/enterprise',
-  '/industries/real-estate',
-  '/industries/retail',
-  '/industries/logistics',
-  '/industries/hospitality',
-  '/industries/legal',
-  '/industries/travel',
-  '/industries/government',
-  '/blog/multi-agent-orchestration-future',
-  '/blog/secure-rag-pipelines-enterprise',
-  '/blog/whatsapp-business-api-automation',
-  '/services/whatsapp-catalog-crm',
-  '/tools/whatsapp-pricing-calculator',
-  '/guides/crm-migration',
-  '/resources/voice-ai-latency-benchmark',
-  '/resources/sip-architecture',
-  '/resources/voice-ai-infrastructure',
-  '/resources/mcp-ai-agent-tool-calling',
-  '/resources/where-to-find-us',
-  '/compare',
-  '/compare/wati-vs-respond-io-vs-gyanvaniai',
-  '/compare/custom-ai-crm-vs-off-the-shelf',
-  '/seo/ai-visibility',
-  '/404'
-];
+const routes = getPrerenderRoutes();
 
 async function prerender() {
   console.log('🚀 Starting SSG Pre-rendering...');

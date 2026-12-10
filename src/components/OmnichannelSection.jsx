@@ -263,7 +263,7 @@ export default function OmnichannelSection({
               </span>
             </div>
             <p className="omnichannel-core-sub">
-              6 Channels · 1 Unified Timeline · Shared Memory & Zero Hallucination
+              6 Channels · 1 Unified Timeline · Shared Memory &amp; Source-Grounded RAG
             </p>
           </div>
 

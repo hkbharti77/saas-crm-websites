@@ -1,16 +1,27 @@
 /**
  * SEO Helper Functions
- * International targeting, hreflang tags, and meta optimization
+ * International targeting, breadcrumb helpers, and meta optimization
  */
 
+import { getBreadcrumbTrail, normalizeRoutePath } from '../config/seoRouteRegistry';
+
+/**
+ * Map of paths that have genuinely localized regional URLs (e.g. /en-in/...).
+ * Single-language global English pages should not emit redundant multi-region
+ * hreflang tags pointing to the identical URL.
+ */
+export const REGIONAL_LOCALIZED_ROUTES = {};
+
 export const generateHreflangTags = (currentPath = '/') => {
-  const cleanPath = !currentPath || currentPath === '/' ? '/' : `/${String(currentPath).replace(/^\/+/, '')}`;
-  const canonicalUrl = `https://www.gyanvaniai.com${cleanPath}`;
-  const locales = ['en-IN', 'en-US', 'en-GB', 'en-AE', 'en-SG'];
-  return locales.map((locale) => ({
+  const cleanPath = normalizeRoutePath(currentPath);
+  const localizedMap = REGIONAL_LOCALIZED_ROUTES[cleanPath];
+  if (!localizedMap || typeof localizedMap !== 'object') {
+    return [];
+  }
+  return Object.entries(localizedMap).map(([locale, href]) => ({
     rel: 'alternate',
     hreflang: locale,
-    href: canonicalUrl,
+    href,
   }));
 };
 
@@ -138,33 +149,12 @@ export const renderJsonLd = (schema) => {
   };
 };
 
-// Breadcrumb generation
+// Breadcrumb generation sourced from centralized seoRouteRegistry (zero 404 intermediate segments)
 export const generateBreadcrumbs = (path) => {
-  const segments = path.split('/').filter(Boolean);
-  const breadcrumbs = [
-    { name: 'Home', url: 'https://www.gyanvaniai.com/' }
-  ];
-  
-  let currentPath = '';
-  segments.forEach((segment) => {
-    currentPath += `/${segment}`;
-    const name = segment
-      .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-    
-    let segmentUrl = `https://www.gyanvaniai.com${currentPath}`;
-    if (segment === 'services' || segment === 'industries') {
-      segmentUrl = 'https://www.gyanvaniai.com/';
-    }
-    
-    breadcrumbs.push({
-      name,
-      url: segmentUrl
-    });
-  });
-  
-  return breadcrumbs;
+  return getBreadcrumbTrail(path).map((item) => ({
+    name: item.label,
+    url: item.url,
+  }));
 };
 
 // Core Web Vitals optimization hints

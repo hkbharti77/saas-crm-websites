@@ -315,13 +315,13 @@ const seoDataMap = {
     h1: 'WhatsApp CRM & Automation',
     subtitle: 'Official Meta WhatsApp Business Cloud API automation with Coexistence, 1-click Embedded Signup, broadcasts, and conversational AI replies without losing your mobile phone app.',
     overviewTitle: 'Official WhatsApp Business Cloud API & Coexistence Automation',
-    overview: 'Gyan VaniAi is a Meta Tech Provider certified partner delivering enterprise WhatsApp Business API automation for fast-growing businesses. Unlike unofficial scrapers or risky third-party wrappers that result in permanent phone number bans, we integrate the official Meta WhatsApp Business Cloud API. Our platform features exclusive WhatsApp Coexistence mode—allowing your sales and support teams to keep using the standard WhatsApp mobile application on your existing phone number while our CRM runs automated broadcasts, multi-agent shared inboxes, and conversational AI replies simultaneously.',
+    overview: 'Gyan VaniAi builds enterprise WhatsApp Business Cloud API automation for fast-growing businesses. Unlike unofficial scrapers or risky third-party wrappers that can risk phone number bans, we integrate the official Meta WhatsApp Business Cloud API. Our platform supports WhatsApp Coexistence mode—allowing your sales and support teams to keep using the standard WhatsApp mobile application on your existing phone number while our CRM runs automated broadcasts, multi-agent shared inboxes, and conversational AI replies simultaneously.',
     whoForTitle: 'Engineered for High-Conversion Commercial Teams',
     whoFor: 'Retail brands, real estate brokers, healthcare clinics, educational institutions, and high-velocity B2B sales teams who close deals, capture leads, and support customers primarily on WhatsApp.',
     deliverablesTitle: 'WhatsApp Automation Deliverables',
     deliverables: [
       'Official Meta Cloud API Setup with 1-Click Embedded Signup',
-      'Patented WhatsApp Coexistence Mode (Keep phone app + CRM running on one number)',
+      'WhatsApp Coexistence Mode (Keep phone app + CRM running on one number)',
       'Multi-Agent Shared Team Inbox with Role-Based Routing & Internal Notes',
       'Bulk Broadcast & Segmented Campaign Engine with Zero Markup on Meta Fees',
       'Conversational AI FAQ Auto-Replies & Contextual Handoff to Live Agents',
@@ -367,7 +367,7 @@ const seoDataMap = {
     outcomes: [
       { title: '98% Message Open Rate', desc: 'Cut through crowded email inboxes with WhatsApp messages that are read within 3 minutes of delivery.' },
       { title: '3x Higher Lead Conversion', desc: 'Interactive buttons, instant AI responses, and frictionless chat checkout drive dramatic conversion improvements.' },
-      { title: 'Zero Risk of Number Banning', desc: 'Official Meta Tech Provider certification guarantees strict compliance with WhatsApp Business policies.' },
+      { title: 'Official Meta Cloud API Compliance', desc: 'Built on official Meta WhatsApp Business Cloud API policies and guidelines rather than unauthorized scraping.' },
       { title: '80% Lower First Response Time', desc: 'Instant AI auto-replies ensure prospective buyers never wait for information during peak sales hours.' }
     ],
     relatedLinks: [
@@ -380,10 +380,10 @@ const seoDataMap = {
       { url: '/services/crm-development', text: 'Custom CRM Development' }
     ],
     customFaqs: [
-      { question: 'What is WhatsApp Coexistence mode and why is it unique to Gyan VaniAi?', answer: 'Standard WhatsApp Business API platforms require you to delete or abandon your WhatsApp mobile app, forcing you to use only their desktop software. With Gyan VaniAi\'s Meta Tech Provider certified Coexistence mode, you keep your existing phone number active on your physical WhatsApp mobile app while simultaneously connecting the number to our multi-agent CRM inbox. Both systems synchronize messages in real time with zero conflict.' },
+      { question: 'What is WhatsApp Coexistence mode and how does Gyan VaniAi support it?', answer: 'Standard WhatsApp Business API setups traditionally disabled the mobile WhatsApp app when connecting to Cloud API software. With Gyan VaniAi\'s official Meta Cloud API Coexistence workflow, you keep your existing phone number active on your WhatsApp Business mobile app while simultaneously syncing messages with our multi-agent CRM inbox.' },
       { question: 'Is this an official Meta WhatsApp solution or an unofficial scraper?', answer: 'This is 100% official Meta WhatsApp Business Cloud API technology. We use official Meta Embedded Signup and comply with all Meta developer policies. Your business number will never be banned for using unauthorized automation or scraping tools.' },
-      { question: 'How does WhatsApp conversation pricing work for Indian and international businesses?', answer: 'Meta charges businesses based on 24-hour conversation categories (Utility, Authentication, Marketing, and Service). With Gyan VaniAi, our platform subscription plans start at ₹1,999/month for Indian businesses ($49/month international), and all Meta conversation fees are billed directly at official Meta pass-through rates with zero markup.' },
-      { question: 'How many team members can use the WhatsApp shared team inbox at the same time?', answer: 'Our Starter plan includes 3 team members, Growth includes 10, Scale includes 25, and Enterprise plans support unlimited team agents with granular role permissions, department routing, and collision detection to prevent two agents from answering the same message.' },
+      { question: 'How does WhatsApp conversation pricing work for Indian and international businesses?', answer: 'Meta charges businesses based on 24-hour conversation categories (Utility, Authentication, Marketing, and Service). With Gyan VaniAi, SaaS subscription plans start at ₹1,999/month ($19/month international), and all Meta conversation fees are billed directly at official Meta pass-through rates with zero markup.' },
+      { question: 'How many team members can use the WhatsApp shared team inbox at the same time?', answer: 'Our Starter plan includes 3 team members, Growth includes 10, Scale includes 30, and Enterprise plans support custom or unlimited team seats with granular role permissions, department routing, and collision detection.' },
       { question: 'Can we send bulk broadcast messages to our customers on WhatsApp?', answer: 'Yes. You can send personalized broadcast campaigns to opted-in customer contact lists using pre-approved Meta message templates, complete with image headers, quick-reply buttons, and dynamic variables (such as customer name and order number).' },
       { question: 'Can customers buy products and pay directly inside WhatsApp?', answer: 'Yes. We support official Meta WhatsApp product catalogs, single/multi-product messages, and integrated payment gateway links (UPI, Razorpay, Stripe) allowing customers to browse, select items, and complete checkout within the WhatsApp interface.' }
     ],
@@ -697,7 +697,7 @@ const seoDataMap = {
   },
   'ai-chatbots': {
     metaTitle: 'Custom AI Chatbot Development (Sub-300ms RAG) | Gyan VaniAi',
-    metaDescription: 'Build custom AI chatbots grounded in your business database. Zero hallucination RAG architecture, sub-300ms responses & WhatsApp/web widget integration.',
+    metaDescription: 'Build custom AI chatbots grounded in your business database. Source-grounded RAG architecture, sub-300ms retrieval & WhatsApp/web widget integration.',
     h1: 'AI Chatbot Development',
     subtitle: 'Intelligent chatbots that answer from your data, hand off to humans with context, and plug into WhatsApp and CRM.',
     overview: 'Gyan VaniAi builds AI chatbots powered by RAG so answers come from your documents and policies, not hallucinations. Chatbots support multi-language conversations, sentiment-aware routing, and seamless escalation to live agents.',
@@ -781,14 +781,14 @@ const seoDataMap = {
       { q: 'Can the voice bot book appointments directly?', a: 'Yes. The bot integrates with Google Calendar, Microsoft Outlook, and Calendly to check real-time availability and book appointments during the call.' },
       { q: 'How does human agent handoff work?', a: 'When the AI encounters an out-of-scope query or high-value caller, it initiates a live SIP transfer to a human agent, providing the rep with a complete call transcript.' },
       { q: 'Does the voice bot integrate with our CRM?', a: 'Yes. Post-call automation logs complete transcripts, call summaries, sentiment scores, and lead qualification data directly into your CRM.' },
-      { q: 'What languages and accents are supported?', a: 'We support over 30 languages and regional accents with natural inflection, customizable tone, and domain-specific vocabulary.' },
+      { q: 'What languages and accents are supported?', a: 'We support multiple languages and regional accents—including English, Hindi, Hinglish, Arabic, Spanish, and French—with customizable tone and domain vocabulary.' },
       { q: 'Can we use our existing business phone numbers?', a: 'Yes. We connect with your existing telephony via SIP trunking, Twilio, Vonage, Plivo, or direct PBX integration without requiring number changes.' },
       { q: 'How do you ensure enterprise security and compliance?', a: 'All voice streams and transcripts are encrypted in transit (TLS) and at rest (AES-256) with strict role-based access controls and configurable retention policies.' }
     ]
   },
   'whatsapp-calling-agent': {
-    metaTitle: 'AI WhatsApp Calling Agent Bot (Sub-300ms Voice) | Gyan VaniAi',
-    metaDescription: 'Automate customer interactions directly over WhatsApp voice calls with sub-300ms AI agents. Instant CRM logging, 24/7 outbound campaigns & live human handoff.',
+    metaTitle: 'AI WhatsApp Calling Agent Bot (Sub-600ms Voice) | Gyan VaniAi',
+    metaDescription: 'Automate customer interactions over WhatsApp voice calls with sub-600ms full-duplex AI agents. Instant CRM logging, 24/7 outbound campaigns & live human handoff.',
     h1: 'WhatsApp Calling Agent Bots',
     subtitle: 'Automate customer interactions directly over WhatsApp voice calls with conversational AI.',
     overview: 'Reach your customers where they are. Our WhatsApp Calling Agent Bots handle inbound and outbound voice calls natively within WhatsApp, providing seamless support and sales automation without requiring traditional telecom infrastructure.',

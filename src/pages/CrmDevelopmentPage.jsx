@@ -37,7 +37,7 @@ const PAGE_URL = `${SITE_URL}/services/crm-development`;
 const crmAiFacts = [
   {
     question: "What is Gyan VaniAi?",
-    answer: "An autonomous AI CRM software engineering platform that builds custom, enterprise-grade revenue workflows, native WhatsApp coexistence, and sub-300ms voice agents."
+    answer: "An autonomous AI CRM software engineering platform that builds custom, enterprise-grade revenue workflows, native WhatsApp coexistence, and low-latency voice agents."
   },
   {
     question: "Who is this solution for?",
@@ -49,7 +49,7 @@ const crmAiFacts = [
   },
   {
     question: "How does it work?",
-    answer: "We engineer custom CRM platforms on modern stack architectures (React, Node.js, PostgreSQL/Firestore) integrated with Meta WhatsApp Cloud API, sub-300ms voice engines, and automated lead scoring algorithms."
+    answer: "We engineer custom CRM platforms on modern stack architectures (React, Node.js, PostgreSQL/Firestore) integrated with Meta WhatsApp Cloud API, sub-600ms full-duplex voice pipelines, and automated lead scoring algorithms."
   },
   {
     question: "Why choose Gyan VaniAi?",
@@ -65,7 +65,7 @@ const crmAiFacts = [
   },
   {
     question: "Key capabilities",
-    answer: "Automated lead scoring, Kanban pipeline visualization, WhatsApp shared inbox, sub-300ms voice AI, Click-to-WhatsApp ad ingestion, and role-based permissions."
+    answer: "Automated lead scoring, Kanban pipeline visualization, WhatsApp shared inbox, full-duplex voice AI, Click-to-WhatsApp ad ingestion, and role-based permissions."
   },
   {
     question: "Implementation",
@@ -186,7 +186,7 @@ export default function CrmDevelopmentPage() {
     },
     {
       q: "Does your custom CRM support Meta WhatsApp Coexistence?",
-      a: "Yes! As an official Meta Tech Provider ecosystem builder, Gyan VaniAi integrates WhatsApp Coexistence natively. Your sales reps can keep using the official WhatsApp mobile app while every conversation automatically mirrors bidirectionally inside your custom CRM desktop inbox."
+      a: "Yes! Gyan VaniAi integrates official Meta WhatsApp Cloud API Coexistence natively. Your sales reps can keep using the official WhatsApp mobile app while every conversation automatically mirrors bidirectionally inside your custom CRM desktop inbox."
     },
     {
       q: "How long does it take to develop and deploy a custom CRM?",

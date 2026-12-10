@@ -13,16 +13,16 @@ import './GuidesAndResources.css';
 export default function VoiceAiLatencyBenchmarkPage() {
   const aiSummaryItems = [
     {
-      question: "What is the Gyan VaniAi Voice AI Latency Benchmark?",
-      answer: "An empirical engineering report evaluating the sub-300ms turnaround pipeline for conversational voice AI agents operating over SIP trunking and WhatsApp voice calling channels."
+      question: "What is the Gyan VaniAi Voice AI Latency Architecture?",
+      answer: "An engineering reference breakdown detailing target stage budgets across VAD, streaming STT, LLM TTFT, and chunked TTS for full-duplex voice pipelines (< 400ms speech turn-taking onset and < 600ms end-to-end telephony)."
     },
     {
-      question: "Why is sub-300ms latency critical for conversational voice AI?",
-      answer: "Human conversation requires an auditory response within 200–300 milliseconds. Higher latencies (800ms to 2,000ms, common in traditional sequential REST voice bots) result in unnatural awkward pauses and frequent conversational interruptions."
+      question: "Why is sub-400ms turn-taking latency critical for conversational voice AI?",
+      answer: "Natural human conversation expects rapid turn-taking responses (targeting ~300–400ms onset and under 600ms end-to-end over telephony). Higher latencies (800ms to 2,000ms in sequential REST voice bots) cause awkward pauses and overlapping speech."
     },
     {
-      question: "How does Gyan VaniAi achieve sub-300ms turnaround?",
-      answer: "Through full-duplex WebSocket and WebRTC audio streaming: streaming VAD (35ms), real-time STT chunking (95ms), LLM speculative first-token generation (75ms), and chunked streaming TTS synthesis (70ms), yielding an end-to-end turnaround of ~275ms."
+      question: "How does Gyan VaniAi target sub-400ms onset and sub-600ms end-to-end latency?",
+      answer: "Through full-duplex WebSocket and WebRTC audio streaming: streaming VAD (~35ms), real-time STT chunking (~95ms), LLM first-token generation (~75ms), chunked TTS synthesis (~70ms), and transport buffering, keeping core speech onset under 400ms and full telephony under 600ms."
     },
     {
       question: "What platforms are supported by Gyan VaniAi Voice AI?",
@@ -69,7 +69,7 @@ export default function VoiceAiLatencyBenchmarkPage() {
       a: "Our full-duplex audio pipeline continuously listens while speaking. When the VAD detects inbound user speech, the system immediately cuts audio playback within 40ms, drops the active TTS buffer, and updates the conversational context."
     },
     {
-      q: "Does sub-300ms voice AI work over standard cellular 4G/5G in India?",
+      q: "How does low-latency voice AI perform over standard cellular 4G/5G in India?",
       a: "Yes. Our edge server network in Mumbai and Delhi ensures round-trip packet transport times under 40ms across Indian mobile networks (Jio, Airtel)."
     },
     {
@@ -81,9 +81,9 @@ export default function VoiceAiLatencyBenchmarkPage() {
   const techSchema = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: 'Voice AI Latency Benchmark: Sub-300ms Conversational Turnaround Engineering',
+    headline: 'Voice AI Latency Architecture: Sub-400ms Onset & Sub-600ms Full-Duplex Engineering',
     image: 'https://www.gyanvaniai.com/hero_dashboard.webp',
-    description: 'Empirical benchmark and architecture breakdown of full-duplex sub-300ms voice AI pipelines across VAD, STT, LLM, and TTS.',
+    description: 'Architecture breakdown and target stage budgets for full-duplex voice AI pipelines (< 400ms onset, < 600ms telephony) across VAD, STT, LLM, and TTS.',
     author: {
       '@type': 'Organization',
       name: 'Gyan VaniAi'
@@ -106,11 +106,11 @@ export default function VoiceAiLatencyBenchmarkPage() {
   return (
     <div className="guide-page">
       <SeoHead
-        title="Voice AI Latency Benchmark 2026 | Sub-300ms Turnaround | Gyan VaniAi"
-        description="Comprehensive technical benchmark of sub-300ms conversational Voice AI. Full pipeline latency breakdown across VAD, streaming STT, LLM TTFT, and TTS."
+        title="Voice AI Latency Architecture 2026 | Gyan VaniAi"
+        description="Technical architecture and latency stage budgets for full-duplex conversational Voice AI (< 400ms onset, < 600ms end-to-end) across VAD, STT, LLM, and TTS."
         canonical="https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
         schema={techSchema}
-        keywords="Voice AI Latency Benchmark, Sub-300ms Voice Bot, Real-Time Voice AI, Streaming STT TTS, WhatsApp Voice Calling Agent"
+        keywords="Voice AI Latency Architecture, Sub-400ms Voice Onset, Sub-600ms Full-Duplex Voice, Streaming STT TTS, WhatsApp Voice Calling Agent"
       />
 
       <section className="guide-hero">
@@ -120,7 +120,7 @@ export default function VoiceAiLatencyBenchmarkPage() {
             <span>Empirical Telemetry & Benchmarks</span>
           </div>
           <h1 className="guide-hero-title">
-            Voice AI Latency Benchmark: Sub-300ms Pipeline Architecture
+            Voice AI Latency Architecture: Sub-400ms Onset &amp; Sub-600ms Telephony
           </h1>
           <p className="guide-hero-subtitle">
             An in-depth technical analysis of full-duplex conversational voice systems. Discover how streaming VAD, speculative inference, and chunked TTS achieve natural conversational cadence.
@@ -129,7 +129,7 @@ export default function VoiceAiLatencyBenchmarkPage() {
       </section>
 
       {/* Direct AI Answer Extraction Block */}
-      <AiAnswerSummaryBlock items={allFaqItems} title="Executive Summary: Sub-300ms Voice Pipeline" />
+      <AiAnswerSummaryBlock items={allFaqItems} title="Executive Summary: Full-Duplex Voice Latency Architecture" />
 
       {/* Latency Pipeline Table */}
       <section className="guide-steps-section">

@@ -24,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getRoutePolicy, SEO_ROUTE_POLICIES } from '../src/config/seoRouteRegistry.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -106,10 +107,11 @@ export async function runRegressionAudit() {
     let route = '/' + rel.replace(/index\.html$/, '').replace(/\.html$/, '');
     route = normalizeRoute(route);
 
+    const policy = getRoutePolicy(route);
     const is404 = route === '/404' || rel === '404.html';
     const isAdmin = route.startsWith('/admin');
     const isNoindex = /<meta[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(rawHtml);
-    const isIndexable = !is404 && !isAdmin && !isNoindex;
+    const isIndexable = !is404 && !isAdmin && !isNoindex && policy.indexable;
 
     // Canonical tag
     const canonicalMatch = rawHtml.match(/<link[^>]*rel=["']canonical["'][^>]*href=["'](.*?)["']/i);
@@ -431,26 +433,36 @@ export async function runRegressionAudit() {
   systemResults['9_image_sitemap_metadata'] = { status: imageIssues.length === 0 ? 'PASS' : 'WARN', details: imageIssues };
 
   // =========================================================================
-  // 10. Hreflang
+  // 10. Hreflang & Language Hygiene
   // =========================================================================
   const hreflangIssues = [];
   for (const page of indexablePages) {
-    for (const tag of page.hreflangTags) {
-      if (!tag.href.startsWith(CANONICAL_ORIGIN)) {
-        criticalErrors.push(`Invalid hreflang URL domain on ${page.route}: ${tag.href}`);
-        hreflangIssues.push(`Invalid hreflang domain on ${page.route}`);
+    if (!/<html[^>]*lang=["']en(?:-[a-zA-Z]{2})?["']/i.test(page.rawHtml)) {
+      criticalErrors.push(`Missing valid <html lang="..."> attribute on ${page.route}`);
+      hreflangIssues.push(`Missing html lang on ${page.route}`);
+    }
+    if (page.hreflangTags.length > 0) {
+      const uniqueTargets = new Set(page.hreflangTags.map((t) => t.href));
+      if (page.hreflangTags.length > 1 && uniqueTargets.size === 1) {
+        criticalErrors.push(`Redundant multi-region hreflang alternates pointing to identical URL on ${page.route}`);
+        hreflangIssues.push(`Redundant hreflang alternates on ${page.route}`);
       }
-      const validLangs = ['en', 'en-US', 'en-IN', 'x-default'];
-      if (!validLangs.includes(tag.lang)) {
-        criticalErrors.push(`Unrecognized or fake hreflang code "${tag.lang}" on ${page.route}`);
-        hreflangIssues.push(`Invalid hreflang code: ${tag.lang}`);
+      for (const tag of page.hreflangTags) {
+        if (!tag.href.startsWith(CANONICAL_ORIGIN)) {
+          criticalErrors.push(`Invalid hreflang URL domain on ${page.route}: ${tag.href}`);
+          hreflangIssues.push(`Invalid hreflang domain on ${page.route}`);
+        }
+        if (!/^[a-z]{2}(?:-[A-Z]{2})?$/.test(tag.lang) && tag.lang !== 'x-default') {
+          criticalErrors.push(`Unrecognized or fake hreflang code "${tag.lang}" on ${page.route}`);
+          hreflangIssues.push(`Invalid hreflang code: ${tag.lang}`);
+        }
       }
     }
   }
   systemResults['10_hreflang'] = { status: hreflangIssues.length === 0 ? 'PASS' : 'FAIL', details: hreflangIssues };
 
   // =========================================================================
-  // 11. JSON-LD Structured Data
+  // 11. JSON-LD Structured Data (supports @graph context inheritance & @id refs)
   // =========================================================================
   const jsonLdIssues = [];
   for (const page of indexablePages) {
@@ -461,15 +473,24 @@ export async function runRegressionAudit() {
     for (const rawJson of page.jsonLdScripts) {
       try {
         const parsed = JSON.parse(rawJson);
-        const schemas = Array.isArray(parsed) ? parsed : [parsed];
-        for (const s of schemas) {
-          if (!s['@context'] || !s['@context'].includes('schema.org')) {
+        const blocks = Array.isArray(parsed) ? parsed : [parsed];
+        for (const block of blocks) {
+          const outerContext = block?.['@context'];
+          if (!outerContext || !String(outerContext).includes('schema.org')) {
             criticalErrors.push(`Malformed JSON-LD schema without schema.org @context on ${page.route}`);
             jsonLdIssues.push(`Missing @context on ${page.route}`);
           }
-          if (!s['@type']) {
-            criticalErrors.push(`Malformed JSON-LD schema without @type on ${page.route}`);
-            jsonLdIssues.push(`Missing @type on ${page.route}`);
+          const nodes = Array.isArray(block?.['@graph']) ? block['@graph'] : [block];
+          for (const node of nodes) {
+            if (!node || typeof node !== 'object') {
+              criticalErrors.push(`Invalid JSON-LD node inside @graph on ${page.route}`);
+              jsonLdIssues.push(`Invalid node on ${page.route}`);
+              continue;
+            }
+            if (!node['@type'] && !node['@id']) {
+              criticalErrors.push(`Malformed JSON-LD node missing both @type and @id on ${page.route}`);
+              jsonLdIssues.push(`Missing @type on ${page.route}`);
+            }
           }
         }
       } catch (err) {
@@ -619,13 +640,24 @@ export async function runRegressionAudit() {
   systemResults['19_redirect_chains'] = { status: redirectChains.length === 0 ? 'PASS' : 'FAIL', details: redirectChains };
 
   // =========================================================================
-  // 20. Noindex Rules
+  // 20. Noindex & Policy Exclusion Rules
   // =========================================================================
   const noindexIssues = [];
   for (const page of indexablePages) {
     if (page.isNoindex) {
       criticalErrors.push(`Accidental noindex detected on important public page: ${page.route}`);
       noindexIssues.push(`Accidental noindex on ${page.route}`);
+    }
+  }
+  for (const [policyRoute, policy] of Object.entries(SEO_ROUTE_POLICIES)) {
+    const p = pageMap.get(policyRoute);
+    if (p && !policy.indexable && !p.isNoindex) {
+      criticalErrors.push(`Policy-excluded route ${policyRoute} is missing required noindex meta tag`);
+      noindexIssues.push(`Missing noindex on ${policyRoute}`);
+    }
+    if (!policy.includeInSitemap && sitemapSet.has(`${CANONICAL_ORIGIN}${policyRoute}`)) {
+      criticalErrors.push(`Policy-excluded route ${policyRoute} leaked into sitemap.xml`);
+      noindexIssues.push(`Sitemap leak for ${policyRoute}`);
     }
   }
   systemResults['20_noindex_rules'] = { status: noindexIssues.length === 0 ? 'PASS' : 'FAIL', details: noindexIssues };
@@ -849,6 +881,7 @@ export async function runRegressionAudit() {
   // =========================================================================
   const roadmapIssues = [];
   const roadmapPages = [
+    '/resources',
     '/services/whatsapp-catalog-crm',
     '/tools/whatsapp-pricing-calculator',
     '/guides/crm-migration',

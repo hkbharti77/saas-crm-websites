@@ -38,6 +38,7 @@ import Unsubscribe from './pages/Unsubscribe';
 import WhatsAppCatalogCrmPage from './pages/WhatsAppCatalogCrmPage';
 import WhatsAppPricingCalculatorPage from './pages/WhatsAppPricingCalculatorPage';
 import CrmMigrationGuidePage from './pages/CrmMigrationGuidePage';
+import ResourcesHubPage from './pages/ResourcesHubPage';
 import VoiceAiLatencyBenchmarkPage from './pages/VoiceAiLatencyBenchmarkPage';
 import SipArchitectureGuidePage from './pages/SipArchitectureGuidePage';
 import VoiceAiInfrastructurePage from './pages/VoiceAiInfrastructurePage';
@@ -83,6 +84,7 @@ function ServerApp() {
             />
             <Route path="/compare/*" element={<Navigate to="/compare" replace />} />
             <Route path="/guides/crm-migration" element={<CrmMigrationGuidePage />} />
+            <Route path="/resources" element={<ResourcesHubPage />} />
             <Route path="/resources/voice-ai-latency-benchmark" element={<VoiceAiLatencyBenchmarkPage />} />
             <Route path="/resources/sip-architecture" element={<SipArchitectureGuidePage />} />
             <Route path="/resources/voice-ai-infrastructure" element={<VoiceAiInfrastructurePage />} />

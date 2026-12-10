@@ -17,7 +17,6 @@ import './WhereToFindUsPage.css';
 
 export default function WhereToFindUsPage() {
   const verifiedAssets = authorityData.existingAuthority;
-  const acquisitionPlatforms = authorityData.recommendedAcquisitions;
 
   const faqs = [
     {
@@ -46,7 +45,7 @@ export default function WhereToFindUsPage() {
         canonical="https://www.gyanvaniai.com/resources/where-to-find-us"
         schema={[{
           "@context": "https://schema.org",
-          "@type": "WebPage",
+          "@type": "ContactPage",
           "name": "Where to Find Gyan VaniAi - Official Brand Verification",
           "url": "https://www.gyanvaniai.com/resources/where-to-find-us",
           "description": "Directory of verified corporate profiles, developer resources, office location on Google Maps, and official listings for Gyan VaniAi.",
@@ -217,40 +216,7 @@ export default function WhereToFindUsPage() {
         </div>
       </section>
 
-      {/* Section 2: Directory Listings & Ecosystem Profiles */}
-      <section className="where-ecosystem-section">
-        <div className="container">
-          <div className="where-section-header">
-            <span className="where-pill-target">B2B SaaS Ecosystem</span>
-            <h2 className="where-section-title">Software Directories & Ecosystem Verification</h2>
-            <p className="where-section-desc">
-              We maintain active profiles and submission tracking across international SaaS marketplaces, enterprise software review sites, and AI discovery hubs.
-            </p>
-          </div>
-
-          <div className="where-cards-grid">
-            {acquisitionPlatforms.map((plat, idx) => (
-              <div key={idx} className="where-profile-card opportunity">
-                <div className="where-card-top">
-                  <span className="where-platform-name">{plat.platform}</span>
-                  <span className="where-status-target">{plat.status}</span>
-                </div>
-                <p className="where-card-desc">{plat.description}</p>
-                <div className="where-card-meta">
-                  <div><strong>Category:</strong> {plat.category}</div>
-                  <div><strong>Official Listing Page:</strong> <code>{plat.targetPage}</code></div>
-                </div>
-                <div className="where-card-footer">
-                  <a href={plat.submissionUrl} target="_blank" rel="noopener noreferrer" className="where-action-btn secondary">
-                    <span>Directory Hub</span>
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Verified channels only; pending directory acquisition targets live in internal SEO telemetry */}
 
       {/* Internal Navigation links to related hubs */}
       <section className="where-nav-section">

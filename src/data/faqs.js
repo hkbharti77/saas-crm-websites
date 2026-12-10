@@ -34,15 +34,15 @@ export const defaultFaqs = [
   // High-intent commercial queries
   {
     question: 'What is the difference between WhatsApp Coexistence and WhatsApp Business API?',
-    answer: 'WhatsApp Coexistence lets you keep your personal WhatsApp app running on your existing number while Gyan VaniAi runs business automation in parallel — no number change needed. The standard WhatsApp Business API replaces personal access entirely. Our Coexistence solution is Meta Tech Provider certified and ideal for sales teams that need both personal and business messaging on one device.'
+    answer: 'WhatsApp Coexistence lets you keep your personal WhatsApp app running on your existing number while Gyan VaniAi runs business automation in parallel — no number change needed. The standard WhatsApp Business API replaces personal access entirely. Our Coexistence integration uses the official Meta WhatsApp Business Cloud API so sales teams can combine mobile and web CRM messaging on one number.'
   },
   {
     question: 'How much does an AI CRM system cost?',
-    answer: 'Pricing depends on features and team size. Our AI CRM packages start from ₹8,000/month for India-based clients and $99/month for international clients. Enterprise custom builds are scoped per project with a detailed technical proposal. Book a free consultation for an exact quote tailored to your requirements.'
+    answer: 'SaaS AI CRM plans start at ₹1,999/month ($19/mo) for Starter, ₹4,999/month ($59/mo) for Growth, and ₹9,999/month ($119/mo) for Scale, each with a 7-day free trial and 0% markup on Meta conversation fees. Fixed-timeline Transparent Engineering Partnerships (custom WhatsApp AI setup, Voice AI, Hybrid RAG, and 100% IP ownership) start at ₹24,999 ($299).'
   },
   {
     question: 'Can your AI chatbots handle voice calls?',
-    answer: 'Yes. Our Voice AI agents handle both inbound support calls and outbound lead qualification campaigns. They use natural speech synthesis with sub-300ms response times and can seamlessly hand off to a live human agent when needed, with full conversation context preserved.'
+    answer: 'Yes. Our Voice AI agents handle both inbound support calls and outbound lead qualification campaigns using streaming speech synthesis engineered for sub-400ms turn-taking and sub-600ms full-duplex pipelines, with warm handoff to a live human agent whenever needed.'
   },
   {
     question: 'Is my data secure? What compliance standards do you follow?',
@@ -54,11 +54,11 @@ export const defaultFaqs = [
   },
   {
     question: 'How does your AI lead scoring work?',
-    answer: 'Our ML models score leads on 50+ behavioral and firmographic signals — including page visits, WhatsApp interaction patterns, email opens, company size, and job title. Scores update in real-time and automatically trigger routing rules to assign the right lead to the right rep at the right moment.'
+    answer: 'Our lead scoring models evaluate behavioral and firmographic signals — including page visits, WhatsApp interaction patterns, email opens, company size, and job title — to prioritize leads in real time and trigger automated routing rules.'
   },
   {
     question: 'Can your AI agents work in multiple languages?',
-    answer: 'Yes. Our AI chatbots and voice agents support 30+ languages including Hindi, Arabic, Spanish, French, German, Mandarin, Bahasa Indonesia, and more. Language detection is automatic based on the customer\'s input, with zero configuration required on your end.'
+    answer: 'Yes. Our AI chatbots and voice agents support multilingual conversations including English, Hindi, Hinglish, Arabic, Spanish, French, German, and additional regional languages with automatic language detection.'
   },
   {
     question: 'What happens if the AI cannot answer a customer question?',
@@ -70,7 +70,7 @@ export const defaultFaqs = [
   },
   {
     question: 'Can I use your WhatsApp automation without changing my existing phone number?',
-    answer: 'Yes, through our WhatsApp Coexistence platform. You keep your existing personal number active on your phone app while our system handles business automation, broadcasts, and team inbox management on the same number simultaneously. This is unique to our Meta Tech Provider certified solution.'
+    answer: 'Yes, through our WhatsApp Coexistence integration. You keep your existing personal number active on your phone app while our system handles business automation, broadcasts, and team inbox management on the same number simultaneously via the official Meta Cloud API.'
   },
   {
     question: 'Do you build websites with integrated WhatsApp booking and appointment scheduling in Bihar?',

@@ -5,7 +5,7 @@ import { ShieldCheck, CreditCard, RefreshCcw, Gauge } from 'lucide-react';
 import SEOHead from '../components/SeoHead';
 import Pricing from '../components/Pricing';
 import EngineeringPartnerships from '../components/EngineeringPartnerships';
-import { PRICING_CONFIG } from '../config/pricingConfig';
+import { PRICING_CONFIG, formatPlanDualPrice } from '../config/pricingConfig';
 import {
   PRICING_VIEW_MODES,
   ENGINEERING_PARTNERSHIPS_HEADER,
@@ -16,6 +16,7 @@ import {
   pricingProductSchema,
   pricingFaqSchema,
 } from '../utils/pricingSchemas';
+import { softwareAppSchema } from '../utils/schemas';
 import { MOTION_EASE } from '../lib/motion.config';
 import './PricingPages.css';
 
@@ -46,6 +47,7 @@ export default function PricingPage() {
   const isPartnerships = activeMode === PRICING_VIEW_MODES.PARTNERSHIPS;
 
   const schema = [
+    softwareAppSchema(),
     engineeringPartnershipsSchema(),
     pricingProductSchema(),
     pricingFaqSchema(PRICING_CONFIG.faqs),
@@ -234,6 +236,123 @@ export default function PricingPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Persistent SaaS plan comparison & direct crawlable plan links (always present in SSR/SSG HTML) */}
+      <section className="pricing-directory-section" aria-labelledby="pricing-comparison-heading">
+        <div className="container">
+          <div className="pricing-directory-header">
+            <h2 id="pricing-comparison-heading" className="pricing-directory-title">
+              Compare SaaS AI CRM Plans Side by Side
+            </h2>
+            <p className="pricing-directory-subtitle">
+              All SaaS plans include a 7-day free trial and 0% markup on Meta WhatsApp conversation fees. Explore each tier&rsquo;s dedicated specification page below.
+            </p>
+          </div>
+
+          <div className="pricing-directory-table-wrap">
+            <table className="pricing-directory-table">
+              <thead>
+                <tr>
+                  <th scope="col">Plan Feature</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <th key={p.plan} scope="col">
+                      <Link to={`/pricing/${p.plan}`} className="pricing-directory-plan-link">
+                        {p.name}
+                      </Link>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Monthly Price</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.price ? `${formatPlanDualPrice(p.price, 'monthly')}/mo` : 'Custom Quote'}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Annual Billing ({PRICING_CONFIG.yearlyDiscountPct}% off)</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.price ? `${formatPlanDualPrice(p.price, 'yearly')}/mo` : 'Custom SLA'}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Team Members</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.limits.team_members === 'unlimited' ? 'Unlimited' : p.limits.team_members}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Contacts</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.limits.contacts === 'custom'
+                        ? 'Custom'
+                        : Number(p.limits.contacts).toLocaleString('en-IN')}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">AI / RAG Interactions</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.limits.ai_interactions === 'custom'
+                        ? 'Custom'
+                        : `${Number(p.limits.ai_interactions).toLocaleString('en-IN')}/mo`}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Voice Bot Minutes</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.limits.voice_minutes === 'custom'
+                        ? 'Custom'
+                        : `${Number(p.limits.voice_minutes).toLocaleString('en-IN')}/mo`}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">AI Calling Minutes</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      {p.limits.calling_minutes === 'custom'
+                        ? 'Custom'
+                        : p.limits.calling_minutes === 0
+                          ? 'Add-on available'
+                          : `${Number(p.limits.calling_minutes).toLocaleString('en-IN')}/mo`}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Full Plan Spec</th>
+                  {PRICING_CONFIG.plans.map((p) => (
+                    <td key={p.plan}>
+                      <Link to={`/pricing/${p.plan}`} className="pricing-directory-cta">
+                        View {p.name} →
+                      </Link>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="pricing-directory-related">
+            <span>Explore related capabilities:</span>
+            <Link to="/services/whatsapp-coexistence">WhatsApp Coexistence</Link>
+            <Link to="/services/ai-chatbots">AI RAG Chatbots</Link>
+            <Link to="/services/voice-bot-assistant">Voice AI Assistants</Link>
+            <Link to="/compare">Platform Comparisons</Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

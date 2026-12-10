@@ -87,7 +87,7 @@ const capabilityCards = [
     num: '01',
     icon: <PhoneCall size={22} className="cap-icon" />,
     title: 'AI Voice Conversations',
-    desc: 'Low-latency full-duplex conversational voice agents that understand natural cadence, handle interruptions (barge-in), and speak naturally in 30+ languages.'
+    desc: 'Low-latency full-duplex conversational voice agents that understand natural cadence, handle interruptions (barge-in), and converse naturally across multiple languages.'
   },
   {
     num: '02',
@@ -255,7 +255,7 @@ const pageFaqs = [
   },
   {
     q: 'Can the calling agent access our internal knowledge base and pricing?',
-    a: 'Yes. Our platform uses Retrieval-Augmented Generation (RAG) with tenant-isolated vector databases. The agent retrieves verified pricing, technical specifications, and policy answers from your uploaded documents with zero hallucination.'
+    a: 'Yes. Our platform uses Retrieval-Augmented Generation (RAG) with tenant-isolated vector databases so the agent retrieves verified pricing, technical specifications, and policy answers directly from your uploaded documents with retrieval guardrails.'
   },
   {
     q: 'Can the calling agent schedule calendar appointments live on the call?',
@@ -263,7 +263,7 @@ const pageFaqs = [
   },
   {
     q: 'What WhatsApp infrastructure is required to get started?',
-    a: 'You only need an official WhatsApp Business Account (WABA). As a certified Meta Tech Provider ecosystem, we configure the official WhatsApp Cloud API with Voice calling capabilities on your verified business phone number with zero downtime.'
+    a: 'You only need an official WhatsApp Business Account (WABA). Using official Meta Cloud API workflows, we configure WhatsApp Business voice calling capabilities on your verified business phone number without migrating off your number.'
   },
   {
     q: 'How long does implementation and deployment typically take?',
@@ -399,7 +399,7 @@ export default function WhatsAppCallingAgentPage() {
                 </h1>
 
                 <p className="wa-hero-lead">
-                  Deploy intelligent WhatsApp voice agents that converse naturally in 30+ languages, qualify inbound prospects in real time, update your CRM automatically, and route high-value deals to live reps.
+                  Deploy intelligent WhatsApp voice agents that converse naturally across multiple languages, qualify inbound prospects in real time, update your CRM automatically, and route high-value deals to live reps.
                 </p>
 
                 <div className="wa-hero-cta-group">
@@ -563,7 +563,7 @@ export default function WhatsAppCallingAgentPage() {
               <div className="wa-trust-separator" aria-hidden="true">•</div>
               <div className="wa-trust-item">
                 <Mic size={17} className="wa-trust-icon" />
-                <span>Sub-300ms Voice AI</span>
+                <span>Sub-400ms Voice Onset</span>
               </div>
               <div className="wa-trust-separator" aria-hidden="true">•</div>
               <div className="wa-trust-item">

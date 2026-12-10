@@ -239,6 +239,7 @@ export default function Footer({
               <Link to="/compare" className="footer-link">Platform Comparisons</Link>
               <Link to="/compare/wati-vs-respond-io-vs-gyanvaniai" className="footer-link">Gyan VaniAi vs Wati &amp; Respond.io</Link>
               <Link to="/guides/crm-migration" className="footer-link">CRM Migration Guide</Link>
+              <Link to="/resources" className="footer-link">Resources Hub</Link>
               <Link to="/resources/voice-ai-latency-benchmark" className="footer-link">Voice AI Latency Benchmark</Link>
               <Link to="/resources/sip-architecture" className="footer-link">SIP Architecture</Link>
               <Link to="/resources/voice-ai-infrastructure" className="footer-link">Voice AI Infrastructure</Link>

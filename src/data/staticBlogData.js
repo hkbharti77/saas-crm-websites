@@ -86,7 +86,7 @@ export const STATIC_BLOG_FALLBACKS = {
 
       <h2>Real-World Operational Workflows</h2>
       <h3>Autonomous Lead Qualification and Routing</h3>
-      <p>Instead of manual sales triage, inbound leads from WhatsApp and web are scored dynamically on 50+ signals by specialized agents, synchronized into <a href="/services/lead-management">lead management pipelines</a>, and assigned to reps instantly.</p>
+      <p>Instead of manual sales triage, inbound leads from WhatsApp and web are scored dynamically on behavioral and firmographic signals by specialized agents, synchronized into <a href="/services/lead-management">lead management pipelines</a>, and assigned to reps instantly.</p>
 
       <h3>Sales Workflow Acceleration</h3>
       <p>Coordinated agent swarms handle meeting scheduling, CRM field updates, quotation generation, and multi-touch follow-ups, driving high-velocity <a href="/services/sales-automation">sales automation</a> across the entire enterprise revenue pipeline.</p>
@@ -100,7 +100,7 @@ export const STATIC_BLOG_FALLBACKS = {
   'secure-rag-pipelines-enterprise': {
     id: 'secure-rag-pipelines-enterprise',
     slugId: 'secure-rag-pipelines-enterprise',
-    title: 'Building Zero-Hallucination Secure RAG Pipelines for Enterprise Systems',
+    title: 'Building Citation-Grounded Secure RAG Pipelines for Enterprise Systems',
     category: 'RAG & Security',
     author: 'GyanVaniAi',
     authorRole: 'Enterprise Systems & AI Research Group at Gyan VaniAi',

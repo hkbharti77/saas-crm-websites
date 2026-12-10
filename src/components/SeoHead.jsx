@@ -144,6 +144,32 @@ export default function SEOHead({
     }
   }
 
+  // Ensure every indexable page declares a canonical page-level Schema.org node
+  const PAGE_LEVEL_TYPES = new Set([
+    'WebPage',
+    'AboutPage',
+    'ContactPage',
+    'CollectionPage',
+    'Article',
+    'BlogPosting',
+    'TechArticle',
+  ]);
+  const hasPageSchema = schemas.some((s) => {
+    const t = s && s['@type'];
+    const types = Array.isArray(t) ? t : [t];
+    return types.some((name) => PAGE_LEVEL_TYPES.has(name));
+  });
+  if (!noindex && effectiveCanonical && !hasPageSchema) {
+    schemas.push({
+      '@type': 'WebPage',
+      '@id': `${effectiveCanonical}#webpage`,
+      url: effectiveCanonical,
+      name: title,
+      description,
+      isPartOf: { '@id': 'https://www.gyanvaniai.com/#website' },
+    });
+  }
+
   // Emit a single unified Schema.org @graph for unambiguous entity linking across AI crawlers
   const graphNodes = schemas.map((node) => {
     if (!node || typeof node !== 'object') return node;

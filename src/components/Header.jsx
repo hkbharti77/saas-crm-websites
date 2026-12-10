@@ -47,7 +47,7 @@ const SOLUTIONS_CATEGORIES = [
       },
       {
         title: 'Voice Bot Assistant',
-        desc: 'Sub-300ms voice AI over phone & WhatsApp',
+        desc: 'Sub-400ms voice onset over phone & WhatsApp',
         to: '/services/voice-bot-assistant',
         icon: <PhoneCall size={16} />,
       },
@@ -177,7 +177,7 @@ const RESOURCES_LIST = [
   },
   {
     title: 'Voice AI Latency Benchmark',
-    desc: 'Sub-300ms audio telemetry & benchmark stats',
+    desc: 'Streaming voice AI latency architecture & stages',
     to: '/resources/voice-ai-latency-benchmark',
     icon: <PhoneCall size={16} />,
     prefetch: () => import('../pages/VoiceAiLatencyBenchmarkPage'),

@@ -185,7 +185,7 @@ export default function AIChatbotsPage() {
     {
       title: 'Natural Language Understanding',
       icon: <BrainCircuit size={20} />,
-      desc: 'Accurately parses user intentions, colloquial language, and domain terminology across 30+ languages.'
+      desc: 'Accurately parses user intentions, colloquial language, and domain terminology across multiple languages.'
     },
     {
       title: 'RAG / Knowledge Base',
@@ -231,7 +231,7 @@ export default function AIChatbotsPage() {
     },
     {
       q: 'Can the chatbot use our business knowledge?',
-      a: 'Yes. We implement Retrieval-Augmented Generation (RAG) with tenant-isolated vector databases. The chatbot searches your approved documents, FAQs, catalogs, and policies in real time to generate accurate answers with zero hallucination.'
+      a: 'Yes. We implement Retrieval-Augmented Generation (RAG) with tenant-isolated vector databases. The chatbot searches your approved documents, FAQs, catalogs, and policies in real time to return citation-grounded answers and minimize hallucinations.'
     },
     {
       q: 'Can it connect with our CRM?',
@@ -444,7 +444,7 @@ export default function AIChatbotsPage() {
                 </li>
                 <li className="chatbots-overview-check-item">
                   <CheckCircle2 size={16} className="chatbots-overview-check-icon" />
-                  <span>Zero hallucination via tenant-isolated RAG</span>
+                  <span>Citation-grounded tenant-isolated RAG</span>
                 </li>
               </ul>
             </div>

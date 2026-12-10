@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-10T05:10:59.294Z",
+  "timestamp": "2026-12-10T06:47:30.108Z",
   "canonicalOrigin": "https://www.gyanvaniai.com",
   "summary": {
-    "totalPagesAudited": 59,
-    "indexablePagesCount": 56,
+    "totalPagesAudited": 60,
+    "indexablePagesCount": 57,
     "nonIndexablePagesCount": 3,
     "canonicalIssuesCount": 0,
     "hreflangIssuesCount": 0,
@@ -130,6 +130,10 @@
         "canonical": "https://www.gyanvaniai.com/privacy"
       },
       {
+        "route": "/resources",
+        "canonical": "https://www.gyanvaniai.com/resources"
+      },
+      {
         "route": "/resources/mcp-ai-agent-tool-calling",
         "canonical": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
       },
@@ -242,1893 +246,713 @@
   },
   "hreflangAudit": {
     "status": "PASS",
-    "declaredAlternates": [
-      {
-        "route": "/about",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/about"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/about"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/about"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/about"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/about"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/about"
-          }
-        ]
-      },
-      {
-        "route": "/blog",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/blog"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/blog"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/blog"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/blog"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/blog"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/blog"
-          }
-        ]
-      },
-      {
-        "route": "/blog/multi-agent-orchestration-future",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future"
-          }
-        ]
-      },
-      {
-        "route": "/blog/secure-rag-pipelines-enterprise",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise"
-          }
-        ]
-      },
-      {
-        "route": "/blog/whatsapp-business-api-automation",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation"
-          }
-        ]
-      },
-      {
-        "route": "/compare/custom-ai-crm-vs-off-the-shelf",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf"
-          }
-        ]
-      },
-      {
-        "route": "/compare",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/compare"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/compare"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/compare"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/compare"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/compare"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/compare"
-          }
-        ]
-      },
-      {
-        "route": "/compare/wati-vs-respond-io-vs-gyanvaniai",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai"
-          }
-        ]
-      },
-      {
-        "route": "/documentation",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/documentation"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/documentation"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/documentation"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/documentation"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/documentation"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/documentation"
-          }
-        ]
-      },
-      {
-        "route": "/guides/crm-migration",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/guides/crm-migration"
-          }
-        ]
-      },
-      {
-        "route": "/",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/"
-          }
-        ]
-      },
-      {
-        "route": "/industries/education",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/education"
-          }
-        ]
-      },
-      {
-        "route": "/industries/enterprise",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/enterprise"
-          }
-        ]
-      },
-      {
-        "route": "/industries/finance",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/finance"
-          }
-        ]
-      },
-      {
-        "route": "/industries/government",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/government"
-          }
-        ]
-      },
-      {
-        "route": "/industries/healthcare",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/healthcare"
-          }
-        ]
-      },
-      {
-        "route": "/industries/hospitality",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/hospitality"
-          }
-        ]
-      },
-      {
-        "route": "/industries/legal",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/legal"
-          }
-        ]
-      },
-      {
-        "route": "/industries/logistics",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/logistics"
-          }
-        ]
-      },
-      {
-        "route": "/industries/manufacturing",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/manufacturing"
-          }
-        ]
-      },
-      {
-        "route": "/industries/real-estate",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/real-estate"
-          }
-        ]
-      },
-      {
-        "route": "/industries/retail",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/retail"
-          }
-        ]
-      },
-      {
-        "route": "/industries/travel",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/industries/travel"
-          }
-        ]
-      },
-      {
-        "route": "/pricing/enterprise",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/pricing/enterprise"
-          }
-        ]
-      },
-      {
-        "route": "/pricing/growth",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/pricing/growth"
-          }
-        ]
-      },
-      {
-        "route": "/pricing",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/pricing"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/pricing"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/pricing"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/pricing"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/pricing"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/pricing"
-          }
-        ]
-      },
-      {
-        "route": "/pricing/scale",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/pricing/scale"
-          }
-        ]
-      },
-      {
-        "route": "/pricing/starter",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/pricing/starter"
-          }
-        ]
-      },
-      {
-        "route": "/privacy",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/privacy"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/privacy"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/privacy"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/privacy"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/privacy"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/privacy"
-          }
-        ]
-      },
-      {
-        "route": "/resources/mcp-ai-agent-tool-calling",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling"
-          }
-        ]
-      },
-      {
-        "route": "/resources/sip-architecture",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/resources/sip-architecture"
-          }
-        ]
-      },
-      {
-        "route": "/resources/voice-ai-infrastructure",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure"
-          }
-        ]
-      },
-      {
-        "route": "/resources/voice-ai-latency-benchmark",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark"
-          }
-        ]
-      },
-      {
-        "route": "/resources/where-to-find-us",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/resources/where-to-find-us"
-          }
-        ]
-      },
-      {
-        "route": "/security",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/security"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/security"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/security"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/security"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/security"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/security"
-          }
-        ]
-      },
-      {
-        "route": "/services/ai-agent-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/ai-agent-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/ai-chatbots",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/ai-chatbots"
-          }
-        ]
-      },
-      {
-        "route": "/services/ai-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/ai-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/crm-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/crm-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/erp-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/erp-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/hrms-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/hrms-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/human-handoff-systems",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/human-handoff-systems"
-          }
-        ]
-      },
-      {
-        "route": "/services/ivr-solutions",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/ivr-solutions"
-          }
-        ]
-      },
-      {
-        "route": "/services/lead-management",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/lead-management"
-          }
-        ]
-      },
-      {
-        "route": "/services/mobile-app-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/mobile-app-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/phone-call-agent",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/phone-call-agent"
-          }
-        ]
-      },
-      {
-        "route": "/services/sales-automation",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/sales-automation"
-          }
-        ]
-      },
-      {
-        "route": "/services/voice-bot-assistant",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/voice-bot-assistant"
-          }
-        ]
-      },
-      {
-        "route": "/services/web-development",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/web-development"
-          }
-        ]
-      },
-      {
-        "route": "/services/website-whatsapp-booking-bihar",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar"
-          }
-        ]
-      },
-      {
-        "route": "/services/whatsapp-automation",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-automation"
-          }
-        ]
-      },
-      {
-        "route": "/services/whatsapp-calling-agent",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-calling-agent"
-          }
-        ]
-      },
-      {
-        "route": "/services/whatsapp-catalog-crm",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm"
-          }
-        ]
-      },
-      {
-        "route": "/services/whatsapp-coexistence",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/services/whatsapp-coexistence"
-          }
-        ]
-      },
-      {
-        "route": "/terms",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/terms"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/terms"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/terms"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/terms"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/terms"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/terms"
-          }
-        ]
-      },
-      {
-        "route": "/tools/whatsapp-pricing-calculator",
-        "hreflangs": [
-          {
-            "lang": "en-IN",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          },
-          {
-            "lang": "en-US",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          },
-          {
-            "lang": "en-GB",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          },
-          {
-            "lang": "en-AE",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          },
-          {
-            "lang": "en-SG",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          },
-          {
-            "lang": "x-default",
-            "href": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator"
-          }
-        ]
-      }
-    ],
+    "declaredAlternates": [],
     "issues": []
   },
   "schemaAudit": {
     "detectedTypesSummary": {
-      "FAQPage": 8,
-      "BreadcrumbList": 1
+      "Organization": 60,
+      "WebSite": 60,
+      "SpeakableSpecification": 60,
+      "BreadcrumbList": 56,
+      "AboutPage": 1,
+      "Blog": 1,
+      "ItemList": 4,
+      "WebPage": 45,
+      "FAQPage": 49,
+      "BlogPosting": 3,
+      "TechArticle": 6,
+      "LocalBusiness": 3,
+      "Service": 22,
+      "Product": 5,
+      "SoftwareApplication": 4,
+      "CollectionPage": 1,
+      "ContactPage": 1,
+      "Place": 1
     },
     "issues": [],
     "detailsByRoute": {
       "/404": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 3,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1
+        }
       },
       "/about": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "AboutPage": 1
+        }
       },
       "/blog": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Blog": 1,
+          "BreadcrumbList": 1,
+          "ItemList": 1,
+          "WebPage": 1
+        }
       },
       "/blog/multi-agent-orchestration-future": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "FAQPage": 1,
+          "BlogPosting": 1,
+          "BreadcrumbList": 1
+        }
       },
       "/blog/secure-rag-pipelines-enterprise": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "FAQPage": 1,
+          "BlogPosting": 1,
+          "BreadcrumbList": 1
+        }
       },
       "/blog/whatsapp-business-api-automation": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "FAQPage": 1,
+          "BlogPosting": 1,
+          "BreadcrumbList": 1
+        }
       },
       "/compare/custom-ai-crm-vs-off-the-shelf": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "ItemList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/compare": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "ItemList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/compare/wati-vs-respond-io-vs-gyanvaniai": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "ItemList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/documentation": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1
+        }
       },
       "/guides/crm-migration": {
-        "totalSchemas": 2,
+        "totalSchemas": 6,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1,
           "FAQPage": 1
         }
       },
       "/": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/education": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/enterprise": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/finance": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/government": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/healthcare": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/hospitality": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/legal": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/logistics": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/manufacturing": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/real-estate": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/retail": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/industries/travel": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/pricing/enterprise": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/pricing/growth": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/pricing": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/pricing/scale": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/pricing/starter": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/privacy": {
-        "totalSchemas": 1,
-        "types": {}
-      },
-      "/resources/mcp-ai-agent-tool-calling": {
-        "totalSchemas": 2,
+        "totalSchemas": 6,
         "types": {
-          "FAQPage": 1
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "LocalBusiness": 1,
+          "FAQPage": 1,
+          "WebPage": 1
         }
       },
-      "/resources/sip-architecture": {
-        "totalSchemas": 3,
+      "/industries/education": {
+        "totalSchemas": 6,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
           "BreadcrumbList": 1,
           "FAQPage": 1
         }
       },
-      "/resources/voice-ai-infrastructure": {
-        "totalSchemas": 2,
+      "/industries/enterprise": {
+        "totalSchemas": 6,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/industries/finance": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "WebPage": 1
+        }
+      },
+      "/industries/government": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/industries/healthcare": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/industries/hospitality": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/industries/legal": {
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/industries/logistics": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/industries/manufacturing": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/industries/real-estate": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/industries/retail": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/industries/travel": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "WebPage": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1
+        }
+      },
+      "/pricing/enterprise": {
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Product": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/pricing/growth": {
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Product": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/pricing": {
+        "totalSchemas": 9,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "SoftwareApplication": 1,
+          "Service": 1,
+          "Product": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/pricing/scale": {
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Product": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/pricing/starter": {
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Product": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
+      },
+      "/privacy": {
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "WebPage": 1
+        }
+      },
+      "/resources": {
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "CollectionPage": 1
+        }
+      },
+      "/resources/mcp-ai-agent-tool-calling": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1,
+          "FAQPage": 1
+        }
+      },
+      "/resources/sip-architecture": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1,
+          "FAQPage": 1
+        }
+      },
+      "/resources/voice-ai-infrastructure": {
+        "totalSchemas": 6,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1,
           "FAQPage": 1
         }
       },
       "/resources/voice-ai-latency-benchmark": {
-        "totalSchemas": 2,
+        "totalSchemas": 6,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "TechArticle": 1,
           "FAQPage": 1
         }
       },
       "/resources/where-to-find-us": {
-        "totalSchemas": 2,
+        "totalSchemas": 7,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "ContactPage": 1,
+          "LocalBusiness": 1,
           "FAQPage": 1
         }
       },
       "/security": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "WebPage": 1
+        }
       },
       "/seo/ai-visibility": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 3,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1
+        }
       },
       "/services/ai-agent-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/ai-chatbots": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/ai-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/crm-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 8,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "SoftwareApplication": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/erp-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/hrms-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 8,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "SoftwareApplication": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/human-handoff-systems": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/ivr-solutions": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/lead-management": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/mobile-app-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/phone-call-agent": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/sales-automation": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/voice-bot-assistant": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/web-development": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/website-whatsapp-booking-bihar": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 9,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Place": 1,
+          "Service": 1,
+          "LocalBusiness": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/whatsapp-automation": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/whatsapp-calling-agent": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "Service": 1,
+          "BreadcrumbList": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/services/whatsapp-catalog-crm": {
-        "totalSchemas": 2,
+        "totalSchemas": 7,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "WebPage": 1,
           "FAQPage": 1
         }
       },
       "/services/whatsapp-coexistence": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 7,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "Service": 1,
+          "FAQPage": 1,
+          "WebPage": 1
+        }
       },
       "/terms": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 5,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "WebPage": 1
+        }
       },
       "/tools/whatsapp-pricing-calculator": {
-        "totalSchemas": 2,
+        "totalSchemas": 7,
         "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1,
+          "BreadcrumbList": 1,
+          "SoftwareApplication": 1,
+          "WebPage": 1,
           "FAQPage": 1
         }
       },
       "/unsubscribe": {
-        "totalSchemas": 1,
-        "types": {}
+        "totalSchemas": 3,
+        "types": {
+          "Organization": 1,
+          "WebSite": 1,
+          "SpeakableSpecification": 1
+        }
       }
     }
   }

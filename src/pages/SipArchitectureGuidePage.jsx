@@ -283,7 +283,7 @@ export default function SipArchitectureGuidePage() {
     '@type': 'TechArticle',
     headline: 'SIP Architecture Guide 2026: Carrier-Grade Telephony & Autonomous Voice AI',
     image: 'https://www.gyanvaniai.com/hero_dashboard.webp',
-    description: 'Comprehensive engineering guide for connecting corporate PBX telephony, carrier SIP trunks, and WhatsApp voice calling directly to sub-300ms Voice AI inference clusters.',
+    description: 'Comprehensive engineering guide for connecting corporate PBX telephony, carrier SIP trunks, and WhatsApp voice calling to low-latency full-duplex Voice AI inference clusters.',
     author: {
       '@type': 'Organization',
       name: 'Gyan VaniAi'
@@ -331,7 +331,7 @@ export default function SipArchitectureGuidePage() {
           </h1>
 
           <p className="sip-hero-subtitle">
-            A battle-tested engineering blueprint for connecting corporate PBX systems (Asterisk, FreeSWITCH, Cisco, Avaya), carrier SIP trunks, and WhatsApp Voice APIs directly to sub-300ms real-time AI speech inference clusters.
+            A battle-tested engineering blueprint for connecting corporate PBX systems (Asterisk, FreeSWITCH, Cisco, Avaya), carrier SIP trunks, and WhatsApp Voice APIs to low-latency real-time AI speech inference clusters.
           </p>
 
           {/* Telephony Metrics Bar */}
@@ -349,8 +349,8 @@ export default function SipArchitectureGuidePage() {
               <div className="sip-metric-label">Zero-Trust Encryption</div>
             </div>
             <div className="sip-metric-card">
-              <div className="sip-metric-val">Sub-300ms</div>
-              <div className="sip-metric-label">Voice AI Turnaround</div>
+              <div className="sip-metric-val">Sub-400ms</div>
+              <div className="sip-metric-label">Voice Turn-Taking Target</div>
             </div>
             <div className="sip-metric-card">
               <div className="sip-metric-val">DoT & TRAI</div>

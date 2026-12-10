@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getRoutePolicy, SEO_ROUTE_POLICIES } from '../src/config/seoRouteRegistry.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -265,6 +266,14 @@ function runAudit() {
         title,
         canonical: primaryCanonical
       });
+      const routePolicy = getRoutePolicy(route);
+      if (!routePolicy.isPolicyExcluded && routePolicy.indexable) {
+        report.statusErrors.push({
+          type: 'UNEXPECTED_NOINDEX',
+          route,
+          message: `Indexable route ${route} unexpectedly contains a noindex meta tag.`
+        });
+      }
       // 404 / noindex page having a canonical to homepage is a soft 404 risk!
       if (primaryCanonical && (primaryCanonical === `${CANONICAL_ORIGIN}/` || primaryCanonical === CANONICAL_ORIGIN) && route !== '/') {
         report.warnings.push({
@@ -275,6 +284,14 @@ function runAudit() {
         });
       }
     } else {
+      const routePolicy = getRoutePolicy(route);
+      if (routePolicy.isPolicyExcluded && !routePolicy.indexable) {
+        report.statusErrors.push({
+          type: 'MISSING_REQUIRED_NOINDEX',
+          route,
+          message: `Policy-excluded route ${route} is missing required noindex meta tag.`
+        });
+      }
       report.indexablePages.push({
         route,
         title,
@@ -482,6 +499,16 @@ function runAudit() {
           url,
           route,
           message: `Sitemap URL ${url} is declared in sitemap.xml but has no pre-rendered HTML file in dist/`
+        });
+      }
+    }
+
+    for (const [policyRoute, policy] of Object.entries(SEO_ROUTE_POLICIES)) {
+      if (!policy.includeInSitemap && sitemapRouteSet.has(policyRoute)) {
+        report.sitemapInconsistencies.push({
+          type: 'EXCLUDED_POLICY_IN_SITEMAP',
+          route: policyRoute,
+          message: `Policy-excluded route ${policyRoute} must not be declared in sitemap.xml`
         });
       }
     }

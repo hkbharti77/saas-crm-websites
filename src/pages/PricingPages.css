@@ -518,3 +518,100 @@
     max-width: none;
   }
 }
+
+/* ─── Persistent Plan Comparison Directory ─── */
+.pricing-directory-section {
+  padding: 3.5rem 0 4.5rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary, transparent);
+}
+
+.pricing-directory-header {
+  max-width: 760px;
+  margin-bottom: 1.75rem;
+}
+
+.pricing-directory-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.pricing-directory-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pricing-directory-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.pricing-directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.875rem;
+}
+
+.pricing-directory-table th,
+.pricing-directory-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-directory-table thead th {
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.pricing-directory-table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pricing-directory-table tbody tr:last-child th,
+.pricing-directory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pricing-directory-plan-link,
+.pricing-directory-cta {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pricing-directory-plan-link:hover,
+.pricing-directory-cta:hover {
+  text-decoration: underline;
+}
+
+.pricing-directory-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pricing-directory-related a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pricing-directory-related a:hover {
+  text-decoration: underline;
+}

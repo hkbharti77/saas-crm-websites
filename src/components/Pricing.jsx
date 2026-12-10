@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, X, ChevronDown, ShieldCheck, CreditCard, RefreshCcw, Gauge, ShieldAlert } from 'lucide-react';
 import { trackPricingPlanClick, trackPricingView } from '../utils/analytics';
 import {
@@ -146,6 +147,9 @@ export default function Pricing({ onSelectPlan }) {
                 >
                   {plan.cta}
                 </button>
+                <Link to={`/pricing/${plan.plan}`} className="pcard-details-link">
+                  View {plan.name} limits &amp; specs →
+                </Link>
 
                 {/* Categorized feature list, collapsible on mobile */}
                 <div className="pcard-features-section">

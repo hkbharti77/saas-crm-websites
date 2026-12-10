@@ -223,6 +223,14 @@ for (const file of htmlFiles) {
 
   if (hreflangs.length > 0) {
     report.hreflangAudit.declaredAlternates.push({ route, hreflangs });
+    const uniqueHrefTargets = new Set(hreflangs.map((h) => h.href));
+    if (hreflangs.length > 1 && uniqueHrefTargets.size === 1) {
+      report.hreflangAudit.issues.push({
+        route,
+        issue: 'Redundant multi-region hreflang alternates all point to identical URL without localized variants',
+      });
+      report.summary.hreflangIssuesCount++;
+    }
     // Check if declared alternates point to real files
     for (const alt of hreflangs) {
       if (alt.href.startsWith(CANONICAL_ORIGIN)) {
@@ -302,9 +310,27 @@ for (const file of htmlFiles) {
       report.summary.schemaIssuesCount++;
       continue;
     }
-    if (Array.isArray(block)) {
+    const outerContext = block && typeof block === 'object' ? block['@context'] : undefined;
+    if (block && Array.isArray(block['@graph'])) {
+      if (!outerContext || !String(outerContext).includes('schema.org')) {
+        report.schemaAudit.issues.push({
+          route,
+          issue: `Invalid schema @context on @graph wrapper: expected https://schema.org, found ${outerContext}`,
+          schemaType: '@graph'
+        });
+        report.summary.schemaIssuesCount++;
+      }
+      for (const node of block['@graph']) {
+        if (node && typeof node === 'object') {
+          flatSchemas.push({
+            ...node,
+            '@context': node['@context'] || outerContext,
+          });
+        }
+      }
+    } else if (Array.isArray(block)) {
       flatSchemas.push(...block);
-    } else {
+    } else if (block && typeof block === 'object') {
       flatSchemas.push(block);
     }
   }

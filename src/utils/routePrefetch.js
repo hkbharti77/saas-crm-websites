@@ -30,6 +30,7 @@ const loadLegal = () => import('../pages/LegalPage');
 const loadWhatsAppCatalogCrm = () => import('../pages/WhatsAppCatalogCrmPage');
 const loadWhatsAppPricingCalculator = () => import('../pages/WhatsAppPricingCalculatorPage');
 const loadCrmMigrationGuide = () => import('../pages/CrmMigrationGuidePage');
+const loadResourcesHub = () => import('../pages/ResourcesHubPage');
 const loadVoiceAiLatencyBenchmark = () => import('../pages/VoiceAiLatencyBenchmarkPage');
 const loadSipArchitectureGuide = () => import('../pages/SipArchitectureGuidePage');
 const loadVoiceAiInfrastructure = () => import('../pages/VoiceAiInfrastructurePage');
@@ -62,6 +63,7 @@ const EXACT_ROUTE_LOADERS = new Map([
   ['/industries/legal', loadLegal],
   ['/tools/whatsapp-pricing-calculator', loadWhatsAppPricingCalculator],
   ['/guides/crm-migration', loadCrmMigrationGuide],
+  ['/resources', loadResourcesHub],
   ['/resources/voice-ai-latency-benchmark', loadVoiceAiLatencyBenchmark],
   ['/resources/sip-architecture', loadSipArchitectureGuide],
   ['/resources/voice-ai-infrastructure', loadVoiceAiInfrastructure],
@@ -90,6 +92,7 @@ const IDLE_PREFETCH_LOADERS = [
   loadWhatsAppCatalogCrm,
   loadWhatsAppPricingCalculator,
   loadCrmMigrationGuide,
+  loadResourcesHub,
   loadVoiceAiLatencyBenchmark,
   loadSipArchitectureGuide,
   loadVoiceAiInfrastructure,

@@ -51,7 +51,7 @@ const coexistenceAiFacts = [
   },
   {
     question: "Why choose Gyan VaniAi?",
-    answer: "Gyan VaniAi offers native Meta Embedded Signup, sub-300ms voice AI, 0% markup on Meta conversation rates, and flat team subscription plans without per-seat penalties."
+    answer: "Gyan VaniAi offers native Meta Embedded Signup, sub-600ms full-duplex voice AI pipelines, 0% markup on Meta conversation rates, and flat team subscription plans without per-seat penalties."
   },
   {
     question: "How is it different from alternatives?",
@@ -63,7 +63,7 @@ const coexistenceAiFacts = [
   },
   {
     question: "Key capabilities",
-    answer: "Single number dual-surface sync, 24/7 AI auto-replies, bulk broadcast campaigns, multi-agent shared inbox, automated lead qualification, and sub-300ms voice calling."
+    answer: "Single number dual-surface sync, 24/7 AI auto-replies, bulk broadcast campaigns, multi-agent shared inbox, automated lead qualification, and full-duplex voice calling."
   },
   {
     question: "Implementation",

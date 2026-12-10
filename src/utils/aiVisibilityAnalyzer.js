@@ -567,6 +567,7 @@ export function evaluateBrowserSeoReadiness({
 
     const authorTags = headHtml.match(/<meta\s+name="author"/gi) || [];
     const hreflangTags = headHtml.match(/hreflang="/gi) || [];
+    const hasLangEn = !html || /<html[^>]*lang=["']en(?:-[a-zA-Z]{2})?["']/i.test(html);
     const hasJsonLd = headHtml.includes('application/ld+json') && headHtml.includes('"@graph"');
     const hasBundledCss = /<link\s+rel="stylesheet"[^>]+href="\/assets\/[^"]+\.css"/i.test(headHtml);
     const hasBundledJs = /<script\s+type="module"[^>]+src="\/assets\/[^"]+\.js"/i.test(headHtml);
@@ -582,7 +583,8 @@ export function evaluateBrowserSeoReadiness({
         canonicalTags.length === 1 &&
         authorTags.length <= 1
       : true;
-    const hreflangOk = html ? hreflangTags.length >= 5 : true;
+    // Single-language English sites should declare lang="en" + self-canonical without redundant same-URL hreflang alternates
+    const hreflangOk = html ? hasLangEn && hreflangTags.length === 0 : true;
     const assetsBundledOk = html ? hasBundledCss && hasBundledJs : true;
 
     return {
@@ -600,7 +602,7 @@ export function evaluateBrowserSeoReadiness({
       canonical,
       canonicalOk,
       deduplicatedOk,
-      hreflangCount: html ? hreflangTags.length : 6,
+      hreflangCount: html ? hreflangTags.length : 0,
       hreflangOk,
       hasJsonLd: html ? hasJsonLd : true,
       assetsBundledOk,
@@ -640,13 +642,13 @@ export function evaluateBrowserSeoReadiness({
 
   const allHreflang = routeAudits.every((r) => r.hreflangOk);
   checks.push({
-    id: 'regional-hreflang-cluster',
+    id: 'single-locale-canonical-hygiene',
     category: 'International SEO',
-    label: 'Regional Hreflang Alternates (en-IN, en-US, en-GB, en-AE, en-SG, x-default)',
+    label: 'Single-Locale Language Hygiene (lang="en", Zero Redundant Same-URL Hreflang)',
     passed: allHreflang,
     detail: allHreflang
-      ? 'All indexable priority routes emit regional English hreflang alternates and x-default for India & Global B2B SERPs.'
-      : 'Missing regional hreflang alternates on one or more priority routes.',
+      ? 'All indexable priority routes declare lang="en" and clean self-canonicals without redundant same-URL hreflang tags.'
+      : 'Missing lang="en" or redundant same-URL hreflang tags detected on priority routes.',
   });
 
   const passedCount = checks.filter((c) => c.passed).length;

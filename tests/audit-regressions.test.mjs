@@ -503,12 +503,11 @@ test('Browser SEO & SERP Readiness passes edge routing, depth-1 Header link equi
   const { generateHreflangTags } = await import('../src/utils/seoHelpers.js');
 
   const hreflangs = generateHreflangTags('/compare');
-  assert.equal(hreflangs.length, 5);
   assert.deepEqual(
-    hreflangs.map((h) => h.hreflang),
-    ['en-IN', 'en-US', 'en-GB', 'en-AE', 'en-SG']
+    hreflangs,
+    [],
+    'Single-locale English routes must not emit redundant multi-region hreflang tags pointing to identical URLs'
   );
-  assert.equal(hreflangs[0].href, 'https://www.gyanvaniai.com/compare');
 
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const viteConfigSrc = read('vite.config.js');
@@ -833,6 +832,61 @@ test('Canonical contact URLs avoid URL shorteners across config, source files, p
   }
 
   assert.deepEqual(violations, [], 'Public website source, manifests, and dist build must contain zero shortened URLs');
+});
+
+test('Centralized SEO route registry enforces policies, valid /resources breadcrumbs, non-orphan pricing links, Soft-404 safety, and aligned content claims', async () => {
+  const {
+    SEO_ROUTE_POLICIES,
+    getRoutePolicy,
+    getBreadcrumbTrail,
+    getPrerenderRoutes,
+  } = await import('../src/config/seoRouteRegistry.js');
+  const { generateBreadcrumbs } = await import('../src/utils/seoHelpers.js');
+  const { defaultFaqs } = await import('../src/data/faqs.js');
+
+  assert.equal(SEO_ROUTE_POLICIES['/unsubscribe'].indexable, false);
+  assert.equal(SEO_ROUTE_POLICIES['/unsubscribe'].includeInSitemap, false);
+  assert.equal(getRoutePolicy('/admin/users').indexable, false);
+  assert.equal(getRoutePolicy('/resources').indexable, true);
+
+  const sipTrail = getBreadcrumbTrail('/resources/sip-architecture');
+  assert.deepEqual(
+    sipTrail.map((b) => b.path),
+    ['/', '/resources', '/resources/sip-architecture']
+  );
+  assert.deepEqual(
+    generateBreadcrumbs('/services/whatsapp-coexistence').map((b) => b.url),
+    ['https://www.gyanvaniai.com/', 'https://www.gyanvaniai.com/services/whatsapp-coexistence']
+  );
+  assert.ok(getPrerenderRoutes().includes('/resources'), 'Prerender routes must include /resources hub');
+
+  // Verify vercel.json avoids Soft 404 blanket /(.*) rewrite to /index.html
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const hasBlanketCatchAll = (vercelCfg.rewrites || []).some(
+    (r) => r.source === '/(.*)' && r.destination === '/index.html'
+  );
+  assert.equal(hasBlanketCatchAll, false, 'vercel.json must not serve HTTP 200 /index.html for arbitrary unknown URLs');
+
+  // Verify pricing consistency & non-zero-hallucination claims in FAQs
+  const pricingFaq = defaultFaqs.find((f) => /how much does an ai crm/i.test(f.question));
+  assert.ok(pricingFaq?.answer.includes('1,999'), 'faqs.js pricing answer must align with ₹1,999 SaaS starter plan');
+  assert.equal(/8,000/.test(pricingFaq?.answer || ''), false, 'faqs.js must not contradict pricing with ₹8,000/mo');
+
+  // Verify built SSG HTML if dist/ exists
+  const pricingDist = path.join(ROOT, 'dist/pricing/index.html');
+  if (fs.existsSync(pricingDist)) {
+    const pricingHtml = fs.readFileSync(pricingDist, 'utf8');
+    for (const planSlug of ['/pricing/starter', '/pricing/growth', '/pricing/scale', '/pricing/enterprise']) {
+      assert.ok(pricingHtml.includes(`href="${planSlug}"`), `Prerendered /pricing HTML must expose crawlable link to ${planSlug}`);
+    }
+  }
+
+  const whereDist = path.join(ROOT, 'dist/resources/where-to-find-us/index.html');
+  if (fs.existsSync(whereDist)) {
+    const whereHtml = fs.readFileSync(whereDist, 'utf8');
+    assert.ok(whereHtml.includes('ContactPage'), 'WhereToFindUs page must declare ContactPage schema');
+    assert.equal(whereHtml.includes('Recommended Acquisition'), false, 'Public brand page must not expose pending directory outreach cards');
+  }
 });
 
 

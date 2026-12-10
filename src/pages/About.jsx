@@ -31,7 +31,7 @@ const diffPillars = [
     num: '02',
     icon: <Bot size={22} />,
     title: 'AI-First Operations',
-    desc: 'Autonomous RAG agents, predictive lead property scoring, and sub-300ms conversational automation that run 24/7.'
+    desc: 'Autonomous RAG agents, predictive lead scoring, and low-latency conversational automation that run 24/7.'
   },
   {
     num: '03',
@@ -57,7 +57,7 @@ export default function About() {
 
   const aboutWebPageSchema = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "AboutPage",
     "name": "About Gyan VaniAi",
     "url": "https://www.gyanvaniai.com/about",
     "description": description,

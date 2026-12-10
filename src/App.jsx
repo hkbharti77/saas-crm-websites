@@ -38,6 +38,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const WhatsAppCatalogCrmPage = lazy(() => import('./pages/WhatsAppCatalogCrmPage'));
 const WhatsAppPricingCalculatorPage = lazy(() => import('./pages/WhatsAppPricingCalculatorPage'));
 const CrmMigrationGuidePage = lazy(() => import('./pages/CrmMigrationGuidePage'));
+const ResourcesHubPage = lazy(() => import('./pages/ResourcesHubPage'));
 const VoiceAiLatencyBenchmarkPage = lazy(() => import('./pages/VoiceAiLatencyBenchmarkPage'));
 const SipArchitectureGuidePage = lazy(() => import('./pages/SipArchitectureGuidePage'));
 const VoiceAiInfrastructurePage = lazy(() => import('./pages/VoiceAiInfrastructurePage'));
@@ -394,6 +395,7 @@ function App() {
                   <Route path="/compare/*" element={<Navigate to="/compare" replace />} />
 
                   {/* Guides & Resources */}
+                  <Route path="/resources" element={<ResourcesHubPage />} />
                   <Route path="/guides/crm-migration" element={<CrmMigrationGuidePage />} />
                   <Route path="/resources/voice-ai-latency-benchmark" element={<VoiceAiLatencyBenchmarkPage />} />
                   <Route path="/resources/sip-architecture" element={<SipArchitectureGuidePage />} />
