@@ -703,10 +703,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   font-size: 0.76rem;
   color: var(--text-secondary, #94a3b8);
   text-align: center;
+}
+
+.enterprise-instant-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.enterprise-instant-sep {
+  opacity: 0.45;
 }
 
 [data-theme="light"] .enterprise-instant-chat {
@@ -725,6 +737,21 @@
 }
 
 .enterprise-whatsapp-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.enterprise-telegram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #2AABEE;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.enterprise-telegram-link:hover {
   text-decoration: underline;
   opacity: 0.9;
 }

@@ -3,9 +3,10 @@ import { createPortal } from 'react-dom';
 import { X, CheckCircle2, Send, ChevronDown, Check, XCircle } from 'lucide-react';
 import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
-import { trackContactFormSubmit } from '../utils/analytics';
+import { trackContactFormSubmit, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
 import { API_BASE_URL } from '../config/apiConfig';
-import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import TelegramIcon from './icons/TelegramIcon';
 import './ContactModal.css';
 
 const WhatsAppIcon = ({ size = 16, color = "currentColor" }) => (
@@ -485,18 +486,34 @@ export default function ContactModal({
                 </div>
               )}
 
-              {/* Instant WhatsApp Option */}
+              {/* Instant WhatsApp & Telegram Options */}
               <div className="enterprise-instant-chat">
                 <span>Prefer instant chat?</span>
-                <a
-                  href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding an inquiry.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="enterprise-whatsapp-link"
-                >
-                  <WhatsAppIcon size={12} color="#25D366" />
-                  Chat on WhatsApp
-                </a>
+                <div className="enterprise-instant-links">
+                  <a
+                    href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding an inquiry.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="enterprise-whatsapp-link"
+                    onClick={() => trackWhatsAppClick('contact_modal')}
+                  >
+                    <WhatsAppIcon size={12} color="#25D366" />
+                    Chat on WhatsApp
+                  </a>
+                  <span className="enterprise-instant-sep" aria-hidden="true">·</span>
+                  <a
+                    href={buildTelegramUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    id="link-modal-telegram"
+                    className="enterprise-telegram-link"
+                    onClick={() => trackTelegramClick('contact_modal')}
+                    title={`Chat with ${CANONICAL_TELEGRAM_BOT_TAG} on Telegram`}
+                  >
+                    <TelegramIcon size={12} color="#2AABEE" />
+                    Chat on Telegram
+                  </a>
+                </div>
               </div>
             </form>
           </>

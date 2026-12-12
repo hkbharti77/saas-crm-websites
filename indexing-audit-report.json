@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T06:46:56.321Z",
+  "timestamp": "2026-12-12T10:59:28.703Z",
   "summary": {
     "totalHtmlFiles": 60,
     "indexablePages": 57,
@@ -16,343 +16,343 @@
       "route": "/about",
       "title": "About Gyan VaniAi | Enterprise AI &amp; Software Development",
       "canonical": "https://www.gyanvaniai.com/about",
-      "rootLength": 58444
+      "rootLength": 60430
     },
     {
       "route": "/blog",
       "title": "Blog - Gyan VaniAi | Insights on AI &amp; CRM",
       "canonical": "https://www.gyanvaniai.com/blog",
-      "rootLength": 48127
+      "rootLength": 49389
     },
     {
       "route": "/blog/multi-agent-orchestration-future",
       "title": "The Future of Multi-Agent AI Orchestration in Enterprise Operations | Gyan VaniAi Blog",
       "canonical": "https://www.gyanvaniai.com/blog/multi-agent-orchestration-future",
-      "rootLength": 51474
+      "rootLength": 52736
     },
     {
       "route": "/blog/secure-rag-pipelines-enterprise",
       "title": "Building Citation-Grounded Secure RAG Pipelines for Enterprise Systems | Gyan VaniAi Blog",
       "canonical": "https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise",
-      "rootLength": 51157
+      "rootLength": 52419
     },
     {
       "route": "/blog/whatsapp-business-api-automation",
       "title": "Meta WhatsApp Business API Automation Guide | Gyan VaniAi Blog",
       "canonical": "https://www.gyanvaniai.com/blog/whatsapp-business-api-automation",
-      "rootLength": 52053
+      "rootLength": 53315
     },
     {
       "route": "/compare/custom-ai-crm-vs-off-the-shelf",
       "title": "Custom AI CRM vs HubSpot, Salesforce &amp; Zoho (2026) | Compare",
       "canonical": "https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf",
-      "rootLength": 48038
+      "rootLength": 49300
     },
     {
       "route": "/compare",
       "title": "Compare Gyan VaniAi vs Wati, Respond.io &amp; SaaS CRMs (2026)",
       "canonical": "https://www.gyanvaniai.com/compare",
-      "rootLength": 46439
+      "rootLength": 47701
     },
     {
       "route": "/compare/wati-vs-respond-io-vs-gyanvaniai",
       "title": "Gyan VaniAi vs Wati, Respond.io &amp; AiSensy (2026) | Compare",
       "canonical": "https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai",
-      "rootLength": 49519
+      "rootLength": 50781
     },
     {
       "route": "/documentation",
       "title": "Documentation &amp; Platform Technical Guides | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/documentation",
-      "rootLength": 54745
+      "rootLength": 56007
     },
     {
       "route": "/guides/crm-migration",
       "title": "Enterprise CRM Migration Guide 2026 | Zero-Downtime Blueprint | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/guides/crm-migration",
-      "rootLength": 65899
+      "rootLength": 67761
     },
     {
       "route": "/",
       "title": "Autonomous AI CRM &amp; Revenue Operations | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/",
-      "rootLength": 60409
+      "rootLength": 61802
     },
     {
       "route": "/industries/education",
       "title": "Education Software Development | SIS &amp; Learning Portals | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/education",
-      "rootLength": 99160
+      "rootLength": 101806
     },
     {
       "route": "/industries/enterprise",
       "title": "Enterprise CRM Software | Scalable Organization Platform | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/enterprise",
-      "rootLength": 100996
+      "rootLength": 103642
     },
     {
       "route": "/industries/finance",
       "title": "FinTech CRM &amp; Conversational Banking Platform 2026 | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/finance",
-      "rootLength": 81567
+      "rootLength": 83429
     },
     {
       "route": "/industries/government",
       "title": "Government &amp; Public Sector Software Solutions | e-Governance &amp; Citizen Portals | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/government",
-      "rootLength": 98282
+      "rootLength": 100928
     },
     {
       "route": "/industries/healthcare",
       "title": "Healthcare CRM &amp; Patient Automation Platform 2026 | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/healthcare",
-      "rootLength": 83953
+      "rootLength": 85815
     },
     {
       "route": "/industries/hospitality",
       "title": "Hospitality CRM &amp; Booking Automation | Guest Experience Platform | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/hospitality",
-      "rootLength": 97718
+      "rootLength": 100364
     },
     {
       "route": "/industries/legal",
       "title": "Legal Practice CRM &amp; Case Management Software | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/legal",
-      "rootLength": 88062
+      "rootLength": 90430
     },
     {
       "route": "/industries/logistics",
       "title": "Logistics Software &amp; Tracking Systems | Fleet Telematics &amp; TMS | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/logistics",
-      "rootLength": 98745
+      "rootLength": 101391
     },
     {
       "route": "/industries/manufacturing",
       "title": "Manufacturing Software &amp; ERP Solutions | MES &amp; Shop-Floor Telemetry | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/manufacturing",
-      "rootLength": 98848
+      "rootLength": 101494
     },
     {
       "route": "/industries/real-estate",
       "title": "Real Estate CRM &amp; WhatsApp Lead Automation 2026 | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/real-estate",
-      "rootLength": 84317
+      "rootLength": 86179
     },
     {
       "route": "/industries/retail",
       "title": "Retail CRM &amp; WhatsApp Commerce Automation 2026 | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/retail",
-      "rootLength": 85554
+      "rootLength": 87416
     },
     {
       "route": "/industries/travel",
       "title": "Travel Agency CRM &amp; Booking Automation | Tour Operator System | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/industries/travel",
-      "rootLength": 97225
+      "rootLength": 99871
     },
     {
       "route": "/pricing/enterprise",
       "title": "Enterprise Plan: Custom AI CRM Pricing | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/pricing/enterprise",
-      "rootLength": 48690
+      "rootLength": 49952
     },
     {
       "route": "/pricing/growth",
       "title": "Growth Plan ₹4,999/mo: AI CRM + Calling Agent | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/pricing/growth",
-      "rootLength": 53485
+      "rootLength": 54747
     },
     {
       "route": "/pricing",
       "title": "AI CRM Pricing &amp; Engineering Partnerships | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/pricing",
-      "rootLength": 58351
+      "rootLength": 59613
     },
     {
       "route": "/pricing/scale",
       "title": "Scale Plan ₹9,999/mo for High-Volume Teams | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/pricing/scale",
-      "rootLength": 51202
+      "rootLength": 52464
     },
     {
       "route": "/pricing/starter",
       "title": "Starter Plan: ₹1,999/mo AI CRM &amp; WhatsApp | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/pricing/starter",
-      "rootLength": 55494
+      "rootLength": 56756
     },
     {
       "route": "/privacy",
       "title": "Privacy Policy | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/privacy",
-      "rootLength": 79863
+      "rootLength": 81125
     },
     {
       "route": "/resources",
       "title": "Engineering Resources, Guides &amp; Tools | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources",
-      "rootLength": 71018
+      "rootLength": 72880
     },
     {
       "route": "/resources/mcp-ai-agent-tool-calling",
       "title": "MCP &amp; AI Agent Tool Calling Guide 2026 | Enterprise Protocol | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling",
-      "rootLength": 66889
+      "rootLength": 68751
     },
     {
       "route": "/resources/sip-architecture",
       "title": "SIP Architecture Guide 2026 | Enterprise Telephony &amp; Voice AI | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources/sip-architecture",
-      "rootLength": 108472
+      "rootLength": 110334
     },
     {
       "route": "/resources/voice-ai-infrastructure",
       "title": "Voice AI Infrastructure Guide 2026 | Full-Duplex Architecture | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources/voice-ai-infrastructure",
-      "rootLength": 67776
+      "rootLength": 69638
     },
     {
       "route": "/resources/voice-ai-latency-benchmark",
       "title": "Voice AI Latency Architecture 2026 | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark",
-      "rootLength": 66317
+      "rootLength": 68179
     },
     {
       "route": "/resources/where-to-find-us",
       "title": "Official Brand Presence &amp; Verified Listings | Where to Find Us | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/resources/where-to-find-us",
-      "rootLength": 75256
+      "rootLength": 78826
     },
     {
       "route": "/security",
       "title": "Enterprise AI Security &amp; Data Protection | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/security",
-      "rootLength": 51508
+      "rootLength": 52770
     },
     {
       "route": "/services/ai-agent-development",
       "title": "Custom AI Agent Development Company | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/ai-agent-development",
-      "rootLength": 100412
+      "rootLength": 103058
     },
     {
       "route": "/services/ai-chatbots",
       "title": "AI Chatbot Development Company | Custom RAG Chatbots | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/ai-chatbots",
-      "rootLength": 108849
+      "rootLength": 110711
     },
     {
       "route": "/services/ai-development",
       "title": "AI Software Development Company | Custom AI Solutions | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/ai-development",
-      "rootLength": 100128
+      "rootLength": 102774
     },
     {
       "route": "/services/crm-development",
       "title": "Custom AI CRM Development &amp; Zero Seat Fees | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/crm-development",
-      "rootLength": 99336
+      "rootLength": 101198
     },
     {
       "route": "/services/erp-development",
       "title": "Custom ERP Software Development | Scalable Enterprise Operations | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/erp-development",
-      "rootLength": 99464
+      "rootLength": 102110
     },
     {
       "route": "/services/hrms-development",
       "title": "Custom HRMS Software Development Company | Payroll &amp; Attendance | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/hrms-development",
-      "rootLength": 96956
+      "rootLength": 98818
     },
     {
       "route": "/services/human-handoff-systems",
       "title": "AI to Human Handoff Systems | Agent Escalation | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/human-handoff-systems",
-      "rootLength": 99924
+      "rootLength": 102570
     },
     {
       "route": "/services/ivr-solutions",
       "title": "Smart IVR Solutions &amp; Conversational Voice Routing | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/ivr-solutions",
-      "rootLength": 83669
+      "rootLength": 86035
     },
     {
       "route": "/services/lead-management",
       "title": "Lead Management Software | Capture &amp; Convert | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/lead-management",
-      "rootLength": 100362
+      "rootLength": 103008
     },
     {
       "route": "/services/mobile-app-development",
       "title": "Business Mobile App Development | React Native &amp; Flutter | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/mobile-app-development",
-      "rootLength": 99622
+      "rootLength": 102268
     },
     {
       "route": "/services/phone-call-agent",
       "title": "AI Phone Call Agent Assistant | SIP &amp; PBX Telephony | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/phone-call-agent",
-      "rootLength": 99923
+      "rootLength": 102569
     },
     {
       "route": "/services/sales-automation",
       "title": "Sales Automation Software | Workflow &amp; Pipeline | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/sales-automation",
-      "rootLength": 96982
+      "rootLength": 98844
     },
     {
       "route": "/services/voice-bot-assistant",
       "title": "AI Voice Bot Assistant | Conversational Voice AI | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/voice-bot-assistant",
-      "rootLength": 91603
+      "rootLength": 94249
     },
     {
       "route": "/services/web-development",
       "title": "Custom Web Application Development | Enterprise SaaS Portals | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/web-development",
-      "rootLength": 100739
+      "rootLength": 103385
     },
     {
       "route": "/services/website-whatsapp-booking-bihar",
       "title": "Website &amp; WhatsApp Booking Development in Bihar | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar",
-      "rootLength": 100147
+      "rootLength": 102793
     },
     {
       "route": "/services/whatsapp-automation",
       "title": "WhatsApp Automation &amp; CRM | Meta Business API | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/whatsapp-automation",
-      "rootLength": 101062
+      "rootLength": 103708
     },
     {
       "route": "/services/whatsapp-calling-agent",
       "title": "WhatsApp Calling Agent Bots | Voice AI Automation | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/whatsapp-calling-agent",
-      "rootLength": 132086
+      "rootLength": 133948
     },
     {
       "route": "/services/whatsapp-catalog-crm",
       "title": "WhatsApp Catalog CRM | In-Chat Product Orders &amp; Sync | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/whatsapp-catalog-crm",
-      "rootLength": 69706
+      "rootLength": 71568
     },
     {
       "route": "/services/whatsapp-coexistence",
       "title": "WhatsApp Coexistence Mode &amp; Mobile CRM Sync | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/services/whatsapp-coexistence",
-      "rootLength": 100228
+      "rootLength": 101490
     },
     {
       "route": "/terms",
       "title": "Terms &amp; Conditions | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/terms",
-      "rootLength": 61873
+      "rootLength": 63135
     },
     {
       "route": "/tools/whatsapp-pricing-calculator",
       "title": "WhatsApp Meta Pricing Calculator 2026 | Cloud API Cost Estimator | Gyan VaniAi",
       "canonical": "https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator",
-      "rootLength": 68893
+      "rootLength": 70755
     }
   ],
   "noindexPages": [

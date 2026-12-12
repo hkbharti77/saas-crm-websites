@@ -8,6 +8,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import EnterpriseBackground from './components/EnterpriseBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import TelegramBotWidget from './components/TelegramBotWidget';
 import WhatsappBotWidget from './components/WhatsappBotWidget';
 
 import Home from './pages/Home';
@@ -33,6 +34,7 @@ import HrmsDevelopmentPage from './pages/HrmsDevelopmentPage';
 import IvrSolutionsPage from './pages/IvrSolutionsPage';
 import LegalPage from './pages/LegalPage';
 import Unsubscribe from './pages/Unsubscribe';
+import TelegramBotRedirect from './pages/TelegramBotRedirect';
 
 // High-Value Content Roadmap & Authority & AEO Pages
 import WhatsAppCatalogCrmPage from './pages/WhatsAppCatalogCrmPage';
@@ -101,11 +103,15 @@ function ServerApp() {
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/pricing/:planId" element={<PlanDetailPage />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
+            <Route path="/telegram" element={<TelegramBotRedirect />} />
+            <Route path="/telegram-bot" element={<TelegramBotRedirect />} />
+            <Route path="/bot" element={<TelegramBotRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
         <CookieConsentBanner />
+        <TelegramBotWidget />
         <WhatsappBotWidget />
       </div>
     </ThemeProvider>

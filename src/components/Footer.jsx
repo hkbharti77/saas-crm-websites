@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
-import { trackEmailClick, trackNewsletterSubscribe } from '../utils/analytics';
+import { trackEmailClick, trackNewsletterSubscribe, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
 import { fetchLandingPageData } from '../services/landingPageService';
 import { API_BASE_URL } from '../config/apiConfig';
-import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import {
+  CANONICAL_GOOGLE_MAPS_URL,
+  CANONICAL_TELEGRAM_BOT_TAG,
+  buildTelegramUrl,
+  buildWhatsAppUrl,
+} from '../config/entityIdentityConfig';
+import TelegramIcon from './icons/TelegramIcon';
 import './Footer.css';
 
 const FacebookIcon = ({ size = 20 }) => (
@@ -43,6 +49,7 @@ export default function Footer({
     tagline: customTagline || 'Autonomous AI CRM and revenue operations software engineered for high-velocity teams.',
     socialLinks: customSocialLinks || {
       whatsapp: buildWhatsAppUrl('Hi Gyan VaniAi, I would like to connect regarding your AI CRM solutions.'),
+      telegram: buildTelegramUrl(),
       email: 'mailto:contact@gyanvaniai.com',
       maps: CANONICAL_GOOGLE_MAPS_URL,
       facebook: 'https://www.facebook.com/gyanvaniai/',
@@ -60,7 +67,11 @@ export default function Footer({
         const f = data.sections.footer;
         setFooterData((prev) => ({
           tagline: customTagline || f.tagline || prev.tagline,
-          socialLinks: customSocialLinks || f.socialLinks || prev.socialLinks,
+          socialLinks: customSocialLinks || (f.socialLinks ? {
+            ...prev.socialLinks,
+            ...f.socialLinks,
+            telegram: f.socialLinks.telegram || prev.socialLinks.telegram,
+          } : prev.socialLinks),
           copyright: customCopyright || f.copyright || prev.copyright,
         }));
       }
@@ -70,7 +81,11 @@ export default function Footer({
         const f = e.detail.sections.footer;
         setFooterData((prev) => ({
           tagline: customTagline || f.tagline || prev.tagline,
-          socialLinks: customSocialLinks || f.socialLinks || prev.socialLinks,
+          socialLinks: customSocialLinks || (f.socialLinks ? {
+            ...prev.socialLinks,
+            ...f.socialLinks,
+            telegram: f.socialLinks.telegram || prev.socialLinks.telegram,
+          } : prev.socialLinks),
           copyright: customCopyright || f.copyright || prev.copyright,
         }));
       }
@@ -163,9 +178,24 @@ export default function Footer({
                   rel="noopener noreferrer"
                   id="link-footer-whatsapp"
                   className="social-icon"
+                  onClick={() => trackWhatsAppClick('footer')}
                   aria-label="Chat with us on WhatsApp"
                 >
                   <WhatsAppIcon size={20} color="currentColor" />
+                </a>
+              )}
+              {socialLinks.telegram && (
+                <a
+                  href={socialLinks.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="link-footer-telegram"
+                  className="social-icon"
+                  onClick={() => trackTelegramClick('footer')}
+                  aria-label={`Chat with Gyan VaniAi on Telegram (${CANONICAL_TELEGRAM_BOT_TAG})`}
+                  title={`Telegram Bot (${CANONICAL_TELEGRAM_BOT_TAG})`}
+                >
+                  <TelegramIcon size={20} color="currentColor" />
                 </a>
               )}
               {socialLinks.email && (

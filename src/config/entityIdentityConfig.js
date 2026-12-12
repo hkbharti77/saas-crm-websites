@@ -9,6 +9,10 @@ export const CANONICAL_GOOGLE_MAPS_URL =
 
 export const CANONICAL_WHATSAPP_NUMBER = '918700620913';
 
+export const CANONICAL_TELEGRAM_BOT_HANDLE = 'Gyanvaniaibot';
+export const CANONICAL_TELEGRAM_BOT_TAG = `@${CANONICAL_TELEGRAM_BOT_HANDLE}`;
+export const CANONICAL_TELEGRAM_URL = `https://t.me/${CANONICAL_TELEGRAM_BOT_HANDLE}`;
+
 /**
  * Builds a canonical direct WhatsApp chat URL without using the wa.me shortener.
  * @param {string} [message] - Optional pre-filled chat message.
@@ -20,6 +24,22 @@ export function buildWhatsAppUrl(message = '') {
     return base;
   }
   return `${base}&text=${encodeURIComponent(message.trim())}`;
+}
+
+/**
+ * Builds a canonical Telegram bot URL targeting @Gyanvaniaibot.
+ * @param {string} [startParam] - Optional Telegram deep-link start parameter.
+ * @returns {string} Canonical t.me bot URL.
+ */
+export function buildTelegramUrl(startParam = '') {
+  if (!startParam || typeof startParam !== 'string' || !startParam.trim()) {
+    return CANONICAL_TELEGRAM_URL;
+  }
+  const cleanParam = startParam.trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64);
+  if (!cleanParam) {
+    return CANONICAL_TELEGRAM_URL;
+  }
+  return `${CANONICAL_TELEGRAM_URL}?start=${encodeURIComponent(cleanParam)}`;
 }
 
 export const CANONICAL_ENTITY = {
@@ -38,11 +58,14 @@ export const CANONICAL_ENTITY = {
   foundingDate: '2024',
   googleMapsUrl: CANONICAL_GOOGLE_MAPS_URL,
   whatsappUrl: buildWhatsAppUrl(),
+  telegramHandle: CANONICAL_TELEGRAM_BOT_TAG,
+  telegramUrl: CANONICAL_TELEGRAM_URL,
   sameAs: [
     CANONICAL_GOOGLE_MAPS_URL,
     'https://github.com/gyanvaniai',
     'https://www.linkedin.com/company/gyan-vaniai',
     'https://www.facebook.com/gyanvaniai/',
+    CANONICAL_TELEGRAM_URL,
   ],
   disambiguationNote:
     'Gyan VaniAi (www.gyanvaniai.com) is an enterprise AI CRM, Meta Tech Provider WhatsApp Coexistence, and custom AI engineering company based in Noida / Delhi NCR and Bihar, India. It is an independent organization not affiliated with unrelated voice apps or similarly named third-party tools such as VaaniAI.',

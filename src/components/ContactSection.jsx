@@ -3,9 +3,15 @@ import { Link } from 'react-router-dom';
 import { CheckCircle, Check, XCircle, CheckCircle2, Lock, MapPin } from 'lucide-react';
 import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
-import { trackContactFormSubmit, trackEmailClick } from '../utils/analytics';
+import { trackContactFormSubmit, trackEmailClick, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
 import { API_BASE_URL } from '../config/apiConfig';
-import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import {
+  CANONICAL_GOOGLE_MAPS_URL,
+  CANONICAL_TELEGRAM_BOT_TAG,
+  buildTelegramUrl,
+  buildWhatsAppUrl,
+} from '../config/entityIdentityConfig';
+import TelegramIcon from './icons/TelegramIcon';
 import './ContactSection.css';
 
 const WhatsAppIcon = ({ size = 18, color = "currentColor" }) => (
@@ -208,9 +214,26 @@ export default function ContactSection({
                     rel="noopener noreferrer"
                     id="link-whatsapp-contact"
                     className="contact-channel-link contact-channel-whatsapp"
+                    onClick={() => trackWhatsAppClick('contact-section')}
                   >
                     <WhatsAppIcon size={18} color="#25D366" />
                     <span>+91 87006 20913</span>
+                  </a>
+                </p>
+              </div>
+              <div>
+                <h3 className="h3 contact-channel-label">Telegram AI Bot</h3>
+                <p style={{ margin: 0 }}>
+                  <a
+                    href={buildTelegramUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    id="link-telegram-contact"
+                    className="contact-channel-link contact-channel-telegram"
+                    onClick={() => trackTelegramClick('contact-section')}
+                  >
+                    <TelegramIcon size={18} color="#2AABEE" />
+                    <span>{CANONICAL_TELEGRAM_BOT_TAG}</span>
                   </a>
                 </p>
               </div>

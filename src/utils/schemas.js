@@ -3,7 +3,7 @@
  * Optimized for Google, Bing, Yandex, and AI search engines
  */
 
-import { CANONICAL_GOOGLE_MAPS_URL } from '../config/entityIdentityConfig';
+import { CANONICAL_GOOGLE_MAPS_URL, CANONICAL_TELEGRAM_URL } from '../config/entityIdentityConfig';
 
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -169,7 +169,8 @@ export const organizationSchema = {
     CANONICAL_GOOGLE_MAPS_URL,
     "https://github.com/gyanvaniai",
     "https://www.facebook.com/gyanvaniai/",
-    "https://www.linkedin.com/company/gyan-vaniai"
+    "https://www.linkedin.com/company/gyan-vaniai",
+    CANONICAL_TELEGRAM_URL
   ]
 };
 
@@ -243,7 +244,8 @@ export const localBusinessSchema = {
     CANONICAL_GOOGLE_MAPS_URL,
     "https://github.com/gyanvaniai",
     "https://www.facebook.com/gyanvaniai/",
-    "https://www.linkedin.com/company/gyan-vaniai"
+    "https://www.linkedin.com/company/gyan-vaniai",
+    CANONICAL_TELEGRAM_URL
   ],
   "geo": {
     "@type": "GeoCoordinates",

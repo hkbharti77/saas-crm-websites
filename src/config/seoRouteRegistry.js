@@ -36,6 +36,27 @@ export const SEO_ROUTE_POLICIES = {
     prerender: true,
     label: 'Page Not Found',
   },
+  '/telegram': {
+    indexable: false,
+    includeInSitemap: false,
+    crawlable: false,
+    prerender: false,
+    label: 'Telegram Bot',
+  },
+  '/telegram-bot': {
+    indexable: false,
+    includeInSitemap: false,
+    crawlable: false,
+    prerender: false,
+    label: 'Telegram Bot',
+  },
+  '/bot': {
+    indexable: false,
+    includeInSitemap: false,
+    crawlable: false,
+    prerender: false,
+    label: 'Telegram Bot',
+  },
 };
 
 export const SEO_ROUTES = [

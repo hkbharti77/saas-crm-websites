@@ -1,0 +1,115 @@
+.gv-tg-root {
+  position: fixed;
+  left: 20px;
+  right: auto;
+  bottom: 144px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  pointer-events: none;
+}
+
+.gv-tg-root > * {
+  pointer-events: auto;
+}
+
+.gv-tg-launcher {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(34, 158, 217, 0.38), 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.gv-tg-launcher:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 12px 30px rgba(34, 158, 217, 0.48), 0 4px 10px rgba(0, 0, 0, 0.24);
+}
+
+.gv-tg-launcher:focus-visible {
+  outline: 2px solid #2aabee;
+  outline-offset: 3px;
+}
+
+.gv-tg-status-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  animation: gvTgPulse 2.4s infinite;
+}
+
+@keyframes gvTgPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+.gv-tg-tooltip {
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--bg-color, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-color, rgba(15, 23, 42, 0.1));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gv-tg-root:hover .gv-tg-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .gv-tg-root {
+    left: calc(14px + env(safe-area-inset-left, 0px));
+    right: auto;
+    bottom: calc(130px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-mobile-sticky-cta .gv-tg-root {
+    bottom: calc(192px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .gv-tg-tooltip {
+    display: none;
+  }
+
+  .gv-tg-launcher {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-tg-status-dot {
+    animation: none;
+  }
+}

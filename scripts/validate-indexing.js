@@ -359,7 +359,8 @@ function runAudit() {
         rawHref.startsWith('javascript:') ||
         rawHref.startsWith('mailto:') ||
         rawHref.startsWith('tel:') ||
-        rawHref.startsWith('https://api.whatsapp.com')
+        rawHref.startsWith('https://api.whatsapp.com') ||
+        rawHref.startsWith('https://t.me')
       ) {
         continue;
       }

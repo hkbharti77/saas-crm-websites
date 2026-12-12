@@ -30,6 +30,21 @@
       "source": "/services/whatsapp-calling-agent-bots",
       "destination": "https://www.gyanvaniai.com/services/whatsapp-calling-agent",
       "permanent": true
+    },
+    {
+      "source": "/telegram",
+      "destination": "https://t.me/Gyanvaniaibot",
+      "permanent": true
+    },
+    {
+      "source": "/telegram-bot",
+      "destination": "https://t.me/Gyanvaniaibot",
+      "permanent": true
+    },
+    {
+      "source": "/bot",
+      "destination": "https://t.me/Gyanvaniaibot",
+      "permanent": true
     }
   ],
   "headers": [

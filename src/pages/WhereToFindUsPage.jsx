@@ -2,7 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { localBusinessSchema } from '../utils/schemas';
-import { CANONICAL_GOOGLE_MAPS_URL, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import {
+  CANONICAL_GOOGLE_MAPS_URL,
+  CANONICAL_TELEGRAM_BOT_TAG,
+  CANONICAL_TELEGRAM_URL,
+  buildTelegramUrl,
+  buildWhatsAppUrl,
+} from '../config/entityIdentityConfig';
 import { 
   Building2, 
   CheckCircle2, 
@@ -58,7 +64,8 @@ export default function WhereToFindUsPage() {
               CANONICAL_GOOGLE_MAPS_URL,
               "https://github.com/gyanvaniai",
               "https://www.linkedin.com/company/gyan-vaniai",
-              "https://www.facebook.com/gyanvaniai/"
+              "https://www.facebook.com/gyanvaniai/",
+              CANONICAL_TELEGRAM_URL
             ]
           }
         }, localBusinessSchema]}
@@ -119,6 +126,13 @@ export default function WhereToFindUsPage() {
                   <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="where-link">+91 87006 20913</a>
                 </strong>
                 <span className="where-nap-note">Live WhatsApp Coexistence demo number</span>
+              </div>
+              <div className="where-nap-item">
+                <span className="where-nap-label">Official Telegram AI Bot</span>
+                <strong className="where-nap-val">
+                  <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" className="where-link">{CANONICAL_TELEGRAM_BOT_TAG}</a>
+                </strong>
+                <span className="where-nap-note">24/7 Telegram AI Assistant ({CANONICAL_TELEGRAM_URL})</span>
               </div>
               <div className="where-nap-item">
                 <span className="where-nap-label">Bihar &amp; All-India Service Reach</span>

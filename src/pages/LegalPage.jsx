@@ -23,7 +23,9 @@ import {
   Bot
 } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
-import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import TelegramIcon from '../components/icons/TelegramIcon';
 import './LegalPage.css';
 
 const SITE = 'https://www.gyanvaniai.com';
@@ -244,9 +246,21 @@ export default function LegalPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="lg-btn-hero-whatsapp"
+                    onClick={() => trackWhatsAppClick('legal_hero')}
                   >
                     <MessageSquare size={18} />
                     <span>Consult on WhatsApp</span>
+                  </a>
+                  <a
+                    href={buildTelegramUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lg-btn-hero-telegram"
+                    onClick={() => trackTelegramClick('legal_hero')}
+                    title={`Chat with ${CANONICAL_TELEGRAM_BOT_TAG} on Telegram`}
+                  >
+                    <TelegramIcon size={18} color="#ffffff" />
+                    <span>Consult on Telegram</span>
                   </a>
                   <button
                     type="button"

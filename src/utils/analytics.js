@@ -37,6 +37,10 @@ export const trackBookDemo = (source = 'unknown') =>
 export const trackWhatsAppClick = (source = 'unknown') =>
   trackEvent('whatsapp_click', { source });
 
+/** Fired when a Telegram bot link (@Gyanvaniaibot) is clicked anywhere on the site. */
+export const trackTelegramClick = (source = 'unknown') =>
+  trackEvent('telegram_click', { source });
+
 /** Fired on successful contact form submission. */
 export const trackContactFormSubmit = () =>
   trackEvent('contact_form_submit');

@@ -25,7 +25,9 @@ import {
   Headphones
 } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
-import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import TelegramIcon from '../components/icons/TelegramIcon';
 import './IvrSolutionsPage.css';
 
 const SITE = 'https://www.gyanvaniai.com';
@@ -239,9 +241,21 @@ export default function IvrSolutionsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ivr-btn-hero-whatsapp"
+                    onClick={() => trackWhatsAppClick('ivr_hero')}
                   >
                     <MessageSquare size={18} />
                     <span>Test on WhatsApp</span>
+                  </a>
+                  <a
+                    href={buildTelegramUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ivr-btn-hero-telegram"
+                    onClick={() => trackTelegramClick('ivr_hero')}
+                    title={`Chat with ${CANONICAL_TELEGRAM_BOT_TAG} on Telegram`}
+                  >
+                    <TelegramIcon size={18} color="#ffffff" />
+                    <span>Test on Telegram</span>
                   </a>
                 </div>
 

@@ -2,7 +2,9 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { localBusinessSchema } from '../utils/schemas';
-import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import TelegramIcon from '../components/icons/TelegramIcon';
 import { ArrowRight, CheckCircle2, X, Check, Inbox, Filter, Star, UserCheck, UserPlus, Mail, Trophy, PhoneCall, Mic, BrainCircuit, Bot, Calendar, Headset, Database, Building2, ShieldCheck, Zap, Layers, BarChart3, Users, MessageSquare, Truck, Plane, Utensils, GraduationCap, Factory, Smartphone, Landmark, Sliders, Globe, Server, Clock, FileText, Shield, PhoneForwarded, Cpu, Boxes, Send, Award, Workflow, Laptop } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
 import FAQ from '../components/FAQ';
@@ -2121,6 +2123,7 @@ export default function SEOLandingPage() {
                     href={buildWhatsAppUrl('Hi Gyan VaniAi, I would like to book a consultation.')}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('seo_landing_hero')}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -2137,6 +2140,30 @@ export default function SEOLandingPage() {
                   >
                     <MessageSquare size={18} />
                     <span>WhatsApp AI Demo</span>
+                  </a>
+                  <a
+                    id="btn-seo-telegram"
+                    href={buildTelegramUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackTelegramClick('seo_landing_hero')}
+                    title={`Chat with ${CANONICAL_TELEGRAM_BOT_TAG} on Telegram`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.55rem',
+                      padding: '0.85rem 1.6rem',
+                      borderRadius: 'var(--radius-md, 12px)',
+                      background: '#229ED9',
+                      color: '#ffffff',
+                      fontWeight: '700',
+                      textDecoration: 'none',
+                      boxShadow: '0 4px 16px rgba(34, 158, 217, 0.35)',
+                      transition: 'transform 0.2s ease, background 0.2s ease'
+                    }}
+                  >
+                    <TelegramIcon size={18} color="#ffffff" />
+                    <span>Telegram AI Bot</span>
                   </a>
                 </div>
               </div>

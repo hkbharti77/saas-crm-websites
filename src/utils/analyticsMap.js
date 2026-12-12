@@ -71,6 +71,7 @@ export const EVENT_CATEGORIES = {
   // Social & Links
   WHATSAPP_CLICK: 'whatsapp_click',
   WHATSAPP_SHARE: 'whatsapp_share',
+  TELEGRAM_CLICK: 'telegram_click',
   EMAIL_CLICK: 'email_click',
   PHONE_CLICK: 'phone_click',
   SOCIAL_LINK_CLICK: 'social_link_click',
@@ -205,6 +206,10 @@ export const EVENT_SCHEMAS = {
     message: 'string'
   },
   [EVENT_CATEGORIES.WHATSAPP_CLICK]: {
+    source: 'string',
+    context: 'string'
+  },
+  [EVENT_CATEGORIES.TELEGRAM_CLICK]: {
     source: 'string',
     context: 'string'
   },

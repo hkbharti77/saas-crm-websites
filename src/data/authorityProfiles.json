@@ -1,11 +1,11 @@
 {
   "lastUpdated": "2026-11-22T22:00:00.000Z",
   "auditSummary": {
-    "totalOpportunities": 13,
-    "liveBacklinks": 4,
+    "totalOpportunities": 14,
+    "liveBacklinks": 5,
     "pendingSubmissions": 1,
     "recommendedOpportunities": 8,
-    "verifiedReferringDomains": 4,
+    "verifiedReferringDomains": 5,
     "domainAuthorityStatus": "External DA metric unavailable without third-party SEO API integration (e.g., Ahrefs/Moz)"
   },
   "existingAuthority": [
@@ -60,6 +60,19 @@
       "targetPage": "https://www.gyanvaniai.com",
       "napContactConsistency": "VERIFIED (Domain: www.gyanvaniai.com)",
       "notes": "Verified brand asset linked in footer and Organization sameAs."
+    },
+    {
+      "platform": "Telegram AI Bot (@Gyanvaniaibot)",
+      "profileUrl": "https://t.me/Gyanvaniaibot",
+      "status": "Live",
+      "submissionUrl": "https://t.me/Gyanvaniaibot",
+      "brandName": "Gyan VaniAi",
+      "officialWebsite": "https://www.gyanvaniai.com",
+      "description": "Official Telegram AI assistant bot (@Gyanvaniaibot) for instant product demos, AI CRM consultations, and automated customer onboarding.",
+      "category": "Official Messaging Bot & AI Assistant",
+      "targetPage": "https://www.gyanvaniai.com",
+      "napContactConsistency": "VERIFIED (Handle: @Gyanvaniaibot, Domain: www.gyanvaniai.com)",
+      "notes": "Verified Telegram bot linked across website CTAs, footer, floating launcher, and Organization sameAs."
     }
   ],
   "recommendedAcquisitions": [

@@ -31,6 +31,7 @@ const PricingPage = lazy(() => import('./pages/PricingPage'));
 const PlanDetailPage = lazy(() => import('./pages/PlanDetailPage'));
 const Security = lazy(() => import('./pages/Security'));
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
+const TelegramBotRedirect = lazy(() => import('./pages/TelegramBotRedirect'));
 const IvrSolutionsPage = lazy(() => import('./pages/IvrSolutionsPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 
@@ -60,6 +61,7 @@ const DemoModal = lazy(() => import('./components/DemoModal'));
 // Lazy: pulls react-phone-number-input (~210KB) — only loaded when the modal is actually opened
 const ContactModal = lazy(() => import('./components/ContactModal'));
 import MobileStickyCTA from './components/MobileStickyCTA';
+import TelegramBotWidget from './components/TelegramBotWidget';
 import WhatsappBotWidget from './components/WhatsappBotWidget';
 
 class ChunkErrorBoundary extends Component {
@@ -416,6 +418,9 @@ function App() {
                   <Route path="/pricing/:planId" element={<PlanDetailPage />} />
                   <Route path="/security" element={<Security />} />
                   <Route path="/unsubscribe" element={<Unsubscribe />} />
+                  <Route path="/telegram" element={<TelegramBotRedirect />} />
+                  <Route path="/telegram-bot" element={<TelegramBotRedirect />} />
+                  <Route path="/bot" element={<TelegramBotRedirect />} />
 
                       <Route path="*" element={<NotFound />} />
                     </Routes>
@@ -455,6 +460,7 @@ function App() {
           </Suspense>
         )}
         <MobileStickyCTA />
+        <TelegramBotWidget />
         <WhatsappBotWidget />
         <Analytics beforeSend={handleVercelBeforeSend} />
         {hasAnalyticsConsent && <SpeedInsights />}

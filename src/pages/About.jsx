@@ -17,7 +17,11 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
-import { CANONICAL_GOOGLE_MAPS_URL } from '../config/entityIdentityConfig';
+import {
+  CANONICAL_GOOGLE_MAPS_URL,
+  CANONICAL_TELEGRAM_BOT_TAG,
+  buildTelegramUrl,
+} from '../config/entityIdentityConfig';
 import './About.css';
 
 const diffPillars = [
@@ -335,6 +339,12 @@ export default function About() {
                     <span className="fact-label">Direct Line</span>
                     <strong className="fact-value">+91 87006 20913</strong>
                   </li>
+                  <li className="about-facts-item">
+                    <span className="fact-label">Telegram AI Bot</span>
+                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" className="fact-link">
+                      <span>{CANONICAL_TELEGRAM_BOT_TAG} ↗</span>
+                    </a>
+                  </li>
                 </ul>
               </div>
 
@@ -371,6 +381,10 @@ export default function About() {
                     </a>
                     <a href="https://www.linkedin.com/company/gyan-vaniai" target="_blank" rel="noopener noreferrer" className="about-action-btn">
                       <span>LinkedIn</span>
+                      <ExternalLink size={14} />
+                    </a>
+                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" className="about-action-btn">
+                      <span>Telegram Bot</span>
                       <ExternalLink size={14} />
                     </a>
                   </div>

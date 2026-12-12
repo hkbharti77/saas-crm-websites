@@ -43,6 +43,18 @@ async function createServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
+  const TELEGRAM_BOT_URL = 'https://t.me/Gyanvaniaibot';
+  for (const botRoute of ['/telegram', '/telegram-bot', '/bot']) {
+    app.get(botRoute, (req: Request, res: Response) => {
+      const rawStart = typeof req.query?.start === 'string' ? req.query.start.trim() : '';
+      const safeStart = rawStart.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64);
+      const destination = safeStart
+        ? `${TELEGRAM_BOT_URL}?start=${encodeURIComponent(safeStart)}`
+        : TELEGRAM_BOT_URL;
+      res.redirect(301, destination);
+    });
+  }
+
   // Live Technical GEO / AEO & Browser SEO Health Inspector
   app.get('/api/ai-visibility/health', (_req: Request, res: Response) => {
     try {

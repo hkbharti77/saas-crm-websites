@@ -834,6 +834,80 @@ test('Canonical contact URLs avoid URL shorteners across config, source files, p
   assert.deepEqual(violations, [], 'Public website source, manifests, and dist build must contain zero shortened URLs');
 });
 
+test('Telegram bot (@Gyanvaniaibot) is canonically configured, mounted globally, linked across CTAs, and routed cleanly', async () => {
+  const {
+    CANONICAL_ENTITY,
+    CANONICAL_TELEGRAM_BOT_HANDLE,
+    CANONICAL_TELEGRAM_BOT_TAG,
+    CANONICAL_TELEGRAM_URL,
+    buildTelegramUrl,
+  } = await import('../src/config/entityIdentityConfig.js');
+  const { organizationSchema, localBusinessSchema } = await import('../src/utils/schemas.js');
+  const { getRoutePolicy } = await import('../src/config/seoRouteRegistry.js');
+
+  assert.equal(CANONICAL_TELEGRAM_BOT_HANDLE, 'Gyanvaniaibot');
+  assert.equal(CANONICAL_TELEGRAM_BOT_TAG, '@Gyanvaniaibot');
+  assert.equal(CANONICAL_TELEGRAM_URL, 'https://t.me/Gyanvaniaibot');
+  assert.equal(CANONICAL_ENTITY.telegramHandle, '@Gyanvaniaibot');
+  assert.equal(CANONICAL_ENTITY.telegramUrl, 'https://t.me/Gyanvaniaibot');
+  assert.equal(buildTelegramUrl(), 'https://t.me/Gyanvaniaibot');
+  assert.equal(buildTelegramUrl('hero_demo'), 'https://t.me/Gyanvaniaibot?start=hero_demo');
+
+  assert.ok(CANONICAL_ENTITY.sameAs.includes('https://t.me/Gyanvaniaibot'));
+  assert.ok(organizationSchema.sameAs.includes('https://t.me/Gyanvaniaibot'));
+  assert.ok(localBusinessSchema.sameAs.includes('https://t.me/Gyanvaniaibot'));
+
+  // Route policies & server/edge redirects
+  for (const route of ['/telegram', '/telegram-bot', '/bot']) {
+    const policy = getRoutePolicy(route);
+    assert.equal(policy.indexable, false, `${route} must be marked non-indexable`);
+    assert.equal(policy.includeInSitemap, false, `${route} must not be included in sitemap`);
+    assert.equal(policy.prerender, false, `${route} must not be prerendered`);
+  }
+
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  for (const route of ['/telegram', '/telegram-bot', '/bot']) {
+    const match = (vercelCfg.redirects || []).find((r) => r.source === route);
+    assert.ok(match, `vercel.json must define redirect for ${route}`);
+    assert.equal(match.destination, 'https://t.me/Gyanvaniaibot');
+    assert.equal(match.permanent, true);
+  }
+
+  const serverSrc = fs.readFileSync(path.join(ROOT, 'server.ts'), 'utf8');
+  assert.ok(serverSrc.includes('https://t.me/Gyanvaniaibot'), 'server.ts must redirect Telegram bot routes');
+
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8');
+  const ssrSrc = fs.readFileSync(path.join(ROOT, 'src/entry-server.jsx'), 'utf8');
+  assert.ok(appSrc.includes('<TelegramBotWidget />'), 'App.jsx must mount TelegramBotWidget');
+  assert.ok(ssrSrc.includes('<TelegramBotWidget />'), 'entry-server.jsx must mount TelegramBotWidget');
+  for (const route of ['/telegram', '/telegram-bot', '/bot']) {
+    assert.ok(appSrc.includes(`path="${route}"`), `App.jsx must define fallback route ${route}`);
+    assert.ok(ssrSrc.includes(`path="${route}"`), `entry-server.jsx must define fallback route ${route}`);
+  }
+
+  const wiredFiles = [
+    'src/components/TelegramBotWidget.jsx',
+    'src/components/Footer.jsx',
+    'src/components/ContactSection.jsx',
+    'src/components/ContactModal.jsx',
+    'src/pages/SEOLandingPage.jsx',
+    'src/pages/IvrSolutionsPage.jsx',
+    'src/pages/LegalPage.jsx',
+    'src/pages/WhereToFindUsPage.jsx',
+    'src/pages/About.jsx',
+  ];
+  for (const rel of wiredFiles) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.ok(
+      content.includes('buildTelegramUrl') || content.includes('CANONICAL_TELEGRAM_URL'),
+      `${rel} must consume canonical Telegram URL helper`
+    );
+  }
+
+  const heroSrc = fs.readFileSync(path.join(ROOT, 'src/components/Hero.jsx'), 'utf8');
+  assert.equal(heroSrc.includes('btn-hero-telegram'), false, 'Hero.jsx must not render Telegram AI Bot button');
+});
+
 test('Centralized SEO route registry enforces policies, valid /resources breadcrumbs, non-orphan pricing links, Soft-404 safety, and aligned content claims', async () => {
   const {
     SEO_ROUTE_POLICIES,
