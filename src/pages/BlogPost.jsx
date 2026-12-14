@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, Calendar, Clock, User, Share2, Copy, Send, ChevronLeft, ChevronRight, MessageCircle, Globe, TrendingUp, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, User, Share2, Copy, Send, ChevronLeft, ChevronRight, MessageCircle, Globe, TrendingUp, ShieldCheck, Maximize2, X, Sparkles } from 'lucide-react';
 
 import {
   trackBlogView,
@@ -23,7 +23,17 @@ import { STATIC_BLOG_FALLBACKS } from '../data/staticBlogData';
 import { API_BASE_URL } from '../config/apiConfig';
 import './BlogPost.css';
 
-// Extract headings from HTML content for TOC and enhance HTML (code blocks, tables, FAQs)
+// Resolve relative CMS /uploads/ paths and structured image objects
+function resolveBlogImageUrl(raw, fallback = '') {
+  const src = typeof raw === 'string'
+    ? raw
+    : (raw?.url || raw?.secure_url || '');
+  if (!src) return fallback;
+  if (src.startsWith('/uploads/')) return `${API_BASE_URL}${src}`;
+  return src;
+}
+
+// Extract headings from HTML content for TOC and enhance HTML (code blocks, tables, images, FAQs)
 function extractHeadingsAndTransformHtml(htmlContent) {
   if (!htmlContent) return { headings: [], modifiedHtml: '' };
   if (typeof DOMParser === 'undefined') {
@@ -101,6 +111,22 @@ function extractHeadingsAndTransformHtml(htmlContent) {
     wrapper.appendChild(table);
   });
 
+  // 3.5 Normalize inline images so data diagrams & screenshots never clip or overflow
+  doc.querySelectorAll('img').forEach((img) => {
+    const rawSrc = img.getAttribute('src') || '';
+    if (rawSrc.startsWith('/uploads/')) {
+      img.setAttribute('src', `${API_BASE_URL}${rawSrc}`);
+    }
+    img.removeAttribute('width');
+    img.removeAttribute('height');
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('decoding', 'async');
+    const existingClass = img.getAttribute('class') || '';
+    if (!existingClass.includes('blog-inline-image')) {
+      img.setAttribute('class', `${existingClass} blog-inline-image`.trim());
+    }
+  });
+
   // 4. Transform FAQ sections into interactive accordions if FAQ heading exists
   doc.querySelectorAll('h2').forEach((h2) => {
     const text = h2.textContent.toLowerCase();
@@ -156,6 +182,7 @@ export default function BlogPost() {
   const [prevPost, setPrevPost] = useState(null);
   const [nextPost, setNextPost] = useState(null);
   const [copyNotification, setCopyNotification] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
   const scrollMilestonesRef = useRef(new Set());
   const contentRef = useRef(null);
 
@@ -225,7 +252,17 @@ export default function BlogPost() {
     return { headings: extractedHeadings, processedContent: modifiedHtml };
   }, [postContent]);
 
-  // Code Copy Button Handler Delegation
+  // Lightbox Escape key close
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxImage]);
+
+  // Code Copy Button & Inline Image Zoom Handler Delegation
   useEffect(() => {
     if (!contentRef.current) return;
     const handleContentClick = (e) => {
@@ -245,6 +282,15 @@ export default function BlogPost() {
             }, 2000);
           }).catch(() => {});
         }
+        return;
+      }
+
+      const clickedImg = e.target.closest('img.blog-inline-image');
+      if (clickedImg && clickedImg.src) {
+        setLightboxImage({
+          src: clickedImg.src,
+          alt: clickedImg.alt || 'Article visual',
+        });
       }
     };
 
@@ -536,118 +582,139 @@ export default function BlogPost() {
               <p className="blog-article-excerpt">{post.excerpt}</p>
             )}
 
-            {/* Editorial Metadata Bar */}
-            <div className="blog-editorial-meta">
-              {authorName && (
-                <div className="meta-item">
-                  <User size={15} className="meta-icon" />
-                  <span>{authorName}</span>
-                </div>
-              )}
-              {authorName && post.date && <span className="meta-dot" aria-hidden="true">•</span>}
-              {post.date && (
-                <div className="meta-item">
-                  <Calendar size={15} className="meta-icon" />
-                  <span>{post.date}</span>
-                </div>
-              )}
-              {post.date && post.readTime && <span className="meta-dot" aria-hidden="true">•</span>}
-              {post.readTime && (
-                <div className="meta-item">
-                  <Clock size={15} className="meta-icon" />
-                  <span>{post.readTime}</span>
-                </div>
-              )}
-            </div>
+            {/* Editorial Metadata & Share Bar */}
+            <div className="blog-editorial-meta-row">
+              <div className="blog-editorial-meta">
+                {authorName && (
+                  <div className="meta-author-chip">
+                    {authorAvatar ? (
+                      <img src={authorAvatar} alt={authorName} className="meta-author-avatar" />
+                    ) : (
+                      <span className="meta-author-avatar-fallback" aria-hidden="true">
+                        {authorName.charAt(0).toUpperCase()}
+                      </span>
+                    )}
+                    <span className="meta-author-name">{authorName}</span>
+                  </div>
+                )}
+                {authorName && post.date && <span className="meta-dot" aria-hidden="true">•</span>}
+                {post.date && (
+                  <div className="meta-item">
+                    <Calendar size={14} className="meta-icon" />
+                    <span>{post.date}</span>
+                  </div>
+                )}
+                {post.date && post.readTime && <span className="meta-dot" aria-hidden="true">•</span>}
+                {post.readTime && (
+                  <div className="meta-item">
+                    <Clock size={14} className="meta-icon" />
+                    <span>{post.readTime}</span>
+                  </div>
+                )}
+              </div>
 
-            {/* Social Share Toolbar */}
-            <div className="blog-share-toolbar" aria-label="Social sharing options">
-              <span className="share-label"><Share2 size={14} /> Share:</span>
-              <button
-                type="button"
-                onClick={() => handleShare('copy')}
-                className="share-btn"
-                title="Copy link to clipboard"
-                aria-label="Copy link"
-              >
-                <Copy size={14} />
-                {copyNotification ? 'Copied!' : 'Copy Link'}
-              </button>
-              <a
-                href={whatsappShareHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackBlogShare(post, 'whatsapp')}
-                className="share-btn share-whatsapp"
-                title="Share on WhatsApp"
-                aria-label="Share on WhatsApp"
-              >
-                <Send size={14} /> WhatsApp
-              </a>
-              <a
-                href={linkedinShareHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackBlogShare(post, 'linkedin')}
-                className="share-btn share-linkedin"
-                title="Share on LinkedIn"
-                aria-label="Share on LinkedIn"
-              >
-                <Globe size={14} /> LinkedIn
-              </a>
-              <a
-                href={twitterShareHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackBlogShare(post, 'twitter')}
-                className="share-btn share-twitter"
-                title="Share on X / Twitter"
-                aria-label="Share on X"
-              >
-                <MessageCircle size={14} /> X
-              </a>
-
-              {typeof navigator !== 'undefined' && navigator.share && (
+              {/* Social Share Toolbar */}
+              <div className="blog-share-toolbar" aria-label="Social sharing options">
+                <span className="share-label"><Share2 size={14} /> Share</span>
                 <button
                   type="button"
-                  onClick={() => handleShare('native')}
-                  className="share-btn share-native"
-                  title="More sharing options"
-                  aria-label="Share via device options"
+                  onClick={() => handleShare('copy')}
+                  className="share-btn"
+                  title="Copy link to clipboard"
+                  aria-label="Copy link"
                 >
-                  More…
+                  <Copy size={14} />
+                  {copyNotification ? 'Copied!' : 'Copy'}
                 </button>
-              )}
+                <a
+                  href={whatsappShareHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBlogShare(post, 'whatsapp')}
+                  className="share-btn share-whatsapp"
+                  title="Share on WhatsApp"
+                  aria-label="Share on WhatsApp"
+                >
+                  <Send size={14} /> WhatsApp
+                </a>
+                <a
+                  href={linkedinShareHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBlogShare(post, 'linkedin')}
+                  className="share-btn share-linkedin"
+                  title="Share on LinkedIn"
+                  aria-label="Share on LinkedIn"
+                >
+                  <Globe size={14} /> LinkedIn
+                </a>
+                <a
+                  href={twitterShareHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackBlogShare(post, 'twitter')}
+                  className="share-btn share-twitter"
+                  title="Share on X / Twitter"
+                  aria-label="Share on X"
+                >
+                  <MessageCircle size={14} /> X
+                </a>
+
+                {typeof navigator !== 'undefined' && navigator.share && (
+                  <button
+                    type="button"
+                    onClick={() => handleShare('native')}
+                    className="share-btn share-native"
+                    title="More sharing options"
+                    aria-label="Share via device options"
+                  >
+                    More…
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </header>
 
-        {/* Hero Image */}
-        {(post.imageUrl || post.featuredImage) && (
-          <div className="blog-editorial-container blog-hero-image-wrap">
-            <div className="blog-hero-image-frame">
-              <img
-                src={(() => {
-                  const raw = typeof post.featuredImage === 'string'
-                    ? post.featuredImage
-                    : (post.featuredImage?.url || post.imageUrl || '/portfolio_crm.webp');
-                  if (raw && raw.startsWith('/uploads/')) return `${API_BASE_URL}${raw}`;
-                  return raw || '/portfolio_crm.webp';
-                })()}
-                alt={`${post.title} | Gyan VaniAi`}
-                width="1200"
-                height="675"
-                fetchPriority="high"
-                decoding="sync"
-                className="blog-hero-image"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = '/portfolio_crm.webp';
+        {/* Hero Cover Image (Full Uncropped Responsive Render) */}
+        {(post.imageUrl || post.featuredImage || post.coverImage) && (() => {
+          const heroSrc = resolveBlogImageUrl(
+            post.featuredImage || post.imageUrl || post.coverImage,
+            '/portfolio_crm.webp'
+          );
+          return (
+            <div className="blog-editorial-container blog-hero-image-wrap">
+              <div
+                className="blog-hero-image-frame"
+                onClick={() => setLightboxImage({ src: heroSrc, alt: `${post.title} | Gyan VaniAi` })}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setLightboxImage({ src: heroSrc, alt: `${post.title} | Gyan VaniAi` });
+                  }
                 }}
-              />
+                aria-label="Expand cover image"
+              >
+                <img
+                  src={heroSrc}
+                  alt={`${post.title} | Gyan VaniAi`}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="blog-hero-image"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = '/portfolio_crm.webp';
+                  }}
+                />
+                <span className="hero-zoom-hint" aria-hidden="true">
+                  <Maximize2 size={14} /> Full View
+                </span>
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
 
 
@@ -658,6 +725,16 @@ export default function BlogPost() {
             {/* Main Reading Column */}
             <main className="blog-reading-column">
               
+              {/* Executive Summary / Key Takeaway Callout */}
+              {aeoAnswer && aeoAnswer !== post.excerpt && (
+                <aside className="blog-executive-summary" aria-label="Executive Summary">
+                  <div className="executive-summary-label">
+                    <Sparkles size={14} /> Executive Summary
+                  </div>
+                  <p className="executive-summary-text">{aeoAnswer}</p>
+                </aside>
+              )}
+
               {/* Mobile Collapsible TOC Drawer */}
               {headings.length > 0 && (
                 <details className="blog-mobile-toc-box">
@@ -786,29 +863,41 @@ export default function BlogPost() {
                 <section className="blog-related-section">
                   <h3 className="related-section-title">Related Articles</h3>
                   <div className="related-articles-grid">
-                    {relatedPosts.map(rp => (
-                      <Link
-                        key={rp.id}
-                        to={`/blog/${rp.slug || rp.slugId || rp.id}`}
-                        className="blog-related-card"
-                        onClick={() => { if (post) trackBlogRelated(post, rp.id); }}
-                      >
-                        {rp.imageUrl && (
-                          <div className="related-image-frame">
-                            <img src={rp.imageUrl} alt={rp.title} className="related-card-image" loading="lazy" />
-                          </div>
-                        )}
-                        <div className="related-card-body">
-                          <span className="related-category">{rp.category}</span>
-                          <h4 className="related-title">{rp.title}</h4>
-                          {rp.readTime && (
-                            <span className="related-readtime">
-                              <Clock size={12} /> {rp.readTime}
-                            </span>
+                    {relatedPosts.map((rp) => {
+                      const rpImg = resolveBlogImageUrl(rp.featuredImage || rp.imageUrl || rp.coverImage, '');
+                      return (
+                        <Link
+                          key={rp.id}
+                          to={`/blog/${rp.slug || rp.slugId || rp.id}`}
+                          className="blog-related-card"
+                          onClick={() => { if (post) trackBlogRelated(post, rp.id); }}
+                        >
+                          {rpImg && (
+                            <div className="related-image-frame">
+                              <img
+                                src={rpImg}
+                                alt={rp.title}
+                                className="related-card-image"
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.onerror = null;
+                                  e.currentTarget.src = '/portfolio_crm.webp';
+                                }}
+                              />
+                            </div>
                           )}
-                        </div>
-                      </Link>
-                    ))}
+                          <div className="related-card-body">
+                            <span className="related-category">{rp.category}</span>
+                            <h4 className="related-title">{rp.title}</h4>
+                            {rp.readTime && (
+                              <span className="related-readtime">
+                                <Clock size={12} /> {rp.readTime}
+                              </span>
+                            )}
+                          </div>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </section>
               )}
@@ -819,8 +908,11 @@ export default function BlogPost() {
               <aside className="blog-desktop-toc-sidebar" aria-label="Table of contents">
                 <div className="blog-sticky-toc-box">
                   <div className="toc-sidebar-header">
-                    <TrendingUp size={14} className="toc-icon" />
-                    <span>ON THIS PAGE</span>
+                    <span className="toc-header-left">
+                      <TrendingUp size={14} className="toc-icon" />
+                      <span>ON THIS PAGE</span>
+                    </span>
+                    <span className="toc-progress-pill">{Math.round(readProgress)}%</span>
                   </div>
                   <ul className="toc-sidebar-list">
                     {headings.map((heading) => (
@@ -833,12 +925,49 @@ export default function BlogPost() {
                     ))}
                   </ul>
                 </div>
+
+                <div className="toc-sidebar-cta-card">
+                  <span className="toc-cta-eyebrow">Enterprise AI &amp; CRM</span>
+                  <h4 className="toc-cta-title">See Gyan VaniAi in action</h4>
+                  <p className="toc-cta-desc">Deploy single-tenant WhatsApp, Telegram &amp; Voice AI pipelines in days.</p>
+                  <button
+                    type="button"
+                    className="toc-cta-button"
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))}
+                  >
+                    Book Live Demo <ChevronRight size={14} />
+                  </button>
+                </div>
               </aside>
             )}
 
           </div>
         </div>
       </article>
+
+      {/* Full-Resolution Image Lightbox Modal */}
+      {lightboxImage && (
+        <div
+          className="blog-image-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.alt || 'Image preview'}
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            type="button"
+            className="lightbox-close-btn"
+            onClick={() => setLightboxImage(null)}
+            aria-label="Close image preview"
+          >
+            <X size={20} />
+          </button>
+          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <img src={lightboxImage.src} alt={lightboxImage.alt} className="lightbox-img" />
+            {lightboxImage.alt && <p className="lightbox-caption">{lightboxImage.alt}</p>}
+          </div>
+        </div>
+      )}
     </>
   );
 }
