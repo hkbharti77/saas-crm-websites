@@ -7,6 +7,7 @@ const Features = lazyWithRetry(() => import('../components/Features'));
 const Process = lazyWithRetry(() => import('../components/Process'));
 const Industries = lazyWithRetry(() => import('../components/Industries'));
 const OmnichannelSection = lazyWithRetry(() => import('../components/OmnichannelSection'));
+const WhatsAppAdFormatsCarousel = lazyWithRetry(() => import('../components/WhatsAppAdFormatsCarousel'));
 const WhyChooseUs = lazyWithRetry(() => import('../components/WhyChooseUs'));
 const Portfolio = lazyWithRetry(() => import('../components/Portfolio'));
 const FAQ = lazyWithRetry(() => import('../components/FAQ'));
@@ -14,6 +15,7 @@ const ContactSection = lazyWithRetry(() => import('../components/ContactSection'
 import SeoHead from '../components/SeoHead';
 import { ScrollReveal } from '../components/transitions/ScrollReveal';
 import { defaultFaqs } from '../data/faqs';
+import { resolveHomeSectionsOrder } from '../data/whatsappAdFormatsData';
 import { faqSchema, localBusinessSchema } from '../utils/schemas';
 import { fetchLandingPageData } from '../services/landingPageService';
 
@@ -23,6 +25,7 @@ const SECTION_CONTAINMENT_STYLES = {
   process: { minHeight: '750px', contentVisibility: 'auto', containIntrinsicSize: '750px' },
   industries: { minHeight: '800px', contentVisibility: 'auto', containIntrinsicSize: '800px' },
   omnichannel: { minHeight: '750px', contentVisibility: 'auto', containIntrinsicSize: '750px' },
+  whatsappFormats: { minHeight: '720px', contentVisibility: 'auto', containIntrinsicSize: '720px' },
   security: { minHeight: '700px', contentVisibility: 'auto', containIntrinsicSize: '700px' },
   portfolio: { minHeight: '800px', contentVisibility: 'auto', containIntrinsicSize: '800px' },
   faq: { minHeight: '700px', contentVisibility: 'auto', containIntrinsicSize: '700px' },
@@ -63,18 +66,7 @@ export default function Home() {
 
   const seo = pageData?.seo || {};
   const sections = pageData?.sections || {};
-  const sectionsOrder = pageData?.sectionsOrder || [
-    'hero',
-    'trust',
-    'features',
-    'process',
-    'industries',
-    'omnichannel',
-    'security',
-    'portfolio',
-    'faq',
-    'contact',
-  ];
+  const sectionsOrder = resolveHomeSectionsOrder(pageData?.sectionsOrder);
 
   // Section render mapping with dynamic props & fallbacks
   const sectionRenderers = {
@@ -167,6 +159,21 @@ export default function Home() {
             subtitle={omni.subtitle}
             centerNode={omni.centerNode}
             channels={omni.channels}
+          />
+        </ScrollReveal>
+      );
+    },
+
+    whatsappFormats: () => {
+      const wf = sections.whatsappFormats || {};
+      if (wf.enabled === false) return null;
+      return (
+        <ScrollReveal key="sec-whatsapp-formats">
+          <WhatsAppAdFormatsCarousel
+            variant="landing"
+            tinted={false}
+            onBookDemo={openModal}
+            sectionId="home-whatsapp-ad-formats"
           />
         </ScrollReveal>
       );

@@ -28,6 +28,7 @@ import Particles from '../components/ui/Particles';
 import SpotlightCard from '../components/ui/SpotlightCard';
 import Meteors from '../components/ui/Meteors';
 import MetaInteractiveSandbox from '../components/MetaInteractiveSandbox';
+import WhatsAppAdFormatsCarousel from '../components/WhatsAppAdFormatsCarousel';
 import { trackBookDemo } from '../utils/analytics';
 import { useTheme } from '../context/ThemeContext';
 import './WhatsAppCoexistencePage.css';
@@ -692,9 +693,21 @@ export default function WhatsAppCoexistencePage() {
         </section>
 
         {/* =========================================================================
+            3B. INTERACTIVE 2027 WHATSAPP AD FORMATS (15-TEMPLATE AUTO-ROTATING SHOWCASE)
+            ========================================================================= */}
+        <WhatsAppAdFormatsCarousel
+          variant="coexistence"
+          tinted={true}
+          onBookDemo={() => {
+            trackBookDemo('coexistence-whatsapp-formats');
+            window.dispatchEvent(new CustomEvent('open-demo-modal'));
+          }}
+        />
+
+        {/* =========================================================================
             4. LIVE META INTERACTIVE SANDBOX (CAMPAIGN SIMULATOR & HSM TESTER)
             ========================================================================= */}
-        <section className="section container" style={{ padding: '2rem 0 4rem 0' }}>
+        <section className="section container" style={{ padding: '4rem 0' }}>
           <MetaInteractiveSandbox 
             onBookDemo={() => {
               trackBookDemo('coexistence-sandbox');

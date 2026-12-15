@@ -1,0 +1,1183 @@
+/* ============================================================================
+   INTERACTIVE 2027 WHATSAPP AD FORMATS SHOWCASE & LIVE PREVIEW MODAL
+   Strictly scoped under .wa-ad-* to prevent any global CSS bleed across all 7 themes.
+   ============================================================================ */
+
+.wa-ad-section {
+  position: relative;
+  padding: 5.5rem 0;
+  scroll-margin-top: 90px;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+.wa-ad-section--tinted {
+  background: var(--bg-surface, var(--bg-base));
+}
+
+.wa-ad-section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Header block */
+.wa-ad-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  max-width: 780px;
+  margin: 0 auto 2.25rem;
+}
+
+.wa-ad-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wa-ad-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.wa-ad-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+/* Toolbar: Category Filter Tabs + Marquee Transport Controls */
+.wa-ad-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.85rem;
+}
+
+.wa-ad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.wa-ad-filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 40px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.wa-ad-filter-btn:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+}
+
+.wa-ad-filter-btn.is-active {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+[data-theme]:not([data-theme="light"]) .wa-ad-filter-btn.is-active {
+  color: #041512;
+}
+
+.wa-ad-filter-btn:focus-visible,
+.wa-ad-ctrl-btn:focus-visible,
+.wa-ad-card:focus-visible,
+.wa-ad-modal-close:focus-visible,
+.wa-ad-phone-cta:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.wa-ad-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wa-ad-count-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.wa-ad-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.wa-ad-ctrl-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   INFINITE AUTO-ROTATING CAROUSEL STAGE (Matches Reference Screenshot Aesthetic)
+   ============================================================================ */
+
+.wa-ad-viewport-wrap {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Soft left & right edge fade masks */
+.wa-ad-viewport-wrap::before,
+.wa-ad-viewport-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 5vw, 72px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.wa-ad-viewport-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-base) 0%, transparent 100%);
+}
+
+.wa-ad-viewport-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-base) 0%, transparent 100%);
+}
+
+.wa-ad-section--tinted .wa-ad-viewport-wrap::before {
+  background: linear-gradient(to right, var(--bg-surface, var(--bg-base)) 0%, transparent 100%);
+}
+
+.wa-ad-section--tinted .wa-ad-viewport-wrap::after {
+  background: linear-gradient(to left, var(--bg-surface, var(--bg-base)) 0%, transparent 100%);
+}
+
+.wa-ad-scroller {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1rem 0.5rem 1.5rem;
+  scroll-behavior: smooth;
+}
+
+.wa-ad-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.wa-ad-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.wa-ad-track--marquee {
+  animation: wa-ad-marquee-scroll 72s linear infinite;
+}
+
+.wa-ad-viewport-wrap:hover .wa-ad-track--marquee,
+.wa-ad-viewport-wrap:focus-within .wa-ad-track--marquee,
+.wa-ad-track--paused {
+  animation-play-state: paused !important;
+}
+
+.wa-ad-track--filtered {
+  width: 100%;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+@keyframes wa-ad-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-50% - 0.75rem), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-ad-track--marquee {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   SHOWCASE CARD (Matches Screenshot's Rounded Studio Frame + Hover Emerald Rim)
+   ============================================================================ */
+
+.wa-ad-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 316px;
+  flex-shrink: 0;
+  padding: 1rem;
+  border-radius: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(165deg, #0b1420 0%, #070d16 100%);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Light theme surface adaptation while keeping crisp phone studio framing */
+[data-theme="light"] .wa-ad-card {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.1);
+}
+
+.wa-ad-card:hover,
+.wa-ad-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: rgba(37, 211, 102, 0.55);
+  box-shadow:
+    0 22px 42px -18px rgba(0, 0, 0, 0.65),
+    0 0 28px -4px rgba(37, 211, 102, 0.24);
+}
+
+[data-theme="light"] .wa-ad-card:hover,
+[data-theme="light"] .wa-ad-card:focus-visible {
+  border-color: rgba(15, 118, 110, 0.5);
+  box-shadow:
+    0 18px 34px -14px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 118, 110, 0.2);
+}
+
+/* Upper Visual Stage containing studio backdrop + realistic centered smartphone */
+.wa-ad-stage {
+  position: relative;
+  height: 292px;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 36px;
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      color-mix(in srgb, var(--wa-stage-accent, #25d366) 20%, #162637) 0%,
+      #0b1421 58%,
+      #070d16 100%
+    );
+  isolation: isolate;
+}
+
+[data-theme="light"] .wa-ad-stage {
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      color-mix(in srgb, var(--wa-stage-accent, #0f766e) 14%, #e2e8f0) 0%,
+      #d8e2ec 100%
+    );
+}
+
+.wa-ad-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 12, 20, 0.08) 0%, rgba(6, 12, 20, 0.42) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-theme="light"] .wa-ad-stage-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 23, 42, 0.08) 100%);
+}
+
+/* Industry label top-right inside visual stage (matching reference layout) */
+.wa-ad-industry-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(8, 15, 26, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   REALISTIC SMARTPHONE WHATSAPP MOCKUP (Inside Card Stage)
+   ============================================================================ */
+
+.wa-ad-phone {
+  position: relative;
+  z-index: 3;
+  width: 204px;
+  height: 252px;
+  border-radius: 24px 24px 6px 6px;
+  padding: 6px 6px 0;
+  background: linear-gradient(160deg, #273244 0%, #0e141f 65%, #1e293b 100%);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.wa-ad-card:hover .wa-ad-phone {
+  transform: translateY(-4px);
+}
+
+.wa-ad-phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px 18px 2px 2px;
+  background: #ece5dd;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Scaled full-resolution inner phone viewport so every font-size stays >= 0.75rem */
+.wa-ad-phone-viewport {
+  width: 292px;
+  height: 390px;
+  transform: scale(0.657);
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  background: #ece5dd;
+  position: relative;
+}
+
+/* Dynamic Island / Notch */
+.wa-ad-phone-notch {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 12px;
+  border-radius: 999px;
+  background: #090d14;
+  z-index: 6;
+}
+
+/* WhatsApp App Header Bar */
+.wa-ad-wa-bar {
+  background: #075e54;
+  color: #ffffff;
+  padding: 24px 12px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.wa-ad-wa-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #052e16;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-ad-wa-biz {
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wa-ad-wa-verified {
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+/* WhatsApp Message Card inside Phone Screen */
+.wa-ad-chat-body {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.wa-ad-bubble {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.wa-ad-bubble-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.wa-ad-bubble-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wa-ad-bubble-price {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(9, 13, 22, 0.86);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.wa-ad-bubble-copy {
+  padding: 9px 10px 7px;
+}
+
+.wa-ad-bubble-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+  margin: 0 0 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wa-ad-bubble-text {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #475569;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wa-ad-bubble-ctas {
+  padding: 0 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wa-ad-mini-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wa-ad-mini-cta--emerald {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.wa-ad-mini-cta--blue {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.wa-ad-mini-cta--ghost {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ============================================================================
+   CARD FOOTER (Title + Subtitle + Emerald Arrow matching Screenshot)
+   ============================================================================ */
+
+.wa-ad-card-footer {
+  padding: 1rem 0.25rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.wa-ad-card-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f8fafc;
+  transition: color 0.18s ease;
+}
+
+[data-theme="light"] .wa-ad-card-title {
+  color: #0f172a;
+}
+
+.wa-ad-card:hover .wa-ad-card-title,
+.wa-ad-card:focus-visible .wa-ad-card-title {
+  color: #34d399;
+}
+
+[data-theme="light"] .wa-ad-card:hover .wa-ad-card-title,
+[data-theme="light"] .wa-ad-card:focus-visible .wa-ad-card-title {
+  color: #0f766e;
+}
+
+.wa-ad-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+[data-theme="light"] .wa-ad-card-meta-row {
+  color: #64748b;
+}
+
+.wa-ad-card-arrow {
+  color: #34d399;
+  opacity: 0.72;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .wa-ad-card-arrow {
+  color: #0f766e;
+}
+
+.wa-ad-card:hover .wa-ad-card-arrow,
+.wa-ad-card:focus-visible .wa-ad-card-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* Bottom landing-page explore bar */
+.wa-ad-bottom-row {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.wa-ad-bottom-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.wa-ad-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.wa-ad-link-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-decoration: none;
+  padding: 0.55rem 0.25rem;
+  white-space: nowrap;
+}
+
+.wa-ad-link-cta:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================
+   LIVE TEMPLATE PREVIEW MODAL
+   ============================================================================ */
+
+.wa-ad-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100004;
+  background: rgba(2, 6, 15, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.wa-ad-modal {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface, #0b1220);
+  color: var(--text-primary);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.65);
+  display: grid;
+  grid-template-columns: minmax(300px, 370px) 1fr;
+}
+
+[data-theme="light"] .wa-ad-modal {
+  background: #ffffff;
+}
+
+.wa-ad-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.wa-ad-modal-close:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Left stage: Interactive Full-Size Phone */
+.wa-ad-modal-phone-stage {
+  padding: 1.75rem 1.5rem;
+  background: radial-gradient(circle at 50% 15%, rgba(37, 211, 102, 0.16), rgba(6, 12, 22, 0.92) 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+[data-theme="light"] .wa-ad-modal-phone-stage {
+  background: radial-gradient(circle at 50% 15%, rgba(15, 118, 110, 0.12), #e2e8f0 80%);
+}
+
+.wa-ad-modal-phone {
+  width: 100%;
+  max-width: 316px;
+  border-radius: 30px;
+  padding: 9px;
+  background: linear-gradient(160deg, #334155 0%, #0f172a 60%, #1e293b 100%);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.wa-ad-modal-screen {
+  border-radius: 22px;
+  background: #ece5dd;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 470px;
+  max-height: 540px;
+}
+
+.wa-ad-modal-wa-bar {
+  background: #075e54;
+  color: #ffffff;
+  padding: 12px 12px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wa-ad-modal-wa-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wa-ad-modal-wa-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #052e16;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-ad-modal-wa-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wa-ad-modal-wa-sub {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.wa-ad-modal-chat-scroll {
+  padding: 10px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.wa-ad-modal-bubble {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+.wa-ad-modal-bubble-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #1e293b;
+}
+
+.wa-ad-modal-bubble-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wa-ad-modal-price-tag {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(9, 13, 22, 0.86);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wa-ad-modal-bubble-body {
+  padding: 10px 11px 8px;
+  color: #0f172a;
+}
+
+.wa-ad-modal-bubble-body h4 {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+}
+
+.wa-ad-modal-bubble-body p {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.wa-ad-modal-meta-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.wa-ad-modal-phone-ctas {
+  padding: 0 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wa-ad-phone-cta {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.wa-ad-phone-cta:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.wa-ad-phone-cta--primary {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.wa-ad-phone-cta--blue {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.wa-ad-phone-cta--secondary {
+  background: #eef2f6;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+/* Simulated tap & automated reply bubbles inside preview phone */
+.wa-ad-sim-user {
+  align-self: flex-end;
+  max-width: 84%;
+  background: #dcf8c6;
+  color: #0f172a;
+  padding: 7px 10px;
+  border-radius: 10px 10px 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.wa-ad-sim-bot {
+  align-self: flex-start;
+  max-width: 92%;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 8px 10px;
+  border-radius: 10px 10px 10px 2px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.wa-ad-sim-crm-note {
+  display: block;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.wa-ad-phone-hint {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  text-align: center;
+  margin: 0;
+}
+
+[data-theme="light"] .wa-ad-phone-hint {
+  color: #334155;
+}
+
+/* Right column: Details, Navigation & Demo CTA */
+.wa-ad-modal-details {
+  padding: 2rem 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.wa-ad-modal-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  padding-right: 2.5rem;
+}
+
+.wa-ad-modal-title {
+  margin: 0.5rem 0 0.65rem;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.wa-ad-modal-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.wa-ad-modal-outcome {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.wa-ad-modal-outcome-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.35rem;
+}
+
+.wa-ad-modal-outcome p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.wa-ad-modal-specs {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.wa-ad-modal-spec-item {
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+}
+
+.wa-ad-modal-spec-item span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.wa-ad-modal-spec-item strong {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.wa-ad-modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.wa-ad-modal-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wa-ad-modal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wa-ad-modal-counter {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wa-ad-modal-primary-btn {
+  width: 100%;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-weight: 700;
+}
+
+/* Fallback surface if an image fails to load */
+.wa-ad-img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #e2e8f0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+
+@media (max-width: 860px) {
+  .wa-ad-modal {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .wa-ad-modal-phone-stage {
+    padding: 1.5rem 1rem 1.25rem;
+  }
+
+  .wa-ad-modal-details {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .wa-ad-section {
+    padding: 3.75rem 0;
+  }
+
+  .wa-ad-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wa-ad-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .wa-ad-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wa-ad-controls {
+    justify-content: space-between;
+  }
+
+  .wa-ad-card {
+    width: 282px;
+    padding: 0.85rem;
+  }
+
+  .wa-ad-stage {
+    height: 256px;
+  }
+
+  .wa-ad-phone {
+    width: 186px;
+    height: 242px;
+  }
+
+  .wa-ad-phone-viewport {
+    transform: scale(0.596);
+  }
+
+  .wa-ad-modal-specs {
+    grid-template-columns: 1fr;
+  }
+}
