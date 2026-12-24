@@ -11,6 +11,8 @@ import {
   buildWhatsAppUrl,
 } from '../config/entityIdentityConfig';
 import TelegramIcon from './icons/TelegramIcon';
+import { formatDynamicCopyright, getISTYear } from '../config/CampaignConfig';
+import { useCampaignStatus } from '../hooks/useCampaignStatus';
 import './Footer.css';
 
 const FacebookIcon = ({ size = 20 }) => (
@@ -45,6 +47,8 @@ export default function Footer({
   socialLinks: customSocialLinks,
   copyright: customCopyright,
 }) {
+  const { istYear } = useCampaignStatus();
+  const resolvedYear = istYear || getISTYear();
   const [footerData, setFooterData] = useState({
     tagline: customTagline || 'Autonomous AI CRM and revenue operations software engineered for high-velocity teams.',
     socialLinks: customSocialLinks || {
@@ -56,7 +60,7 @@ export default function Footer({
       linkedin: 'https://www.linkedin.com/company/gyan-vaniai',
       github: 'https://github.com/gyanvaniai',
     },
-    copyright: customCopyright || '© 2026 Gyan VaniAi. All rights reserved.',
+    copyright: customCopyright || `© ${resolvedYear} Gyan VaniAi. All rights reserved.`,
   });
 
   useEffect(() => {
@@ -100,7 +104,7 @@ export default function Footer({
 
   const tagline = footerData.tagline;
   const socialLinks = footerData.socialLinks;
-  const copyright = footerData.copyright;
+  const copyright = formatDynamicCopyright(footerData.copyright, resolvedYear);
 
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');

@@ -37,6 +37,7 @@ import {
 } from '../utils/heroPlayback';
 import { buildWhatsAppUrl } from '../config/entityIdentityConfig';
 import Card3DTilt from './ui/Card3DTilt';
+import NewYearHeroBadge from './NewYearHeroBadge';
 import './Hero.css';
 
 const DEFAULT_HERO_SLIDES = [
@@ -411,6 +412,7 @@ export default function Hero({
               animate="center"
               className="hero-text-animator"
             >
+                <NewYearHeroBadge />
                 <h1 className="hero-title">
                   {activeSlideData.titlePrefix}
                   {activeSlideData.titlePrefix &&

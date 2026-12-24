@@ -3,6 +3,8 @@ import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import NewYearAnnouncement from './components/NewYearAnnouncement';
+import NewYearPopup from './components/NewYearPopup';
 import EnterpriseBackground from './components/EnterpriseBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import Home from './pages/Home';
@@ -325,6 +327,7 @@ function App() {
       <div className="app-container">
         <RouteProgressBar />
         <EnterpriseBackground />
+        <NewYearAnnouncement />
         <Header />
         <main>
           <ChunkErrorBoundary>
@@ -442,6 +445,7 @@ function App() {
         <MobileStickyCTA />
         <TelegramBotWidget />
         <WhatsappBotWidget />
+        <NewYearPopup />
         <Analytics beforeSend={handleVercelBeforeSend} />
         {hasAnalyticsConsent && <SpeedInsights />}
       </div>

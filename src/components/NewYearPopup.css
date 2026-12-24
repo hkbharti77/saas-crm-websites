@@ -1,0 +1,404 @@
+/* ================================================================
+   NEW YEAR / FESTIVAL GREETING MODAL — LUXURY GLASSMORPHISM UI
+   High-specificity dark surface rules shield against global light-theme resets
+   ================================================================ */
+
+.ny-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 42%, rgba(15, 28, 56, 0.72), rgba(4, 7, 14, 0.84));
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  animation: ny-fade-in 0.25s ease-out both;
+}
+
+.ny-popup-perspective {
+  perspective: 1200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ny-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 492px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 24px;
+  padding: 1.85rem 1.75rem 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  transform-style: preserve-3d;
+  animation: ny-card-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-sizing: border-box;
+  font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  color: #f8fafc;
+  /* Sleek dark scrollbar fallback (only visible on very short screens) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.ny-popup-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ny-popup-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ny-popup-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.ny-popup-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Top crown specular hairline */
+.ny-popup-crown {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Subtle architectural dot grid fading into the upper header */
+.ny-popup-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+}
+
+/* Ambient halo behind the hero year */
+.ny-popup-halo {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 170px;
+  border-radius: 999px;
+  filter: blur(55px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ny-popup-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Refined floating close button */
+.ny-popup-card .ny-popup-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 5;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 250, 252, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ny-popup-card .ny-popup-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 215, 0, 0.45);
+  color: #ffffff;
+  transform: rotate(90deg) scale(1.04);
+}
+
+/* Eyebrow badge pill */
+.ny-popup-card .ny-popup-eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(253, 230, 138, 0.32);
+  background: rgba(253, 230, 138, 0.08);
+  line-height: 1.2;
+}
+
+/* Metallic champagne-gold hero year display */
+.ny-popup-card .ny-popup-year {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display, var(--font-sans, 'Inter', sans-serif));
+  font-size: clamp(3rem, 7vw, 3.85rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(255, 215, 0, 0.22));
+  animation: ny-gold-shimmer 5.5s linear infinite;
+}
+
+/* Explicit high-specificity pure white override (fixes global light-theme h2 color leak!) */
+.ny-popup-card h2.ny-popup-headline {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display, var(--font-sans, 'Inter', sans-serif));
+  font-size: clamp(1.25rem, 3.2vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.ny-popup-card p.ny-popup-body {
+  margin: 0.55rem auto 0;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: rgba(226, 232, 240, 0.82);
+  max-width: 42ch;
+}
+
+.ny-popup-card p.ny-popup-subtext {
+  margin: 0.45rem auto 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #93c5fd;
+  letter-spacing: -0.005em;
+}
+
+/* Sleek 2-column Bento Feature Matrix */
+.ny-popup-card ul.ny-popup-features {
+  list-style: none;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.ny-popup-card li.ny-popup-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.68rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: #f1f5f9;
+  font-weight: 500;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.ny-popup-card li.ny-popup-feature:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Symmetric full-width last item when total count is odd (e.g. 5 items) */
+.ny-popup-card li.ny-popup-feature--wide {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.ny-popup-feature-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(0, 200, 83, 0.15);
+  border: 1px solid rgba(0, 200, 83, 0.35);
+}
+
+/* Subtle champagne offer ribbon with side dividers */
+.ny-popup-offer-row {
+  margin: 0.9rem 0 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ny-popup-offer-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.32), transparent);
+}
+
+.ny-popup-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 215, 0, 0.36);
+  background: rgba(255, 215, 0, 0.09);
+}
+
+/* Balanced full-width dual button grid */
+.ny-popup-actions {
+  margin-top: 0.95rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.ny-popup-card a.ny-popup-btn-primary,
+.ny-popup-card a.ny-popup-btn-secondary {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 1rem;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease, background 0.16s ease;
+}
+
+.ny-popup-card a.ny-popup-btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #031a0c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 26px -6px rgba(0, 200, 83, 0.55);
+}
+
+.ny-popup-card a.ny-popup-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 30px -6px rgba(0, 200, 83, 0.68);
+}
+
+.ny-popup-card a.ny-popup-btn-secondary {
+  background: rgba(41, 121, 255, 0.12);
+  color: #f8fafc;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ny-popup-card a.ny-popup-btn-secondary:hover {
+  transform: translateY(-1px);
+  background: rgba(41, 121, 255, 0.22);
+  border-color: rgba(147, 197, 253, 0.68);
+  color: #ffffff;
+}
+
+.ny-popup-card p.ny-popup-signoff {
+  margin: 0.85rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: rgba(148, 163, 184, 0.72);
+}
+
+@keyframes ny-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ny-card-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) rotateX(4deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes ny-gold-shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+@media (max-width: 520px) {
+  .ny-popup-card {
+    padding: 1.55rem 1.15rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .ny-popup-card ul.ny-popup-features {
+    grid-template-columns: 1fr;
+  }
+
+  .ny-popup-card li.ny-popup-feature--wide {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+
+  .ny-popup-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ny-popup-offer-line {
+    display: none;
+  }
+
+  .ny-popup-offer-row {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-popup-backdrop,
+  .ny-popup-card,
+  .ny-popup-year {
+    animation: none;
+  }
+}
