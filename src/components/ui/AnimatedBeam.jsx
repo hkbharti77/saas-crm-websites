@@ -79,37 +79,34 @@ export default function AnimatedBeam({
       setD(prev => (prev === curveD ? prev : curveD));
     };
 
-    updatePath();
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        updatePath();
+      });
+    };
 
-    // Multi-phase sync for font loading, AOS transforms, and container layout stabilization
-    const rafId = requestAnimationFrame(updatePath);
-    const timer1 = setTimeout(updatePath, 60);
-    const timer2 = setTimeout(updatePath, 250);
-    const timer3 = setTimeout(updatePath, 600);
+    scheduleUpdate();
 
+    // Re-measure only after fonts settle or container/nodes resize (never on scroll — avoids forced reflow)
     if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(updatePath).catch(() => {});
+      document.fonts.ready.then(scheduleUpdate).catch(() => {});
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      updatePath();
-    });
+    const resizeObserver = new ResizeObserver(scheduleUpdate);
 
     if (containerRef?.current) resizeObserver.observe(containerRef.current);
     if (fromRef?.current) resizeObserver.observe(fromRef.current);
     if (toRef?.current) resizeObserver.observe(toRef.current);
 
-    window.addEventListener('resize', updatePath);
-    window.addEventListener('scroll', updatePath, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafId);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
+      if (rafId) cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
-      window.removeEventListener('resize', updatePath);
-      window.removeEventListener('scroll', updatePath);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [containerRef, fromRef, toRef, curvature, startXOffset, startYOffset, endXOffset, endYOffset]);
 
@@ -126,13 +123,6 @@ export default function AnimatedBeam({
       preserveAspectRatio="none"
     >
       <defs>
-        <filter id={`glow-${id}`} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
         <motion.linearGradient
           id={id}
           gradientUnits="userSpaceOnUse"
@@ -170,13 +160,20 @@ export default function AnimatedBeam({
         strokeOpacity={pathOpacity}
         strokeLinecap="round"
       />
+      {/* Soft glow halo underlay (zero SVG filter repaint cost) */}
+      <path
+        d={d}
+        stroke={`url(#${id})`}
+        strokeWidth={pathWidth + 5}
+        strokeOpacity={0.22}
+        strokeLinecap="round"
+      />
       {/* Animated gradient beam */}
       <path
         d={d}
         stroke={`url(#${id})`}
         strokeWidth={pathWidth + 1}
         strokeLinecap="round"
-        filter={`url(#glow-${id})`}
       />
       {/* High-visibility flowing laser pulse bullet */}
       <motion.path
@@ -196,7 +193,6 @@ export default function AnimatedBeam({
           repeat: Infinity,
           repeatDelay: 0.1
         }}
-        filter={`url(#glow-${id})`}
       />
     </svg>
   );

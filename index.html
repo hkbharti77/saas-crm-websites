@@ -19,19 +19,55 @@
       gtag('config', 'G-RN6FQWDQ6M', {
         send_page_view: false // Managed by useGAPageViews in React Router
       });
+
+      // Defer loading gtag.js off the critical rendering path while preserving dataLayer queue
+      (function () {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RN6FQWDQ6M';
+          document.head.appendChild(s);
+        }
+        var h = window.location.hostname;
+        if (!h || h === 'localhost' || h === '127.0.0.1') return;
+        function scheduleGtag() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGtag, { timeout: 3500 });
+          } else {
+            setTimeout(loadGtag, 2500);
+          }
+        }
+        if (document.readyState === 'complete') {
+          scheduleGtag();
+        } else {
+          window.addEventListener('load', scheduleGtag, { once: true });
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
+          window.addEventListener(evt, loadGtag, { once: true, passive: true });
+        });
+      })();
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RN6FQWDQ6M"></script>
 
     <!-- Cloudflare Web Analytics (Cookieless aggregate browser performance telemetry) -->
     <script>
       (function() {
         var h = window.location.hostname;
         if (h && h !== 'localhost' && h !== '127.0.0.1') {
-          var cf = document.createElement('script');
-          cf.defer = true;
-          cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-          cf.setAttribute('data-cf-beacon', '{"token": "e68d0475ffde4e0ba1f1c7e1250d9e69"}');
-          document.head.appendChild(cf);
+          function loadCf() {
+            var cf = document.createElement('script');
+            cf.defer = true;
+            cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+            cf.setAttribute('data-cf-beacon', '{"token": "e68d0475ffde4e0ba1f1c7e1250d9e69"}');
+            document.head.appendChild(cf);
+          }
+          if (document.readyState === 'complete') {
+            setTimeout(loadCf, 1500);
+          } else {
+            window.addEventListener('load', function() { setTimeout(loadCf, 1500); }, { once: true });
+          }
         }
       })();
     </script>
@@ -99,10 +135,27 @@
     <meta name="citation_publisher" content="Gyan VaniAi Enterprise AI &amp; Software" />
     <meta name="citation_language" content="en" />
 
-    <!-- Critical LCP image preloads — injected at HTML parse time, before the JS bundle executes.
-         Mirrors ThemeContext logic (localStorage app-theme-mode / app-fixed-theme + 7-day rotation). -->
+    <!-- Synchronous theme init (prevents white-to-dark flash / Speed Index hit on first paint)
+         + Critical LCP image preload (mirrors ThemeContext logic). -->
     <script>
       (function () {
+        var mode = 'fixed', fixed = 'midnight';
+        try {
+          mode = localStorage.getItem('app-theme-mode') || 'fixed';
+          var saved = localStorage.getItem('app-fixed-theme');
+          if (saved && ['midnight','aurora','slate','quantum','amber','light','sapphire'].indexOf(saved) !== -1) fixed = saved;
+        } catch (e) {}
+        var theme = mode === 'auto'
+          ? ['amber','aurora','slate','quantum','light','midnight','sapphire'][new Date().getDay()]
+          : fixed;
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          root.classList.remove('dark');
+        } else {
+          root.classList.add('dark');
+        }
+
         var ROUTE_IMAGES = {
           '/services/sales-automation': '/hero-sales-automation.svg',
           '/services/ai-chatbots': '/hero-ai-chatbots.svg',
@@ -124,22 +177,17 @@
           '/industries/retail': '/retail_hero_platform.jpg',
           '/industries/enterprise': '/hero-enterprise-crm.svg'
         };
+        var isMobile = window.innerWidth <= 768;
         var THEME_IMAGES = {
-          '/': { dark: '/hero_robot_dark.webp', light: '/hero_robot_light.webp' },
+          '/': {
+            dark: isMobile ? '/hero_robot_dark-mobile.webp' : '/hero_robot_dark.webp',
+            light: isMobile ? '/hero_robot_light-mobile.webp' : '/hero_robot_light.webp'
+          },
           '/services/whatsapp-coexistence': { dark: '/whatsapp_coexistence_dark.webp', light: '/whatsapp_coexistence_light.webp' }
         };
         var src = null;
         var themed = THEME_IMAGES[location.pathname];
         if (themed) {
-          var mode = 'fixed', fixed = 'midnight';
-          try {
-            mode = localStorage.getItem('app-theme-mode') || 'fixed';
-            var saved = localStorage.getItem('app-fixed-theme');
-            if (saved && ['midnight','aurora','slate','quantum','amber','light','sapphire'].indexOf(saved) !== -1) fixed = saved;
-          } catch (e) {}
-          var theme = mode === 'auto'
-            ? ['amber','aurora','slate','quantum','light','midnight','sapphire'][new Date().getDay()]
-            : fixed;
           src = theme === 'light' ? themed.light : themed.dark;
         } else {
           src = ROUTE_IMAGES[location.pathname] || null;
@@ -156,6 +204,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+    <link rel="dns-prefetch" href="https://api-cms.gyanvaniai.info" />
     <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
     <meta property="og:type" content="website" data-rh="true" />
@@ -257,9 +308,35 @@
   <body>
     <div id="root"></div>
 
-    <script src="https://api.gyanvaniai.online/chat-widget.js"
-      data-business-id="378e6be1-4f4f-4dfe-a374-be26195fb3c8"
-      async>
+    <!-- Defer third-party chat widget until first user interaction or post-load idle -->
+    <script>
+      (function () {
+        var loaded = false;
+        function loadChatWidget() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://api.gyanvaniai.online/chat-widget.js';
+          s.setAttribute('data-business-id', '378e6be1-4f4f-4dfe-a374-be26195fb3c8');
+          document.body.appendChild(s);
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
+          window.addEventListener(evt, loadChatWidget, { once: true, passive: true });
+        });
+        function scheduleFallback() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadChatWidget, { timeout: 5000 });
+          } else {
+            setTimeout(loadChatWidget, 4500);
+          }
+        }
+        if (document.readyState === 'complete') {
+          scheduleFallback();
+        } else {
+          window.addEventListener('load', scheduleFallback, { once: true });
+        }
+      })();
     </script>
     
     <!-- SEO Semantic Fallback Content for Crawlers & Browsers without JS -->

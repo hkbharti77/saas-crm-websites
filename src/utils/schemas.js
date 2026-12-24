@@ -17,8 +17,8 @@ export const organizationSchema = {
     "@id": "https://www.gyanvaniai.com/#logo",
     "url": "https://www.gyanvaniai.com/logo.png",
     "contentUrl": "https://www.gyanvaniai.com/logo.png",
-    "width": 512,
-    "height": 512,
+    "width": 733,
+    "height": 460,
     "caption": "Gyan VaniAi Logo"
   },
   "image": {

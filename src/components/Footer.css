@@ -58,8 +58,9 @@
 }
 
 .footer-brand .logo-img {
+  width: 61px;
   height: 38px;
-  width: auto;
+  object-fit: contain;
   border-radius: var(--radius-sm, 6px);
 }
 
@@ -186,7 +187,7 @@
   font-weight: 700;
   border-radius: var(--radius-md, 10px);
   background: var(--primary-color);
-  color: #ffffff;
+  color: var(--on-primary, #ffffff);
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -196,7 +197,8 @@
 }
 
 .btn-subscribe:hover {
-  background: var(--primary-hover);
+  background: var(--primary-dark, #115e59);
+  color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--primary-color) 30%, transparent);
 }

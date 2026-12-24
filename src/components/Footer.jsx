@@ -164,7 +164,7 @@ export default function Footer({
         <div className="footer-top">
           <div className="footer-brand">
             <div className="logo" style={{ marginBottom: '1rem' }}>
-              <img src="/logo.webp" alt="Gyan VaniAi Logo" width="40" height="40" className="logo-img" style={{ display: 'block' }} loading="lazy" />
+              <img src="/logo-sm.webp" alt="" width="61" height="38" className="logo-img" style={{ display: 'block' }} loading="lazy" decoding="async" />
               <span className="logo-text">Gyan VaniAi</span>
             </div>
             <p className="text-muted text-sm" style={{ maxWidth: '300px' }}>
@@ -256,9 +256,9 @@ export default function Footer({
               <h3 className="link-title">Enterprise Solutions</h3>
               <Link to="/services/sales-automation" className="footer-link">Sales Automation</Link>
               <Link to="/services/ai-chatbots" className="footer-link">AI Chatbots</Link>
-              <Link to="/services/whatsapp-catalog-crm" className="footer-link">WhatsApp Catalog CRM</Link>
-              <Link to="/tools/whatsapp-pricing-calculator" className="footer-link">Pricing Calculator</Link>
-              <Link to="/services/crm-development" className="footer-link">Custom AI CRM</Link>
+              <Link to="/services/lead-management" className="footer-link">Lead Management</Link>
+              <Link to="/services/hrms-development" className="footer-link">HRMS Solutions</Link>
+              <Link to="/services/erp-development" className="footer-link">ERP Solutions</Link>
               <Link to="/services/web-development" className="footer-link">Websites &amp; Booking Portals</Link>
               <Link to="/services/mobile-app-development" className="footer-link">Mobile App Development</Link>
               <Link to="/services/website-whatsapp-booking-bihar" className="footer-link">WhatsApp Booking (Bihar)</Link>
@@ -292,7 +292,7 @@ export default function Footer({
 
           <div className="footer-cta">
             <h3 className="link-title" style={{ letterSpacing: '0.08em', fontWeight: 800 }}>STAY UPDATED</h3>
-            
+
             {statusMessage && (
               <div
                 style={{
@@ -305,21 +305,20 @@ export default function Footer({
                     statusType === 'success'
                       ? 'rgba(16, 185, 129, 0.12)'
                       : statusType === 'info'
-                      ? 'rgba(56, 189, 248, 0.12)'
-                      : 'rgba(239, 68, 68, 0.12)',
+                        ? 'rgba(56, 189, 248, 0.12)'
+                        : 'rgba(239, 68, 68, 0.12)',
                   color:
                     statusType === 'success'
                       ? '#10b981'
                       : statusType === 'info'
-                      ? '#38bdf8'
-                      : '#ef4444',
-                  border: `1px solid ${
-                    statusType === 'success'
-                      ? 'rgba(16, 185, 129, 0.25)'
-                      : statusType === 'info'
+                        ? '#38bdf8'
+                        : '#ef4444',
+                  border: `1px solid ${statusType === 'success'
+                    ? 'rgba(16, 185, 129, 0.25)'
+                    : statusType === 'info'
                       ? 'rgba(56, 189, 248, 0.25)'
                       : 'rgba(239, 68, 68, 0.25)'
-                  }`,
+                    }`,
                 }}
               >
                 {statusType === 'success' && '✓ '}

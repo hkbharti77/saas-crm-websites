@@ -121,7 +121,7 @@ export default function Portfolio({
                 <p className="portfolio-outcome-text">{project.outcome}</p>
               </div>
 
-              <a href={project.to || '/services/crm-development'} className="portfolio-link-action">
+              <a href={project.to || '/services/crm-development'} className="portfolio-link-action" aria-label={`Explore architecture for ${project.title}`}>
                 <span>Explore Architecture</span>
                 <ArrowUpRight size={16} />
               </a>

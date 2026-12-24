@@ -363,19 +363,33 @@ export default function Hero({
             exit="exit"
             className="hero-media-slide-motion"
           >
-            <img
-              src={
-                isLight
-                  ? activeSlideData.imageLight || activeSlideData.imageDark || '/hero_robot_light.webp'
-                  : activeSlideData.imageDark || activeSlideData.imageLight || '/hero_robot_dark.webp'
-              }
-              alt={activeSlideData.altText || 'Gyan VaniAi Enterprise Autonomous AI System'}
-              width="1920"
-              height="1080"
-              fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
-              decoding={currentSlide === 0 ? 'sync' : 'async'}
-              className="hero-media-img"
-            />
+            {(() => {
+              const desktopHeroSrc = isLight
+                ? activeSlideData.imageLight || activeSlideData.imageDark || '/hero_robot_light.webp'
+                : activeSlideData.imageDark || activeSlideData.imageLight || '/hero_robot_dark.webp';
+              const mobileHeroSrc =
+                desktopHeroSrc === '/hero_robot_dark.webp'
+                  ? '/hero_robot_dark-mobile.webp'
+                  : desktopHeroSrc === '/hero_robot_light.webp'
+                    ? '/hero_robot_light-mobile.webp'
+                    : null;
+              return (
+                <picture>
+                  {mobileHeroSrc && (
+                    <source media="(max-width: 768px)" srcSet={mobileHeroSrc} type="image/webp" />
+                  )}
+                  <img
+                    src={desktopHeroSrc}
+                    alt={activeSlideData.altText || 'Gyan VaniAi Enterprise Autonomous AI System'}
+                    width="1376"
+                    height="768"
+                    fetchPriority={currentSlide === 0 ? 'high' : 'auto'}
+                    decoding={currentSlide === 0 ? 'sync' : 'async'}
+                    className="hero-media-img"
+                  />
+                </picture>
+              );
+            })()}
           </motion.div>
         </AnimatePresence>
         <div className="hero-media-veil"></div>

@@ -72,40 +72,6 @@ const EXACT_ROUTE_LOADERS = new Map([
   ['/seo/ai-visibility', loadAeoVisibilityDashboard],
 ]);
 
-const IDLE_PREFETCH_LOADERS = [
-  loadAbout,
-  loadPricing,
-  loadBlog,
-  loadBlogPost,
-  loadPolicy,
-  loadTerms,
-  loadSecurity,
-  loadDocumentation,
-  loadWhatsAppCoexistence,
-  loadSalesAutomation,
-  loadAIChatbots,
-  loadWhatsAppCallingAgent,
-  loadCrmDevelopment,
-  loadHrmsDevelopment,
-  loadIvrSolutions,
-  loadLegal,
-  loadWhatsAppCatalogCrm,
-  loadWhatsAppPricingCalculator,
-  loadCrmMigrationGuide,
-  loadResourcesHub,
-  loadVoiceAiLatencyBenchmark,
-  loadSipArchitectureGuide,
-  loadVoiceAiInfrastructure,
-  loadMcpToolCallingGuide,
-  loadWhereToFindUs,
-  loadSEOLandingPage,
-  loadPlanDetail,
-  loadBlogSearch,
-  loadCategory,
-  loadContactModal,
-  loadDemoModal,
-];
-
 function normalizeRoutePath(rawPath) {
   if (!rawPath || typeof rawPath !== 'string') return '';
   const withoutHash = rawPath.split('#')[0].split('?')[0].trim();
@@ -154,25 +120,36 @@ export function prefetchRoute(rawPath) {
 }
 
 /**
- * Prefetch all lazy route chunks during browser idle time after first paint.
- * Disabled in Vite dev mode so unvisited routes do not trigger concurrent
- * on-the-fly dependency re-optimization (504 Outdated Optimize Dep).
+ * Prefetch key routes only after the visitor interacts with the page (hover/focus/touch
+ * already calls prefetchRoute directly for instant navigation). Avoids downloading 30+
+ * unused route bundles during initial page load and Core Web Vitals measurement.
  */
 export function prefetchAllIdleRoutes() {
   if (typeof window === 'undefined' || import.meta.env?.DEV) return;
-  const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
-  IDLE_PREFETCH_LOADERS.forEach((loader, index) => {
-    if (prefetchedLoaders.has(loader)) return;
-    schedule(
-      () => {
-        if (prefetchedLoaders.has(loader)) return;
-        prefetchedLoaders.add(loader);
-        loader().catch(() => {
-          prefetchedLoaders.delete(loader);
-        });
-      },
-      { timeout: 4000 + index * 250 }
-    );
+  const topRoutes = [loadPricing, loadWhatsAppCoexistence, loadAbout];
+  let triggered = false;
+
+  const triggerPrefetch = () => {
+    if (triggered) return;
+    triggered = true;
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 300));
+    topRoutes.forEach((loader, index) => {
+      if (prefetchedLoaders.has(loader)) return;
+      schedule(
+        () => {
+          if (prefetchedLoaders.has(loader)) return;
+          prefetchedLoaders.add(loader);
+          loader().catch(() => {
+            prefetchedLoaders.delete(loader);
+          });
+        },
+        { timeout: 1500 + index * 300 }
+      );
+    });
+  };
+
+  ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, triggerPrefetch, { once: true, passive: true });
   });
 }
 

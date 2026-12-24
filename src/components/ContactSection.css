@@ -100,7 +100,12 @@
 }
 
 .contact-channel-whatsapp {
-  color: #25D366;
+  color: #15803d;
+}
+
+[data-theme]:not([data-theme="light"]) .contact-channel-whatsapp,
+body.dark-theme .contact-channel-whatsapp {
+  color: #4ade80;
 }
 
 .contact-channel-whatsapp:hover {
@@ -108,7 +113,12 @@
 }
 
 .contact-channel-telegram {
-  color: #2AABEE;
+  color: #0369a1;
+}
+
+[data-theme]:not([data-theme="light"]) .contact-channel-telegram,
+body.dark-theme .contact-channel-telegram {
+  color: #38bdf8;
 }
 
 .contact-channel-telegram:hover {

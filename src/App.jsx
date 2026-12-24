@@ -50,8 +50,6 @@ const CompareHubPage = lazy(() => import('./pages/CompareHubPage'));
 const ComparisonDetailPage = lazy(() => import('./pages/ComparisonDetailPage'));
 import { WHATSAPP_CRM_COMPARISON, CUSTOM_CRM_COMPARISON } from './config/comparisonsConfig';
 
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import './App.css';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -238,15 +236,6 @@ function App() {
     };
   }, [location.key, location.pathname, location.search, location.hash]);
 
-  useEffect(() => {
-    AOS.init({
-      duration: 320,
-      once: true,
-      easing: 'ease-out-cubic',
-      offset: 40,
-    });
-  }, []);
-
   // Auto-open Book a Demo modal when user scrolls past 75% on any page
   useEffect(() => {
     // Exclude admin, internal SEO telemetry, and blog pages
@@ -329,16 +318,7 @@ function App() {
     }
   }, []);
 
-  const handleRouteAnimationComplete = useCallback((definition) => {
-    if (definition !== 'animate') return;
-    requestAnimationFrame(() => {
-      try {
-        AOS.refresh();
-      } catch {
-        /* ignore */
-      }
-    });
-  }, []);
+  const handleRouteAnimationComplete = useCallback(() => {}, []);
 
   return (
     <ThemeProvider>

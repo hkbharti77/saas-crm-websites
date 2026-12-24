@@ -147,7 +147,7 @@ export default function OmnichannelSection({
             </div>
           </OrbitingCircles>
 
-          <OrbitingCircles radius={105} duration={24} delay={12} pathColor="rgba(20, 184, 166, 0.28)">
+          <OrbitingCircles radius={105} duration={24} delay={12} path={false} pathColor="rgba(20, 184, 166, 0.28)">
             <div
               className={`orbit-node-pill ${activeChannelId === 'voice' ? 'active' : ''}`}
               role="button"
@@ -188,7 +188,7 @@ export default function OmnichannelSection({
             </div>
           </OrbitingCircles>
 
-          <OrbitingCircles radius={165} duration={32} delay={16} reverse pathColor="rgba(14, 165, 233, 0.25)">
+          <OrbitingCircles radius={165} duration={32} delay={16} reverse path={false} pathColor="rgba(14, 165, 233, 0.25)">
             <div
               className={`orbit-node-pill ${activeChannelId === 'chat' ? 'active' : ''}`}
               role="button"
@@ -229,7 +229,7 @@ export default function OmnichannelSection({
             </div>
           </OrbitingCircles>
 
-          <OrbitingCircles radius={225} duration={42} delay={26} pathColor="rgba(16, 185, 129, 0.2)">
+          <OrbitingCircles radius={225} duration={42} delay={26} path={false} pathColor="rgba(16, 185, 129, 0.2)">
             <div
               className={`orbit-node-pill ${activeChannelId === 'crm' ? 'active' : ''}`}
               role="button"
@@ -290,7 +290,7 @@ export default function OmnichannelSection({
                     </div>
                     <h3 className="omnichannel-title">{ch.title}</h3>
                     <p className="omnichannel-desc">{ch.desc}</p>
-                    <Link to={ch.to} className="omnichannel-link">
+                    <Link to={ch.to} className="omnichannel-link" aria-label={`Explore ${ch.title}`}>
                       <span>Explore Channel</span>
                       <ArrowRight size={15} />
                     </Link>

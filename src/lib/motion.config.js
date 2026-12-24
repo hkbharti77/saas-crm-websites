@@ -40,7 +40,7 @@ export const SCROLL_REVEAL_CONFIG = {
   delay: 0,
   offset: ['start 0.92', 'end 0.15'],
   parallaxRange: [10, -10],
-  enableParallax: true,
+  enableParallax: false,
 };
 
 export const HERO_CAROUSEL_CONFIG = {

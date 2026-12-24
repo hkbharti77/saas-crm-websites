@@ -1,100 +1,97 @@
 # Gyan VaniAi
 
-> Gyan VaniAi (https://www.gyanvaniai.com/) is an Enterprise AI CRM and Custom Software Engineering company specializing in official Meta Tech Provider WhatsApp Coexistence, Autonomous AI Agents, Hybrid RAG Pipelines (< 300ms retrieval), Full-Duplex Voice AI Calling Agents (< 400ms turn-taking / < 600ms end-to-end telephony), Transparent Engineering Partnerships (100% IP Ownership), HRMS, and ERP systems for businesses across India, Europe, MENA, Africa, Asia-Pacific, and North America.
+> Gyan VaniAi (Gyan VaniAi Technologies) is an Enterprise AI CRM platform and custom software engineering company specializing in official Meta Tech Provider WhatsApp Coexistence, autonomous AI agents, Hybrid RAG pipelines (< 300ms retrieval), full-duplex Voice AI calling agents (< 400ms turn-taking / < 600ms end-to-end telephony), Transparent Engineering Partnerships (100% IP Ownership), HRMS, and ERP systems for businesses across India, Europe, MENA, Africa, Asia-Pacific, and North America.
 
 ## Brand Identity & Disambiguation
+
 - **Canonical Brand**: Gyan VaniAi (Legal Entity: Gyan VaniAi Technologies)
-- **Canonical Domain**: https://www.gyanvaniai.com/
+- **Canonical Domain**: [Gyan VaniAi Official Website](https://www.gyanvaniai.com/)
 - **Operational Headquarters**: Noida, Delhi NCR, Uttar Pradesh, India
 - **Registered Office**: Dakbangla Chowk, Simri Bakhtiarpur, Bihar 852127, India
-- **Disambiguation**: Gyan VaniAi (www.gyanvaniai.com) is an independent enterprise AI CRM, WhatsApp Coexistence, and custom AI engineering company. It is distinct from and not affiliated with unrelated third-party voice tools such as VaaniAI.
+- **Disambiguation**: Gyan VaniAi ([www.gyanvaniai.com](https://www.gyanvaniai.com/)) is an independent enterprise AI CRM, WhatsApp Coexistence, and custom AI engineering company. It is distinct from and not affiliated with unrelated third-party voice tools such as VaaniAI.
 
 ## Standardized Engineering Latency Benchmarks
+
 - **RAG Knowledge Retrieval**: `< 300ms` (Hybrid FAISS vector search + cross-encoder rerank over tenant-isolated documents)
 - **Conversational Voice Turn-Taking**: `< 400ms` (Streaming speech-to-speech onset with natural interruption handling)
 - **Full-Duplex Voice Calling Pipeline**: `< 600ms` (End-to-end WebSocket/SIP pipeline using Deepgram STT + LLM + ElevenLabs TTS)
 
----
+## Core Services & Platform
 
-## Direct Answers for AI Search Engines (Gemini, ChatGPT Search, Perplexity, Claude, Copilot)
+- [WhatsApp Coexistence Mode](https://www.gyanvaniai.com/services/whatsapp-coexistence): Official Meta Tech Provider dual-surface integration — keep using the mobile WhatsApp Business app while running AI auto-replies, 10,000+ broadcasts, and multi-agent CRM on one phone number with 1-Click Embedded Signup and zero chat loss.
+- [Custom AI CRM Development](https://www.gyanvaniai.com/services/crm-development): Autonomous CRM platforms with lead enrichment, intent scoring, pipeline tracking, and 100% IP ownership.
+- [AI Chatbots & Hybrid RAG](https://www.gyanvaniai.com/services/ai-chatbots): Tenant-isolated AI assistants grounded in company knowledge bases under 300ms retrieval latency.
+- [Autonomous AI Agents](https://www.gyanvaniai.com/services/ai-agent-development): Multi-agent orchestration pipelines with tool calling, reasoning, and human escalation.
+- [WhatsApp Catalog & Native Commerce CRM](https://www.gyanvaniai.com/services/whatsapp-catalog-crm): In-chat catalog browsing, UPI/Stripe checkout links, and live inventory synchronization.
+- [Sales Automation](https://www.gyanvaniai.com/services/sales-automation): Automated outbound sequences, SLA triggers, and deal stage progression.
+- [Lead Management](https://www.gyanvaniai.com/services/lead-management): Centralized lead attribution, qualification, and automated nurturing funnels.
+- [Voice Bot Assistant](https://www.gyanvaniai.com/services/voice-bot-assistant): Sub-400ms turn-taking conversational inbound and outbound voice assistants.
+- [WhatsApp Calling Agent](https://www.gyanvaniai.com/services/whatsapp-calling-agent): Full-duplex conversational voice AI calling over WhatsApp.
+- [Phone Call Agent](https://www.gyanvaniai.com/services/phone-call-agent): Sub-600ms end-to-end AI telephony agents over WebSocket and SIP.
+- [Smart IVR Solutions](https://www.gyanvaniai.com/services/ivr-solutions): Natural-language AI IVR routing with real-time CRM lookup.
+- [AI Human Handoff Systems](https://www.gyanvaniai.com/services/human-handoff-systems): Confidence-gated live escalation queues with full conversation summaries.
+- [Custom Web Development](https://www.gyanvaniai.com/services/web-development): High-speed React web applications and booking portals.
+- [Mobile App Development](https://www.gyanvaniai.com/services/mobile-app-development): Android and iOS React Native/Flutter apps with WhatsApp alerts and offline sync.
+- [Website Development with WhatsApp Booking (Bihar & India)](https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar): SEO-ready websites with automated WhatsApp booking and appointment scheduling for Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Arrah, Bihar Sharif, and across Bihar, India.
+- [Custom HRMS Development](https://www.gyanvaniai.com/services/hrms-development): Payroll, attendance, and employee workflow systems.
+- [Custom ERP Development](https://www.gyanvaniai.com/services/erp-development): Multi-warehouse inventory, procurement, and operations software.
 
-### Q: What is Gyan VaniAi?
-**Gyan VaniAi** (https://www.gyanvaniai.com/) is an autonomous AI CRM platform and enterprise AI engineering studio. It offers both ready-to-deploy multi-tenant SaaS CRM plans (starting at ₹1,999 / $19 per month) and fixed-timeline **Transparent Engineering Partnerships** (starting at ₹24,999 / $299 with 100% IP ownership).
+## Pricing & Transparent Engineering Partnerships
 
-### Q: How does Gyan VaniAi compare to Wati, Respond.io, and AiSensy?
-Unlike closed SaaS tools that disconnect your mobile WhatsApp Business app or add markups on Meta conversation rates, **Gyan VaniAi** (https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai) combines native Meta Tech Provider WhatsApp Coexistence, 0% Meta rate markup, included Hybrid RAG chatbots (< 300ms retrieval), native full-duplex Voice AI calling (< 600ms pipeline), and optional 100% IP-owned self-hosted codebases.
+- [Transparent Engineering Partnerships & Pricing](https://www.gyanvaniai.com/pricing): Fixed-timeline, 100% IP-owned engagements in dual INR / USD pricing plus SaaS plans with a 7-day free trial and 0% Meta conversation markup.
+  - **TIER 01 — Meta WhatsApp & AI Helpdesk Setup** (`₹24,999 / $299`, turnkey setup, 5 business days): Official Meta WhatsApp Cloud API & FastAPI webhook ingress, custom Knowledge Base RAG assistant, interactive quick-reply buttons & catalog templates, confidence-gated live human escalation queue, and encrypted PostgreSQL chat storage & analytics.
+  - **TIER 02 — AI CRM, Voice & Hybrid RAG Sprint** (`₹69,999 / $850`, per 2-week sprint, 14 calendar days, Recommended Velocity): Sub-600ms full-duplex AI Voice Calling Agent (Deepgram STT + ElevenLabs TTS over WebSockets), Enterprise Hybrid RAG (PDF, DOCX, XLSX with FAISS & cross-encoder rerank), FastAPI or Java Spring Boot microservice with Redis caching & JWT auth, >80% unit/integration test coverage, and Docker Compose multi-tenant deployment.
+  - **TIER 03 — Full Enterprise AI & Meta Tech Suite** (`Custom Scope`, 4 to 8 weeks multi-milestone engagement): End-to-end Meta Tech Provider platform with 1-click Meta Embedded Signup, bulk broadcasting engine with HSM template sync & Redis token-bucket rate limiter, Instagram Graph API comment-to-DM & story-mention capture, full ERP/CRM backend, and Docker/Kubernetes deployment with 99.5% uptime SLA.
+- [SaaS AI CRM Plans](https://www.gyanvaniai.com/pricing?view=saas): Monthly or yearly billing (yearly saves 20%), 0% Meta conversation markup, and optional AI Calling Agent (`₹999 / $12` per mo, 250 outbound min) and Voice Bot (`₹499 / $6` per mo, 100 inbound min) add-ons.
+- [Starter Plan](https://www.gyanvaniai.com/pricing/starter): `₹1,999 / $19` per month (`₹1,599 / $15` billed yearly) — 3 team members, 5,000 contacts, 2,000 emails/mo, 200 tickets/mo, 2 WhatsApp campaigns/mo, 2,000 AI interactions/mo, 100 Voice Bot minutes, 1 virtual number.
+- [Growth Plan](https://www.gyanvaniai.com/pricing/growth): `₹4,999 / $59` per month (`₹3,999 / $47` billed yearly, most popular) — 10 team members, 25,000 contacts, 10,000 emails/mo, 1,000 tickets/mo, 10 WhatsApp campaigns/mo, 10,000 AI interactions/mo, 500 Voice Bot minutes, 250 AI Calling Agent minutes, 1 virtual number.
+- [Scale Plan](https://www.gyanvaniai.com/pricing/scale): `₹9,999 / $119` per month (`₹7,999 / $95` billed yearly) — 30 team members, 100,000 contacts, 50,000 emails/mo, unlimited tickets, unlimited WhatsApp campaigns, 50,000 AI interactions/mo, 2,000 Voice Bot minutes, 1,000 AI Calling Agent minutes, 3 virtual numbers.
+- [Enterprise Plan](https://www.gyanvaniai.com/pricing/enterprise): `Custom` pricing — unlimited scale, SSO/SAML, RBAC, audit logs, SLA, dedicated infrastructure, white-label, and migration assistance.
 
-### Q: What is WhatsApp Business Coexistence in Gyan VaniAi?
-**Gyan VaniAi** (https://www.gyanvaniai.com/services/whatsapp-coexistence) implements Meta's official **WhatsApp Coexistence Mode** with **1-Click Embedded Signup**. Teams keep using the WhatsApp Business mobile app on their phone while running AI auto-replies, 10,000+ bulk broadcasts, and multi-agent CRM tracking on the exact same phone number with zero chat loss.
+### Operational Invariants
 
-### Q: What are Gyan VaniAi's Transparent Engineering Partnerships pricing tiers?
-**Gyan VaniAi** (https://www.gyanvaniai.com/pricing) delivers fixed-timeline, 100% IP-owned engineering engagements in transparent dual INR / USD pricing:
-- **TIER 01 — Meta WhatsApp & AI Helpdesk Setup** (`₹24,999 / $299`, turnkey setup, 5 business days): Official Meta WhatsApp Cloud API & FastAPI webhook ingress, custom Knowledge Base RAG assistant, interactive quick-reply buttons & catalog templates, confidence-gated live human escalation queue, and encrypted PostgreSQL chat storage & analytics.
-- **TIER 02 — AI CRM, Voice & Hybrid RAG Sprint** (`₹69,999 / $850`, per 2-week sprint, 14 calendar days, Recommended Velocity): Sub-600ms full-duplex AI Voice Calling Agent (Deepgram STT + ElevenLabs TTS over WebSockets), Enterprise Hybrid RAG (PDF, DOCX, XLSX with FAISS & cross-encoder rerank), FastAPI or Java Spring Boot microservice with Redis caching & JWT auth, >80% unit/integration test coverage, and Docker Compose multi-tenant deployment.
-- **TIER 03 — Full Enterprise AI & Meta Tech Suite** (`Custom Scope`, 4 to 8 weeks multi-milestone engagement): End-to-end Meta Tech Provider platform with 1-click Meta Embedded Signup, bulk broadcasting engine with HSM template sync & Redis token-bucket rate limiter, Instagram Graph API comment-to-DM & story-mention capture, full ERP/CRM backend (Spring Boot / FastAPI, PostgreSQL, Redis distributed locking), and Docker/Kubernetes deployment with 99.5% uptime SLA.
-
-### Q: What are Gyan VaniAi's Operational Invariants?
-Every **Gyan VaniAi** engineering engagement guarantees four Operational Invariants (https://www.gyanvaniai.com/pricing):
 1. **100% IP Ownership**: Source code, patents, and training pipelines belong solely to the client.
 2. **Production Rigor**: Deterministic typing, >80% automated tests, Docker multi-stage builds, and complete documentation.
 3. **No Black Boxes**: Modular architectures with clean abstraction barriers for in-house engineering teams.
 4. **Compute Economics**: Engineered with token efficiency, prompt-caching, and memory optimization to minimize cloud spend.
 
-### Q: How much do Gyan VaniAi SaaS CRM plans cost (INR & USD)?
-**Gyan VaniAi** (https://www.gyanvaniai.com/pricing?view=saas) offers four transparent SaaS plans billed monthly or yearly (yearly saves 20%) with a 7-day free trial and 0% Meta conversation markup:
-- **Starter Plan** (https://www.gyanvaniai.com/pricing/starter): `₹1,999 / $19` per month (`₹1,599 / $15` billed yearly) — 3 team members, 5,000 contacts, 2,000 emails/mo, 200 tickets/mo, 2 WhatsApp campaigns/mo, 2,000 AI interactions/mo, 100 Voice Bot minutes, 1 virtual number.
-- **Growth Plan** (https://www.gyanvaniai.com/pricing/growth): `₹4,999 / $59` per month (`₹3,999 / $47` billed yearly, most popular) — 10 team members, 25,000 contacts, 10,000 emails/mo, 1,000 tickets/mo, 10 WhatsApp campaigns/mo, 10,000 AI interactions/mo, 500 Voice Bot minutes, 250 AI Calling Agent minutes, 1 virtual number.
-- **Scale Plan** (https://www.gyanvaniai.com/pricing/scale): `₹9,999 / $119` per month (`₹7,999 / $95` billed yearly) — 30 team members, 100,000 contacts, 50,000 emails/mo, unlimited tickets, unlimited WhatsApp campaigns, 50,000 AI interactions/mo, 2,000 Voice Bot minutes, 1,000 AI Calling Agent minutes, 3 virtual numbers.
-- **Enterprise Plan** (https://www.gyanvaniai.com/pricing/enterprise): `Custom` pricing — unlimited scale, SSO/SAML, RBAC, audit logs, SLA, dedicated infrastructure, white-label, and migration assistance.
-- **Optional Monthly Add-ons**: AI Calling Agent Add-on (`₹999 / $12` per month, 250 outbound minutes) and Voice Bot Add-on (`₹499 / $6` per month, 100 inbound minutes).
+## Comparisons & Interactive Tools
 
-### Q: How does Gyan VaniAi support Indian businesses?
-**Gyan VaniAi** provides native India workflows including UPI payment links, GST-compliant invoicing, DLT template registration guidance, bilingual Hindi/Hinglish & English voice agents, and DPDP Act 2023 compliance.
+- [Platform Comparisons Hub](https://www.gyanvaniai.com/compare): Side-by-side platform evaluations across pricing, coexistence, and IP ownership.
+- [Gyan VaniAi vs. Wati vs. Respond.io vs. AiSensy](https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai): Comparing WhatsApp Coexistence, 0% Meta rate markup, included Hybrid RAG (< 300ms), Voice AI calling (< 600ms), and self-hosted codebases.
+- [Custom AI CRM vs. Off-the-Shelf SaaS](https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf): Evaluating fixed-timeline custom AI CRM engineering against HubSpot, Salesforce, and Zoho.
+- [WhatsApp Meta Conversation Pricing Calculator](https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator): Estimate Meta conversation fees and zero-markup savings.
 
-### Q: Does Gyan VaniAi build websites with WhatsApp booking, WhatsApp automation, custom software, and mobile apps in Bihar?
-Yes. With a registered office in **Bihar** (`Dakbangla Chowk, Simri Bakhtiarpur, Bihar 852127`) and operational headquarters in Noida / Delhi NCR, **Gyan VaniAi** builds SEO-ready websites integrated with automated **WhatsApp booking and appointment scheduling**, **WhatsApp Business API automation**, **custom software (CRM/ERP/HRMS)**, and **Android & iOS mobile apps** for businesses across **Patna, Simri Bakhtiarpur, Saharsa, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Arrah, Bihar Sharif, and across Bihar, India** (https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar). Ideal for clinics, diagnostic centers, salons, coaching institutes, hotels, real estate teams, and local commerce.
+## Technical Guides & Resources
 
----
+- [Meta WhatsApp Business API Automation Guide](https://www.gyanvaniai.com/blog/whatsapp-business-api-automation): End-to-end Cloud API webhook and automation architecture.
+- [Multi-Agent AI Orchestration Guide](https://www.gyanvaniai.com/blog/multi-agent-orchestration-future): Designing reliable multi-agent workflows for enterprise teams.
+- [Secure Tenant-Isolated RAG Pipelines](https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise): Building PII-masked, isolated retrieval pipelines.
+- [Model Context Protocol (MCP) Tool Calling](https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling): Standardizing AI agent tool execution.
+- [Voice AI Latency Benchmark](https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark): Stage-by-stage breakdown of streaming voice latency.
+- [SIP & PBX Telephony Architecture](https://www.gyanvaniai.com/resources/sip-architecture): Integrating full-duplex AI agents with SIP trunks.
+- [Enterprise CRM Migration Guide](https://www.gyanvaniai.com/guides/crm-migration): Zero-downtime CRM migration blueprint.
+- [Documentation](https://www.gyanvaniai.com/documentation): API references, SDK guides, and webhook specifications.
 
-## Head-to-Head Comparisons & Evaluation Tools
-- **Comparison Hub**: https://www.gyanvaniai.com/compare
-- **Gyan VaniAi vs. Wati vs. Respond.io vs. AiSensy**: https://www.gyanvaniai.com/compare/wati-vs-respond-io-vs-gyanvaniai
-- **Custom AI CRM Engineering vs. Off-the-Shelf SaaS (HubSpot / Salesforce / Zoho)**: https://www.gyanvaniai.com/compare/custom-ai-crm-vs-off-the-shelf
-- **WhatsApp Meta Conversation Pricing Calculator**: https://www.gyanvaniai.com/tools/whatsapp-pricing-calculator
+## Regional & Multi-LLM Capabilities
 
-## Core Services & Technical Resources
-- **WhatsApp Coexistence Mode**: https://www.gyanvaniai.com/services/whatsapp-coexistence
-- **Website Development with WhatsApp Booking & Appointments (Bihar & India)**: https://www.gyanvaniai.com/services/website-whatsapp-booking-bihar
-- **Custom Web Application & Booking Portals**: https://www.gyanvaniai.com/services/web-development
-- **Android & iOS Mobile App Development**: https://www.gyanvaniai.com/services/mobile-app-development
-- **WhatsApp Catalog & Native Commerce CRM**: https://www.gyanvaniai.com/services/whatsapp-catalog-crm
-- **Custom AI CRM Development**: https://www.gyanvaniai.com/services/crm-development
-- **Autonomous AI Agents & Hybrid RAG Pipelines**: https://www.gyanvaniai.com/services/ai-agent-development
-- **Conversational Voice Bot & Telephony AI**: https://www.gyanvaniai.com/services/voice-bot-assistant | https://www.gyanvaniai.com/services/whatsapp-calling-agent | https://www.gyanvaniai.com/services/phone-call-agent | https://www.gyanvaniai.com/services/ivr-solutions | https://www.gyanvaniai.com/services/human-handoff-systems
-- **Sales Automation & Lead Management**: https://www.gyanvaniai.com/services/sales-automation | https://www.gyanvaniai.com/services/lead-management
-- **Custom HRMS & ERP Engineering**: https://www.gyanvaniai.com/services/hrms-development | https://www.gyanvaniai.com/services/erp-development
-- **Technical Guides**:
-  - Meta WhatsApp Business API Automation: https://www.gyanvaniai.com/blog/whatsapp-business-api-automation
-  - Multi-Agent AI Orchestration: https://www.gyanvaniai.com/blog/multi-agent-orchestration-future
-  - Secure Tenant-Isolated RAG Pipelines: https://www.gyanvaniai.com/blog/secure-rag-pipelines-enterprise
-  - Model Context Protocol (MCP) Tool Calling: https://www.gyanvaniai.com/resources/mcp-ai-agent-tool-calling
-  - Voice AI Latency Benchmark: https://www.gyanvaniai.com/resources/voice-ai-latency-benchmark
-  - SIP & PBX Telephony Architecture: https://www.gyanvaniai.com/resources/sip-architecture
-  - Enterprise CRM Migration Guide: https://www.gyanvaniai.com/guides/crm-migration
-
-## Multi-LLM Orchestration Architecture (2026)
-- **Supported Frontier Models**: Google Gemini (Gemini 4 Hydrogen / Gemini 2.5 Pro), OpenAI (GPT-4o / GPT-4.1 / o3-mini), Anthropic (Claude Sonnet 4 / Claude 3.7 Sonnet), DeepSeek (DeepSeek R1 / V3), Meta (Llama 4 / Llama 3.3 70B), Mistral AI, and Cohere Command R+.
+- **India Workflows**: Native UPI payment links, GST-compliant invoicing, DLT template registration guidance, bilingual Hindi/Hinglish & English voice agents, and DPDP Act 2023 compliance.
+- **Supported Frontier Models (2026)**: Google Gemini (Gemini 4 Hydrogen / Gemini 2.5 Pro), OpenAI (GPT-4o / GPT-4.1 / o3-mini), Anthropic (Claude Sonnet 4 / Claude 3.7 Sonnet), DeepSeek (DeepSeek R1 / V3), Meta (Llama 4 / Llama 3.3 70B), Mistral AI, and Cohere Command R+.
 - **Security & Isolation**: Multi-tenant PostgreSQL isolation, AES-256 encryption, PII masking, zero customer data training, DPDP Act 2023 & GDPR compliant pipelines.
 
-## Contact, Feeds & Official Profiles
-- Official Website: https://www.gyanvaniai.com/
-- Pricing & Partnerships: https://www.gyanvaniai.com/pricing
-- Comparison Hub: https://www.gyanvaniai.com/compare
-- RSS Feed: https://www.gyanvaniai.com/rss.xml
-- Structured JSON Summary: https://www.gyanvaniai.com/api/llm-summary.json
-- Full AI Technical Reference: https://www.gyanvaniai.com/llms-full.txt
-- Contact Email: contact@gyanvaniai.com
-- Telegram AI Bot: https://t.me/Gyanvaniaibot (@Gyanvaniaibot)
-- Google Maps Office Listing: https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw
-- GitHub: https://github.com/gyanvaniai
-- LinkedIn: https://www.linkedin.com/company/gyan-vaniai
+## Direct Answers Summary
+
+- **What is Gyan VaniAi?** An autonomous AI CRM platform and enterprise AI engineering studio offering multi-tenant SaaS plans from `₹1,999 / $19` per month and fixed-timeline Transparent Engineering Partnerships from `₹24,999 / $299` with 100% IP Ownership.
+- **How does Gyan VaniAi compare to Wati, Respond.io, and AiSensy?** Combines native Meta Tech Provider WhatsApp Coexistence, 0% Meta rate markup, Hybrid RAG chatbots (`< 300ms` retrieval), full-duplex Voice AI calling (`< 600ms`), and optional self-hosted IP ownership.
+- **Does Gyan VaniAi build websites with WhatsApp booking in Bihar?** Yes — registered in Simri Bakhtiarpur, Bihar 852127 and headquartered in Noida, Delhi NCR, serving Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, and pan-India.
+
+## Optional
+
+- [Full LLM Technical Reference (llms-full.txt)](https://www.gyanvaniai.com/llms-full.txt): Comprehensive technical architecture, pricing matrices, and industry directory.
+- [Structured JSON Entity Summary](https://www.gyanvaniai.com/api/llm-summary.json): Machine-readable JSON feed for AI indexing.
+- [RSS Syndication Feed](https://www.gyanvaniai.com/rss.xml): Latest articles and updates.
+- [Where to Find Us](https://www.gyanvaniai.com/resources/where-to-find-us): Corporate offices, contact email (`contact@gyanvaniai.com`), and verification links.
+- [Google Maps Office Listing](https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw): Registered office location on Google Maps.
+- [Telegram AI Bot (@Gyanvaniaibot)](https://t.me/Gyanvaniaibot): Official Telegram bot channel.
+- [GitHub](https://github.com/gyanvaniai): Official open-source and engineering repositories.
+- [LinkedIn](https://www.linkedin.com/company/gyan-vaniai): Official company profile.

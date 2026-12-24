@@ -39,6 +39,8 @@ function TemplateMediaImage({ src, alt, fallbackTitle, className }) {
     <img
       src={src}
       alt={alt}
+      width="600"
+      height="448"
       className={className}
       loading="lazy"
       decoding="async"

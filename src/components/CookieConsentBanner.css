@@ -372,10 +372,16 @@
 }
 
 .cookie-btn-primary {
-  background: linear-gradient(135deg, var(--primary-color, #0f766e) 0%, var(--primary-hover, #0d9488) 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary-color, #0f766e) 0%, var(--primary-dark, #115e59) 100%);
+  color: var(--on-primary, #ffffff);
   border-color: transparent;
   box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--primary-color, #0f766e) 42%, transparent);
+}
+
+[data-theme]:not([data-theme="light"]) .cookie-btn-primary,
+body.dark-theme .cookie-btn-primary {
+  background: var(--primary-color, #2dd4bf);
+  color: var(--on-primary, #041512);
 }
 
 .cookie-btn-primary:hover {

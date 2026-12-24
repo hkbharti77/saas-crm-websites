@@ -278,13 +278,6 @@ export default function SEOHead({
 
       {/* LCP Image Preload */}
       {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchPriority="high" />}
-
-      {/* Preconnect for performance */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="preconnect" href="https://www.googletagmanager.com" />
-      <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-      <link rel="preconnect" href="https://res.cloudinary.com" />
     </Helmet>
   );
 }

@@ -8,13 +8,7 @@
 }
 
 .orbit-path-circle {
-  animation: orbit-dash 60s linear infinite;
-}
-
-@keyframes orbit-dash {
-  to {
-    stroke-dashoffset: 200;
-  }
+  opacity: 0.85;
 }
 
 .orbiting-circle-item {

@@ -65,7 +65,7 @@ export default function FAQ({
         </Helmet>
       )}
       <div className="container" style={{ maxWidth: '1024px' }}>
-        <div className="faq-header-row" data-aos="fade-up">
+        <div className="faq-header-row">
           <div className="section-header section-header--center" style={{ marginBottom: '1.5rem' }}>
             <h2 className="h2">{title}</h2>
             <p className="text-muted" style={{ marginTop: '0.5rem', fontSize: '1.05rem' }}>
@@ -92,8 +92,6 @@ export default function FAQ({
               <div
                 key={index}
                 className={`faq-item ${isOpen ? 'open' : ''}`}
-                data-aos="fade-up"
-                data-aos-delay={index * 35}
               >
                 <button
                   type="button"

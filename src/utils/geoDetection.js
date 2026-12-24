@@ -17,6 +17,7 @@ import React from 'react';
 
 const GEO_CACHE_KEY = 'gyanvaniai_visitor_geo';
 const GEO_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+let inFlightGeoPromise = null;
 
 // Safe default targeting for SSR, search crawlers, and fallback states
 export const DEFAULT_GEO = {
@@ -90,7 +91,13 @@ export const getVisitorGeo = async () => {
     return cached;
   }
 
-  let geoData = null;
+  // 2b. Deduplicate concurrent callers into a single request
+  if (inFlightGeoPromise) {
+    return inFlightGeoPromise;
+  }
+
+  inFlightGeoPromise = (async () => {
+    let geoData = null;
 
   // 3. Primary Provider: ipapi.co (with 2.5s timeout)
   try {
@@ -160,10 +167,15 @@ export const getVisitorGeo = async () => {
     };
   }
 
-  // 6. Cache valid result
-  setCachedGeo(geoData);
+    // 6. Cache valid result
+    setCachedGeo(geoData);
 
-  return geoData;
+    return geoData;
+  })().finally(() => {
+    inFlightGeoPromise = null;
+  });
+
+  return inFlightGeoPromise;
 };
 
 /**
@@ -320,10 +332,13 @@ export const getRegionTargeting = (countryCode) => {
  * @returns {{ geo: Object, targeting: Object, loading: boolean }}
  */
 export const useGeoTargeting = () => {
-  const [geo, setGeo] = React.useState(null);
-  const [loading, setLoading] = React.useState(true);
+  const [geo, setGeo] = React.useState(() => getCachedGeo());
+  const [loading, setLoading] = React.useState(() => !getCachedGeo());
 
   React.useEffect(() => {
+    // If already hydrated from cache in useState initializer, skip network lookup
+    if (geo) return undefined;
+
     let isMounted = true;
 
     const resolveGeo = async () => {
@@ -341,20 +356,25 @@ export const useGeoTargeting = () => {
       }
     };
 
-    // Use requestIdleCallback if supported to avoid contending with first paint
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const handle = window.requestIdleCallback(() => resolveGeo(), { timeout: 1500 });
-      return () => {
-        isMounted = false;
-        window.cancelIdleCallback?.(handle);
-      };
-    } else {
+    let triggered = false;
+    const onFirstInteraction = () => {
+      if (triggered) return;
+      triggered = true;
       resolveGeo();
-      return () => {
-        isMounted = false;
-      };
+    };
+
+    const events = ['pointerdown', 'scroll', 'keydown', 'touchstart'];
+    if (typeof window !== 'undefined') {
+      events.forEach((evt) => window.addEventListener(evt, onFirstInteraction, { once: true, passive: true }));
     }
-  }, []);
+
+    return () => {
+      isMounted = false;
+      if (typeof window !== 'undefined') {
+        events.forEach((evt) => window.removeEventListener(evt, onFirstInteraction));
+      }
+    };
+  }, [geo]);
 
   const targeting = geo ? getRegionTargeting(geo.country) : DEFAULT_TARGETING;
 

@@ -481,7 +481,7 @@
 .wa-ad-bubble-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #1e293b;
 }
@@ -556,7 +556,7 @@
 }
 
 .wa-ad-mini-cta--emerald {
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
 }
 

@@ -25,7 +25,7 @@
 
 .faq-toggle-all-btn:hover {
   background: var(--primary-color);
-  color: #ffffff;
+  color: var(--on-primary, #ffffff);
   transform: translateY(-1px);
 }
 

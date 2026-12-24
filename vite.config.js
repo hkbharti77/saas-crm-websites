@@ -244,7 +244,6 @@ export default defineConfig(({ mode }) => {
         'react-helmet-async',
         'lucide-react',
         'motion/react',
-        'aos',
         'react-phone-number-input',
       ],
     },
@@ -275,36 +274,33 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      cssCodeSplit: false,
+      target: 'es2022',
+      cssCodeSplit: true,
       chunkSizeWarningLimit: 1500,
       rollupOptions: {
         output: {
           manualChunks(id) {
-            // Vendor chunks — stable long-lived caches
-            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+            if (!id.includes('node_modules')) return undefined;
+            // Vendor chunks — stable long-lived caches (no catch-all vendor-misc so lazy deps stay split)
+            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/') || id.includes('node_modules/scheduler/')) {
               return 'vendor-react';
             }
-            if (id.includes('node_modules/react-router-dom') || id.includes('node_modules/react-router') || id.includes('node_modules/@remix-run')) {
+            if (id.includes('node_modules/react-router-dom/') || id.includes('node_modules/react-router/') || id.includes('node_modules/@remix-run/')) {
               return 'vendor-router';
             }
-            if (id.includes('node_modules/lucide-react')) {
+            if (id.includes('node_modules/lucide-react/')) {
               return 'vendor-icons';
             }
-            if (id.includes('node_modules/aos')) {
-              return 'vendor-aos';
-            }
-            if (id.includes('node_modules/firebase')) {
+            if (id.includes('node_modules/firebase/')) {
               return 'vendor-firebase';
             }
-            if (id.includes('node_modules/framer-motion')) {
+            if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/')) {
               return 'vendor-motion';
             }
-            if (id.includes('node_modules/three') || id.includes('node_modules/@react-three')) {
+            if (id.includes('node_modules/three/') || id.includes('node_modules/@react-three/')) {
               return 'vendor-three';
             }
-            if (id.includes('node_modules')) {
-              return 'vendor-misc';
-            }
+            return undefined;
           },
         },
       },

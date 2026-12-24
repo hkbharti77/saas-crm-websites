@@ -305,9 +305,9 @@ export default function Header() {
           <div className="hdr-left">
             <Link to="/" className="hdr-logo" onClick={closeAll} aria-label="Gyan VaniAI Home">
               <img
-                src="/logo.webp"
-                alt="Gyan VaniAI"
-                width="34"
+                src="/logo-sm.webp"
+                alt=""
+                width="54"
                 height="34"
                 className="hdr-logo-img"
                 decoding="async"

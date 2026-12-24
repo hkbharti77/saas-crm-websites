@@ -66,26 +66,26 @@
 .mesh-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.45;
+  opacity: 0.6;
+  will-change: transform;
   transition: background 0.8s ease;
 }
 
 .mesh-orb-1 {
-  top: -20%;
-  left: -12%;
-  width: 48vw;
-  height: 48vw;
-  background: radial-gradient(circle, var(--mesh-color-1) 0%, transparent 70%);
+  top: -22%;
+  left: -14%;
+  width: 56vw;
+  height: 56vw;
+  background: radial-gradient(circle, var(--mesh-color-1) 0%, transparent 64%);
   animation: orbFloat1 28s ease-in-out infinite alternate;
 }
 
 .mesh-orb-2 {
-  top: 40%;
-  right: -18%;
-  width: 42vw;
-  height: 42vw;
-  background: radial-gradient(circle, var(--mesh-color-2) 0%, transparent 70%);
+  top: 36%;
+  right: -20%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--mesh-color-2) 0%, transparent 64%);
   animation: orbFloat2 34s ease-in-out infinite alternate;
 }
 
@@ -97,6 +97,14 @@
 @keyframes orbFloat2 {
   0% { transform: translate(0, 0); }
   100% { transform: translate(-5vw, -3vh); }
+}
+
+@media (max-width: 768px) {
+  .mesh-orb-1,
+  .mesh-orb-2 {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
