@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
-import { trackEmailClick, trackNewsletterSubscribe, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import { trackEmailClick, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
 import { fetchLandingPageData } from '../services/landingPageService';
-import { API_BASE_URL } from '../config/apiConfig';
 import {
   CANONICAL_GOOGLE_MAPS_URL,
   CANONICAL_TELEGRAM_BOT_TAG,
@@ -105,62 +104,6 @@ export default function Footer({
   const tagline = footerData.tagline;
   const socialLinks = footerData.socialLinks;
   const copyright = formatDynamicCopyright(footerData.copyright, resolvedYear);
-
-  const [email, setEmail] = useState('');
-  const [honeypot, setHoneypot] = useState('');
-  const [newsletterConsent, setNewsletterConsent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [statusMessage, setStatusMessage] = useState(null);
-  const [statusType, setStatusType] = useState('success'); // 'success' | 'info' | 'error'
-
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    if (!email || isSubmitting) return;
-
-    setIsSubmitting(true);
-    setStatusMessage(null);
-
-    try {
-      const cmsApiBase = API_BASE_URL;
-      const response = await fetch(`${cmsApiBase}/api/public/newsletter/subscribe`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          source: 'footer',
-          consent: true,
-          consentVersion: 'DPDP-2023-v2',
-          _hp_company: honeypot,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        if (data.alreadySubscribed) {
-          setStatusType('info');
-          setStatusMessage("You're already subscribed to our newsletter.");
-        } else {
-          setStatusType('success');
-          setStatusMessage('Thank you for subscribing! Stay tuned for updates.');
-          setEmail('');
-          trackNewsletterSubscribe();
-        }
-      } else {
-        setStatusType('error');
-        setStatusMessage(data.error || 'Failed to subscribe. Please try again.');
-      }
-    } catch (err) {
-      console.warn('Newsletter subscription error:', err);
-      setStatusType('error');
-      setStatusMessage('Network connection error. Please try again shortly.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <footer className="footer" id="footer">
@@ -293,97 +236,11 @@ export default function Footer({
               <Link to="/terms" className="footer-link">Terms & Conditions</Link>
             </div>
           </div>
-
-          <div className="footer-cta">
-            <h3 className="link-title" style={{ letterSpacing: '0.08em', fontWeight: 800 }}>STAY UPDATED</h3>
-
-            {statusMessage && (
-              <div
-                style={{
-                  padding: '0.75rem 0.85rem',
-                  marginBottom: '0.65rem',
-                  borderRadius: '8px',
-                  fontSize: '0.85rem',
-                  lineHeight: '1.4',
-                  background:
-                    statusType === 'success'
-                      ? 'rgba(16, 185, 129, 0.12)'
-                      : statusType === 'info'
-                        ? 'rgba(56, 189, 248, 0.12)'
-                        : 'rgba(239, 68, 68, 0.12)',
-                  color:
-                    statusType === 'success'
-                      ? '#10b981'
-                      : statusType === 'info'
-                        ? '#38bdf8'
-                        : '#ef4444',
-                  border: `1px solid ${statusType === 'success'
-                    ? 'rgba(16, 185, 129, 0.25)'
-                    : statusType === 'info'
-                      ? 'rgba(56, 189, 248, 0.25)'
-                      : 'rgba(239, 68, 68, 0.25)'
-                    }`,
-                }}
-              >
-                {statusType === 'success' && '✓ '}
-                {statusMessage}
-              </div>
-            )}
-
-            <form onSubmit={handleSubscribe} className="newsletter-form">
-              {/* Invisible bot honeypot field */}
-              <input
-                type="text"
-                name="_hp_company"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-                style={{ display: 'none' }}
-                tabIndex="-1"
-                autoComplete="off"
-                aria-hidden="true"
-              />
-
-              <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
-                <input
-                  type="email"
-                  placeholder="Enter work email"
-                  className="input-field"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  disabled={isSubmitting}
-                  aria-label="Work email for newsletter subscription"
-                />
-
-                <button
-                  type="submit"
-                  className="btn btn-primary btn-subscribe"
-                  disabled={isSubmitting || !newsletterConsent}
-                  aria-label="Subscribe to newsletter"
-                >
-                  <span>{isSubmitting ? 'Subscribing...' : 'Subscribe'}</span>
-                </button>
-              </div>
-
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', cursor: 'pointer', fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '0.5rem', lineHeight: '1.4' }}>
-                <input
-                  type="checkbox"
-                  checked={newsletterConsent}
-                  onChange={(e) => setNewsletterConsent(e.target.checked)}
-                  style={{ marginTop: '2px', cursor: 'pointer' }}
-                  required
-                />
-                <span>
-                  I consent to Gyan VaniAi sending me product updates and tech insights under India's <strong>DPDP Act, 2023</strong>. <Link to="/privacy" style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}>Privacy Notice</Link>. Unsubscribe anytime with 1-click.
-                </span>
-              </label>
-            </form>
-          </div>
         </div>
 
         <div className="footer-bottom">
           <p className="text-sm text-muted">
-            {copyright} · <Link to="/privacy" className="link-inline">Privacy</Link> · <Link to="/terms" className="link-inline">Terms</Link> · <Link to="/security" className="link-inline">Security</Link> · <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-banner'))} className="link-inline" style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}>Cookie Settings</button> · <Link to="/unsubscribe" className="link-inline">Unsubscribe</Link>
+            {copyright} · <Link to="/privacy" className="link-inline">Privacy</Link> · <Link to="/terms" className="link-inline">Terms</Link> · <Link to="/security" className="link-inline">Security</Link> · <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-banner'))} className="link-inline" style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', cursor: 'pointer' }}>Cookie Settings</button>
           </p>
         </div>
       </div>

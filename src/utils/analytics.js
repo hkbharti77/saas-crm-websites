@@ -57,10 +57,6 @@ export const trackPricingView = () =>
 export const trackEmailClick = (source = 'unknown') =>
   trackEvent('email_click', { source });
 
-/** Fired when the newsletter subscribe form is submitted. */
-export const trackNewsletterSubscribe = () =>
-  trackEvent('newsletter_subscribe');
-
 /** Fired when the user scrolls to 50% of the page. */
 export const trackScroll50 = () =>
   trackEvent('scroll_50');

@@ -85,6 +85,6 @@ export function getRouteType(pathname) {
   if (pathname === '/') return 'home';
   if (pathname.startsWith('/pricing')) return 'pricing';
   if (pathname.startsWith('/blog') || pathname.startsWith('/category') || pathname === '/documentation') return 'blog';
-  if (pathname === '/privacy' || pathname === '/terms' || pathname === '/security' || pathname === '/unsubscribe') return 'legal';
+  if (pathname === '/privacy' || pathname === '/terms' || pathname === '/security') return 'legal';
   return 'services';
 }

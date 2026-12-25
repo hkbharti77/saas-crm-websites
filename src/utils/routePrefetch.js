@@ -17,7 +17,6 @@ const loadCategory = () => import('../pages/CategoryPage');
 const loadPolicy = () => import('../pages/PolicyPage');
 const loadTerms = () => import('../pages/TermsConditions');
 const loadSecurity = () => import('../pages/Security');
-const loadUnsubscribe = () => import('../pages/Unsubscribe');
 const loadDocumentation = () => import('../pages/Documentation');
 const loadWhatsAppCoexistence = () => import('../pages/WhatsAppCoexistencePage');
 const loadSalesAutomation = () => import('../pages/SalesAutomationPage');
@@ -50,7 +49,6 @@ const EXACT_ROUTE_LOADERS = new Map([
   ['/privacy', loadPolicy],
   ['/terms', loadTerms],
   ['/security', loadSecurity],
-  ['/unsubscribe', loadUnsubscribe],
   ['/documentation', loadDocumentation],
   ['/services/whatsapp-coexistence', loadWhatsAppCoexistence],
   ['/services/sales-automation', loadSalesAutomation],

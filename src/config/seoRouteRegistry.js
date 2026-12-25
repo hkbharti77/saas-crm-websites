@@ -7,13 +7,6 @@
 export const CANONICAL_ORIGIN = 'https://www.gyanvaniai.com';
 
 export const SEO_ROUTE_POLICIES = {
-  '/unsubscribe': {
-    indexable: false,
-    includeInSitemap: false,
-    crawlable: true,
-    prerender: true,
-    label: 'Unsubscribe',
-  },
   '/admin': {
     indexable: false,
     includeInSitemap: false,
@@ -129,7 +122,6 @@ export const SEO_ROUTES = [
   { path: '/compare/custom-ai-crm-vs-off-the-shelf', parent: '/compare', label: 'Custom AI CRM vs Off-the-Shelf', indexable: true, includeInSitemap: true, prerender: true, schemaTypes: ['WebPage'] },
 
   // Policy-excluded routes
-  { path: '/unsubscribe', parent: '/', label: 'Unsubscribe', indexable: false, includeInSitemap: false, prerender: true, schemaTypes: ['WebPage'] },
   { path: '/seo/ai-visibility', parent: '/', label: 'AI Visibility', indexable: false, includeInSitemap: false, prerender: true, schemaTypes: ['WebPage'] },
   { path: '/404', parent: '/', label: 'Page Not Found', indexable: false, includeInSitemap: false, prerender: true, schemaTypes: ['WebPage'] },
 ];

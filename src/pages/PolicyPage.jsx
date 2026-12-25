@@ -334,11 +334,7 @@ export default function PolicyPage() {
                       Reply <code className="trust-ed-code">STOP</code>,{' '}
                       <code className="trust-ed-code">CANCEL</code>, or{' '}
                       <code className="trust-ed-code">UNSUBSCRIBE</code> to any
-                      WhatsApp or SMS message, or visit{' '}
-                      <Link to="/unsubscribe" className="trust-ed-link">
-                        gyanvaniai.com/unsubscribe
-                      </Link>
-                      .
+                      WhatsApp or SMS message.
                     </li>
                     <li>
                       Disconnect third-party OAuth integrations directly from

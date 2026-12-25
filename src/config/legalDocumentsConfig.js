@@ -385,11 +385,6 @@ export const RETENTION_SCHEDULES = [
     action: 'Automatic purpose-exhaustion purge of mock leads, chats, and workspace settings.',
   },
   {
-    classification: 'Unconfirmed Newsletter Leads',
-    period: '30 days from sign-up',
-    action: 'Permanent deletion if double opt-in is not completed.',
-  },
-  {
     classification: 'Eligible Closed Operational Records',
     period: '90-day automated archival cycle',
     action: 'Database retention job archives eligible inactive records per tenant retention policy; deletion honored via verified DSR.',

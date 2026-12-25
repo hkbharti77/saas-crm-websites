@@ -38,7 +38,7 @@
 
 .footer-top {
   display: grid;
-  grid-template-columns: 290px 1fr 310px;
+  grid-template-columns: 300px 1fr;
   gap: 3.5rem;
   align-items: start;
   margin-bottom: 3.5rem;
@@ -154,71 +154,6 @@
   text-align: left;
   font-weight: 600;
   display: block;
-}
-
-/* Footer CTA & Newsletter Card */
-.footer-cta {
-  display: flex;
-  flex-direction: column;
-  background: color-mix(in srgb, var(--bg-card) 75%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color);
-  padding: 1.35rem 1.45rem;
-  border-radius: var(--radius-lg, 16px);
-  box-shadow: var(--shadow-sm, 0 4px 20px rgba(0, 0, 0, 0.05));
-}
-
-.footer-cta .link-title {
-  font-size: 0.975rem;
-  margin-bottom: 0.25rem;
-}
-
-.newsletter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-top: 0.85rem;
-}
-
-.btn-subscribe {
-  padding: 0.75rem 1.25rem;
-  font-size: 0.925rem;
-  font-weight: 700;
-  border-radius: var(--radius-md, 10px);
-  background: var(--primary-color);
-  color: var(--on-primary, #ffffff);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-subscribe:hover {
-  background: var(--primary-dark, #115e59);
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary-color) 30%, transparent);
-}
-
-.input-field {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--input-border, var(--border-color));
-  border-radius: var(--radius-md, 10px);
-  background: var(--input-bg, rgba(255, 255, 255, 0.05));
-  color: var(--text-primary);
-  outline: none;
-  font-family: inherit;
-  font-size: 0.925rem;
-  width: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.input-field:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 18%, transparent);
 }
 
 /* Footer Bottom */

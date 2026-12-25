@@ -149,7 +149,6 @@ async function submitBatch() {
       route =>
         !route.startsWith('/admin') &&
         !route.startsWith('/seo/') &&
-        route !== '/unsubscribe' &&
         !route.includes('/404')
     )
     .map(route => BASE_URL + route);

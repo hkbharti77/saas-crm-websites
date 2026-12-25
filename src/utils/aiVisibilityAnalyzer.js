@@ -530,7 +530,6 @@ export function evaluateBrowserSeoReadiness({
   const urlCount = (sitemapXml.match(/<loc>/g) || []).length;
   const excludesInternal =
     !sitemapXml.includes('/seo/ai-visibility') &&
-    !sitemapXml.includes('/unsubscribe') &&
     !sitemapXml.includes('/404');
   checks.push({
     id: 'sitemap-hygiene',

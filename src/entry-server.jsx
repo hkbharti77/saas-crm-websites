@@ -33,7 +33,6 @@ import PlanDetailPage from './pages/PlanDetailPage';
 import HrmsDevelopmentPage from './pages/HrmsDevelopmentPage';
 import IvrSolutionsPage from './pages/IvrSolutionsPage';
 import LegalPage from './pages/LegalPage';
-import Unsubscribe from './pages/Unsubscribe';
 import TelegramBotRedirect from './pages/TelegramBotRedirect';
 
 // High-Value Content Roadmap & Authority & AEO Pages
@@ -102,7 +101,6 @@ function ServerApp() {
             <Route path="/about" element={<About />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/pricing/:planId" element={<PlanDetailPage />} />
-            <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/telegram" element={<TelegramBotRedirect />} />
             <Route path="/telegram-bot" element={<TelegramBotRedirect />} />
             <Route path="/bot" element={<TelegramBotRedirect />} />

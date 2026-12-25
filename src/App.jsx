@@ -32,7 +32,6 @@ const About = lazy(() => import('./pages/About'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
 const PlanDetailPage = lazy(() => import('./pages/PlanDetailPage'));
 const Security = lazy(() => import('./pages/Security'));
-const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const TelegramBotRedirect = lazy(() => import('./pages/TelegramBotRedirect'));
 const IvrSolutionsPage = lazy(() => import('./pages/IvrSolutionsPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -400,7 +399,6 @@ function App() {
                   <Route path="/pricing" element={<PricingPage />} />
                   <Route path="/pricing/:planId" element={<PlanDetailPage />} />
                   <Route path="/security" element={<Security />} />
-                  <Route path="/unsubscribe" element={<Unsubscribe />} />
                   <Route path="/telegram" element={<TelegramBotRedirect />} />
                   <Route path="/telegram-bot" element={<TelegramBotRedirect />} />
                   <Route path="/bot" element={<TelegramBotRedirect />} />

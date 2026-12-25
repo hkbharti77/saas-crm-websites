@@ -25,7 +25,6 @@ export const CTA_TYPES = [
   { id: 'contact_us', label: 'Contact Us' },
   { id: 'get_started', label: 'Get Started' },
   { id: 'request_consultation', label: 'Request Consultation' },
-  { id: 'newsletter', label: 'Newsletter Signup' },
   { id: 'download', label: 'Download Guide' },
   { id: 'learn_more', label: 'Learn More' },
 ];

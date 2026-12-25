@@ -194,7 +194,7 @@ export const EVENT_SCHEMAS = {
     source: 'string'
   },
   [EVENT_CATEGORIES.CONTACT_FORM_SUBMIT]: {
-    formType: 'string', // contact, demo, newsletter
+    formType: 'string', // contact, demo
     email: 'string',
     company: 'string',
     source: 'string'
