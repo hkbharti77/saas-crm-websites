@@ -276,7 +276,6 @@
         }
 
         var effective = resolveEffectivePrefs(rawPrefs || ESSENTIAL_PREFS, Boolean(gpcOverride));
-        var hasFunctional = Boolean(effective.functional);
         var hasAnalytics = Boolean(effective.analytics);
         var hasMarketing = Boolean(effective.marketing);
         var hasSessionReplay = Boolean(effective.sessionReplay);
@@ -329,15 +328,8 @@
           window.clarity("consent", false);
         }
 
-        if (hasFunctional) {
-          chatWidgetRevoked = false;
-          loadChatWidget(false);
-        } else {
-          chatWidgetRevoked = true;
-          var widgetRoot = document.getElementById('crm-chat-widget');
-          if (widgetRoot && widgetRoot.parentNode) {
-            widgetRoot.parentNode.removeChild(widgetRoot);
-          }
+        if (isEligibleProd()) {
+          loadChatWidget(true);
         }
       }
 
@@ -368,6 +360,8 @@
           page_path: initialSafePath,
           page_referrer: initialSafeReferrer || ''
         });
+        // First-party Gyan VaniAi Support Chat Widget is core website functionality (excluded on /unsubscribe)
+        loadChatWidget(true);
       }
 
       window.__gyanvaniPrivacy = {

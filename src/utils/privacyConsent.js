@@ -314,7 +314,7 @@ export function getConsentCapabilities(ctx = {}) {
     canTrackSessionReplay: eligible && preferences.sessionReplay === true,
     canTrackMarketing: eligible && preferences.marketing === true,
     canLoadCloudflare: eligible && preferences.analytics === true,
-    canLoadChatWidget: eligible && preferences.functional === true,
+    canLoadChatWidget: eligible,
     canLoadChatWidgetOnInteraction: eligible,
   };
 }

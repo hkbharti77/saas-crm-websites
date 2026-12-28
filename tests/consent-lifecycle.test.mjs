@@ -419,7 +419,8 @@ it('Scenario 1: Fresh visitor without consent keeps GA4 denied, kill-switch on, 
 
   assert.equal(env.window.__clarityInitialized, undefined, 'Clarity must NOT initialize on fresh visit');
   assert.equal(env.appendedHead.length, 0, 'Zero optional head scripts (gtag/Clarity/Cloudflare) on fresh visit');
-  assert.equal(env.appendedBody.length, 0, 'Chat widget must NOT auto-load on fresh visit');
+  assert.equal(env.appendedBody.length, 1, 'Core support chat widget loads once on approved production pages');
+  assert.ok(env.appendedBody[0].src.includes('api.gyanvaniai.online/chat-widget.js'));
 
   withBrowserGlobals({ storedConsent: null }, ({ gtagCalls }) => {
     assert.equal(trackBookDemo('hero'), false);
@@ -461,7 +462,12 @@ it('Scenario 2: Accept all optional categories grants GA4 Consent Mode v2, loads
   assert.ok(loadedSrcs.some((s) => s.includes('googletagmanager.com/gtag/js')), 'gtag.js should load after consent');
   assert.ok(loadedSrcs.some((s) => s.includes('cloudflareinsights.com/beacon.min.js')), 'Cloudflare should load after analytics consent');
   assert.ok(loadedSrcs.some((s) => s.includes('clarity.ms/tag/')), 'Clarity should load after sessionReplay consent');
-  assert.ok(loadedSrcs.some((s) => s.includes('api.gyanvaniai.online/chat-widget.js')), 'Chat widget should load after functional consent');
+  assert.ok(loadedSrcs.some((s) => s.includes('api.gyanvaniai.online/chat-widget.js')), 'Core chat widget should be loaded on production');
+  assert.equal(
+    env.appendedBody.filter((el) => el.src.includes('api.gyanvaniai.online/chat-widget.js')).length,
+    1,
+    'Core chat widget must be injected only once'
+  );
 
   withBrowserGlobals({ storedConsent: { status: 'all', preferences: ALL_PREFS } }, ({ gtagCalls }) => {
     trackBlogView({ id: 'p-accept', status: 'published', category: 'AI' });
@@ -488,13 +494,15 @@ it('Scenario 3: Reject all optional categories keeps all tracking blocked while 
   assert.equal(env.window[`ga-disable-${GA_MEASUREMENT_ID}`], true);
   assert.equal(env.window.__clarityInitialized, undefined);
   assert.equal(env.appendedHead.length, 0);
-  assert.equal(env.appendedBody.length, 0);
+  assert.equal(env.appendedBody.length, 1, 'Core support chat widget stays loaded when optional cookies are rejected');
+  assert.ok(env.appendedBody[0].src.includes('api.gyanvaniai.online/chat-widget.js'));
 
-  // Explicit user interaction still allows on-demand chat widget activation on prod
+  // Repeated open-chat-widget interaction remains idempotent (no duplicate script injection)
   env.window.dispatchEvent({ type: 'open-chat-widget' });
-  assert.ok(
-    env.appendedBody.some((el) => el.src.includes('api.gyanvaniai.online/chat-widget.js')),
-    'Explicit open-chat-widget interaction loads chat widget on demand'
+  assert.equal(
+    env.appendedBody.filter((el) => el.src.includes('api.gyanvaniai.online/chat-widget.js')).length,
+    1,
+    'Chat widget script must remain single-instance on repeated open-chat-widget events'
   );
 
   // Verify WhatsApp/Telegram/Contact components do NOT suppress contact links when analytics are declined
@@ -529,10 +537,10 @@ it('Scenario 4: Analytics accepted with Session Replay rejected enables GA4/Clou
   assert.ok(loadedSrcs.some((s) => s.includes('cloudflareinsights.com/beacon.min.js')));
   assert.equal(env.window.__clarityInitialized, undefined, 'Clarity must remain uninitialized');
   assert.equal(loadedSrcs.some((s) => s.includes('clarity.ms/tag/')), false);
-  assert.equal(loadedSrcs.some((s) => s.includes('chat-widget.js')), false, 'Chat widget must not auto-load without functional consent');
+  assert.ok(loadedSrcs.some((s) => s.includes('api.gyanvaniai.online/chat-widget.js')), 'Core support chat widget remains loaded regardless of functional consent');
 });
 
-it('Scenario 5: Mid-session revocation denies GA4, enables GA kill-switch, revokes Clarity, removes widget DOM, and stops subsequent dispatches', () => {
+it('Scenario 5: Mid-session revocation denies GA4, enables GA kill-switch, revokes Clarity, keeps core support chat widget, and stops subsequent dispatches', () => {
   const env = createRealIndexHtmlEnvironment();
   env.localStorage.setItem(
     COOKIE_CONSENT_KEY,
@@ -567,7 +575,7 @@ it('Scenario 5: Mid-session revocation denies GA4, enables GA kill-switch, revok
   assert.equal(latestClarity[1].analytics_Storage, 'denied');
   assert.equal(latestClarity[1].ad_Storage, 'denied');
   assert.ok(env.clarityCalls.some((c) => c[0] === 'consent' && c[1] === false));
-  assert.ok(env.removedElements.includes('crm-chat-widget'), 'Revoking functional consent should remove injected widget container');
+  assert.equal(env.removedElements.includes('crm-chat-widget'), false, 'Revoking optional consent must keep core support chat widget mounted');
 
   // Subsequent optional event dispatches must stop immediately
   withBrowserGlobals({ storedConsent: { status: 'rejected', preferences: ESSENTIAL_PREFS } }, ({ gtagCalls }) => {
@@ -591,7 +599,8 @@ it('Scenario 6: GPC active with no prior consent defaults all optional categorie
   assert.equal(env.window.__gyanvaniPrivacy.isGpcActive(), true);
   assert.equal(env.window[`ga-disable-${GA_MEASUREMENT_ID}`], true);
   assert.equal(env.appendedHead.length, 0);
-  assert.equal(env.appendedBody.length, 0);
+  assert.equal(env.appendedBody.length, 1, 'Core support chat widget remains available under GPC on non-sensitive production pages');
+  assert.ok(env.appendedBody[0].src.includes('api.gyanvaniai.online/chat-widget.js'));
   assert.equal(env.window.__clarityInitialized, undefined);
 
   const resolved = resolveEffectiveConsent({
@@ -618,7 +627,8 @@ it('Scenario 7: GPC active prevents previously stored optional consent from sile
 
   assert.equal(env.window[`ga-disable-${GA_MEASUREMENT_ID}`], true, 'Kill-switch must stay true under GPC even with old stored consent');
   assert.equal(env.appendedHead.length, 0, 'No gtag/Clarity/Cloudflare scripts may load when GPC overrides stored consent');
-  assert.equal(env.appendedBody.length, 0, 'Chat widget must NOT auto-load when GPC overrides stored consent');
+  assert.equal(env.appendedBody.length, 1, 'Core support chat widget remains available on approved non-sensitive production pages under GPC');
+  assert.ok(env.appendedBody[0].src.includes('api.gyanvaniai.online/chat-widget.js'));
   assert.equal(env.window.__clarityInitialized, undefined);
 
   const resolved = resolveEffectiveConsent({
@@ -856,6 +866,7 @@ it('Privacy policy config accurately documents consent, GPC, chat widget & envir
   assert.ok(gpcEntry.detail.includes('www.gyanvaniai.com'));
   assert.ok(gpcEntry.detail.includes('navigator.globalPrivacyControl === true'));
   assert.ok(gpcEntry.detail.includes('WhatsApp, Telegram'));
+  assert.ok(gpcEntry.detail.includes('core website support feature'));
 
   const ga4Row = TELEMETRY_PROVIDERS.find((p) => p.provider.includes('Google Analytics 4'));
   const cfRow = TELEMETRY_PROVIDERS.find((p) => p.provider.includes('Cloudflare'));
