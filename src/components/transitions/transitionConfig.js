@@ -7,7 +7,7 @@ import {
   MOTION_EASE,
   MOTION_DURATION,
   createPageLiftVariants,
-} from '../../lib/motion.config';
+} from '../../lib/motion.config.js';
 
 export const ROUTE_TRANSITION_EASE = MOTION_EASE.enter;
 export const ROUTE_TRANSITION_DURATION = MOTION_DURATION.pageEnter;

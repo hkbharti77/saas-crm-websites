@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { evaluateTechnicalGeoHealth } from '../src/utils/aiVisibilityAnalyzer.js';
+import { filterAndDeduplicatePosts } from '../api/_cms.js';
+import { buildRssXml } from '../api/rss.js';
+import { STATIC_BLOG_LIST } from '../src/data/staticBlogData.js';
 
 function getHtmlFiles(dir, fileList = []) {
   if (!fs.existsSync(dir)) return fileList;
@@ -215,12 +218,26 @@ function safeRead(p) {
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
 }
 
+const staticRssShadowExists = fs.existsSync(path.resolve('public', 'rss.xml')) || fs.existsSync(path.resolve('dist', 'rss.xml'));
+const vercelConfigRaw = safeRead(path.resolve('vercel.json'));
+let hasDynamicRssRewrite;
+try {
+  const parsedVercel = JSON.parse(vercelConfigRaw);
+  hasDynamicRssRewrite = Array.isArray(parsedVercel.rewrites) && parsedVercel.rewrites.some((r) => r.source === '/rss.xml' && r.destination === '/api/rss');
+} catch {
+  hasDynamicRssRewrite = false;
+}
+const dynamicRssXml =
+  hasDynamicRssRewrite && !staticRssShadowExists && fs.existsSync(path.resolve('api', 'rss.js'))
+    ? buildRssXml(filterAndDeduplicatePosts(STATIC_BLOG_LIST))
+    : '';
+
 report.geoHealth2026 = evaluateTechnicalGeoHealth({
   robotsTxt: safeRead(robotsPath),
   llmsTxt: safeRead(llmsPath),
   llmsFullTxt: safeRead(llmsFullPath),
   llmSummaryRaw: safeRead(llmSummaryJsonPath),
-  rssXml: safeRead(path.resolve('public', 'rss.xml')),
+  rssXml: dynamicRssXml,
   sitemapXml: safeRead(path.resolve('public', 'sitemap.xml')),
   indexHtml: safeRead(path.resolve('index.html')),
   schemasJs: safeRead(path.resolve('src', 'utils', 'schemas.js')),

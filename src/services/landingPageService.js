@@ -1,5 +1,5 @@
 // Client-side landing page data loader with local caching & instant fallbacks
-import { API_BASE_URL } from '../config/apiConfig';
+import { API_BASE_URL } from '../config/apiConfig.js';
 
 const CACHE_KEY = 'gyanvani_public_landing_page_v2';
 let memoryCache = null;

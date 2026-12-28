@@ -3,7 +3,7 @@
  * International targeting, breadcrumb helpers, and meta optimization
  */
 
-import { getBreadcrumbTrail, normalizeRoutePath } from '../config/seoRouteRegistry';
+import { getBreadcrumbTrail, normalizeRoutePath } from '../config/seoRouteRegistry.js';
 
 /**
  * Map of paths that have genuinely localized regional URLs (e.g. /en-in/...).

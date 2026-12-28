@@ -1,4 +1,4 @@
-import { formatDualCurrencyPrice } from '../utils/formatPricing';
+import { formatDualCurrencyPrice } from '../utils/formatPricing.js';
 
 /**
  * Pure configuration and view-mode resolver for the Transparent Engineering

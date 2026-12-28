@@ -3,7 +3,7 @@
  * Optimized for Google, Bing, Yandex, and AI search engines
  */
 
-import { CANONICAL_GOOGLE_MAPS_URL, CANONICAL_TELEGRAM_URL } from '../config/entityIdentityConfig';
+import { CANONICAL_GOOGLE_MAPS_URL, CANONICAL_TELEGRAM_URL } from '../config/entityIdentityConfig.js';
 
 export const organizationSchema = {
   "@context": "https://schema.org",

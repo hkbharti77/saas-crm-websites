@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { localBusinessSchema } from '../utils/schemas';
 import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
-import { trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import { trackBookDemo, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
 import TelegramIcon from '../components/icons/TelegramIcon';
 import { ArrowRight, CheckCircle2, X, Check, Inbox, Filter, Star, UserCheck, UserPlus, Mail, Trophy, PhoneCall, Mic, BrainCircuit, Bot, Calendar, Headset, Database, Building2, ShieldCheck, Zap, Layers, BarChart3, Users, MessageSquare, Truck, Plane, Utensils, GraduationCap, Factory, Smartphone, Landmark, Sliders, Globe, Server, Clock, FileText, Shield, PhoneForwarded, Cpu, Boxes, Send, Award, Workflow, Laptop } from 'lucide-react';
 import ContactSection from '../components/ContactSection';
@@ -1981,7 +1981,7 @@ export default function SEOLandingPage() {
   }
 
   if (!hasKnownPage) {
-    return <NotFound />;
+    return <NotFound source="invalid_dynamic_page" />;
   }
 
   const pageData = seoDataMap[pageId];
@@ -2115,7 +2115,10 @@ export default function SEOLandingPage() {
                   <button
                     type="button"
                     className="btn btn-primary"
-                    onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))}
+                    onClick={() => {
+                      trackBookDemo('seo_landing_hero');
+                      window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source: 'seo_landing_hero' } }));
+                    }}
                   >
                     {pageData.ctaButtonText || 'Get a Free Consultation'} <ArrowRight size={20} />
                   </button>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ExternalLink, ArrowLeft } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
@@ -16,8 +16,13 @@ export default function TelegramBotRedirect() {
   const startParam = searchParams.get('start') || '';
   const targetUrl = buildTelegramUrl(startParam);
 
+  const hasTrackedRef = useRef(false);
+
   useEffect(() => {
-    trackTelegramClick('route_redirect');
+    if (!hasTrackedRef.current) {
+      hasTrackedRef.current = true;
+      trackTelegramClick('route_redirect');
+    }
     window.location.replace(targetUrl);
   }, [targetUrl]);
 

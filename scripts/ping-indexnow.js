@@ -149,6 +149,7 @@ async function submitBatch() {
       route =>
         !route.startsWith('/admin') &&
         !route.startsWith('/seo/') &&
+        !route.startsWith('/unsubscribe') &&
         !route.includes('/404')
     )
     .map(route => BASE_URL + route);
@@ -192,11 +193,42 @@ async function submitUrls(urlList) {
   console.log('   For Google: Use Google Search Console or submit sitemap.');
 }
 
-// Check command line arguments
+// Check command line arguments & environment safety guards
+// Preview, development, and local builds must NEVER submit URLs to IndexNow.
+function shouldSkipIndexNow() {
+  if (process.env.SKIP_INDEXNOW === 'true') {
+    return 'SKIP_INDEXNOW=true is set.';
+  }
+  const vercelEnv = (process.env.VERCEL_ENV || '').trim().toLowerCase();
+  if (vercelEnv && vercelEnv !== 'production') {
+    return `VERCEL_ENV="${vercelEnv}" is not production.`;
+  }
+  if (process.env.VERCEL === '1' && vercelEnv !== 'production') {
+    return 'Running on Vercel without VERCEL_ENV=production.';
+  }
+  const isPostbuild = process.env.npm_lifecycle_event === 'postbuild';
+  if (isPostbuild && vercelEnv !== 'production') {
+    return 'Automatic postbuild submission runs only when VERCEL_ENV=production.';
+  }
+  return null;
+}
+
+const skipReason = shouldSkipIndexNow();
 const args = process.argv.slice(2);
-if (args.length > 0 && args[0].startsWith('http')) {
-  // Single URL mode
-  submitSingleUrl(args[0]);
+if (skipReason) {
+  console.log(`⏭️  Skipping IndexNow submission: ${skipReason}`);
+} else if (args.length > 0 && args[0].startsWith('http')) {
+  let targetHost;
+  try {
+    targetHost = new URL(args[0]).hostname.toLowerCase();
+  } catch {
+    targetHost = '';
+  }
+  if (targetHost !== HOST) {
+    console.log(`⏭️  Skipping IndexNow submission: refusing non-production host "${targetHost || 'invalid'}".`);
+  } else {
+    submitSingleUrl(args[0]);
+  }
 } else {
   // Batch mode
   submitBatch();

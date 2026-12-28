@@ -4,7 +4,7 @@
  * The offline fallback below is only used if the backend API cannot be reached
  * and automatically follows the exact IST start/end window.
  */
-import { API_BASE_URL } from './apiConfig';
+import { API_BASE_URL } from './apiConfig.js';
 
 export const CAMPAIGN_SITE_ID = 'gyanvaniai';
 export const CAMPAIGN_API_URL = `${API_BASE_URL}/api/public/campaigns/active?site=${CAMPAIGN_SITE_ID}`;

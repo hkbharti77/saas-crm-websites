@@ -25,12 +25,17 @@ const INVARIANT_ICONS = {
 
 export default function EngineeringPartnerships() {
   const handleTierAction = (tier) => {
-    trackPricingPlanClick(tier.title);
+    trackPricingPlanClick(tier.title, {
+      plan_name: tier.title,
+      service_type: tier.inquiryType || 'engineering_partnership',
+      source: 'engineering_partnerships',
+    });
     window.dispatchEvent(
       new CustomEvent('open-demo-modal', {
         detail: {
           prefill: tier.prefillMessage,
           inquiryType: tier.inquiryType,
+          source: 'engineering_partnerships',
         },
       })
     );

@@ -1,17 +1,46 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ExternalLink, AlertTriangle, ShieldAlert, Clock, Database, Check } from 'lucide-react';
+import { trackLiveDemoModalOpen, trackDemoLaunch } from '../utils/analytics';
 import './DemoModal.css';
 
-export default function DemoModal({ isOpen, onClose }) {
+export default function DemoModal({ isOpen, onClose, source = 'unknown' }) {
   const [agreed, setAgreed] = useState(false);
+  const wasOpenRef = useRef(false);
+  const contentRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      trackLiveDemoModalOpen(source);
+    } else if (!isOpen) {
+      wasOpenRef.current = false;
+    }
+  }, [isOpen, source]);
 
   useEffect(() => {
     if (isOpen) {
+      previousFocusRef.current = document.activeElement;
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      const raf =
+        typeof window.requestAnimationFrame === 'function'
+          ? window.requestAnimationFrame(() => closeBtnRef.current?.focus())
+          : null;
+      return () => {
+        document.body.style.overflow = '';
+        if (raf !== null && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(raf);
+        }
+        const prev = previousFocusRef.current;
+        previousFocusRef.current = null;
+        if (prev && prev.isConnected && typeof prev.focus === 'function') {
+          prev.focus({ preventScroll: true });
+        }
+      };
     }
+    document.body.style.overflow = '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -22,6 +51,24 @@ export default function DemoModal({ isOpen, onClose }) {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
+        return;
+      }
+      if (e.key === 'Tab' && contentRef.current) {
+        const focusables = [
+          ...contentRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          ),
+        ];
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !contentRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !contentRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -40,8 +87,8 @@ export default function DemoModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="demo-modal-heading"
     >
-      <div className="demo-modal-content">
-        <button type="button" className="demo-modal-close" onClick={onClose} aria-label="Close demo modal">
+      <div className="demo-modal-content" ref={contentRef}>
+        <button ref={closeBtnRef} type="button" className="demo-modal-close" onClick={onClose} aria-label="Close demo modal">
           <X size={20} />
         </button>
 
@@ -106,7 +153,7 @@ export default function DemoModal({ isOpen, onClose }) {
               onChange={(e) => setAgreed(e.target.checked)}
               id="chk-demo-consent"
             />
-            <span className="checkbox-custom" tabIndex={0} onKeyDown={(e) => e.key === ' ' && setAgreed(!agreed)}>
+            <span className="checkbox-custom" aria-hidden="true">
               {agreed && <Check size={14} color="#ffffff" />}
             </span>
             <span className="consent-text">
@@ -124,7 +171,10 @@ export default function DemoModal({ isOpen, onClose }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary demo-launch-btn"
-                onClick={onClose}
+                onClick={() => {
+                  trackDemoLaunch(source);
+                  onClose();
+                }}
                 id="btn-launch-live-demo"
               >
                 <span>Launch Live Demo</span>

@@ -4,6 +4,15 @@
    Minimum font-size: 0.75rem (12px), valid font-weights only
    ============================================================ */
 
+@media (max-width: 768px) {
+  body.has-cookie-banner-open .gv-wa-root,
+  body.has-cookie-banner-open .gv-tg-root,
+  body.has-cookie-banner-open .mobile-sticky-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .cookie-consent-banner {
   position: fixed;
   bottom: 1.25rem;

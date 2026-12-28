@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Calendar, Clock, Search, TrendingUp, Tag as TagIcon, Sparkles } from 'lucide-react';
 import { trackBookDemo } from '../utils/analytics';
+import { trackBlogFilter } from '../utils/blogAnalytics';
 import SeoHead from '../components/SeoHead';
 import { buildBlogIndexSchema } from '../utils/blogSeo';
 import { STATIC_BLOG_LIST } from '../data/staticBlogData';
@@ -217,8 +218,11 @@ export default function Blog() {
                   type="button"
                   className={`category-tab ${selectedCategory === cat ? 'active' : ''}`}
                   onClick={() => {
+                    if (cat === selectedCategory && !selectedTag) return;
+                    const count = blogs.filter((b) => cat === 'All' || b.category === cat).length;
                     setSelectedCategory(cat);
                     setSelectedTag('');
+                    trackBlogFilter('category', cat, count);
                   }}
                 >
                   {cat}
@@ -236,7 +240,11 @@ export default function Blog() {
                   <button
                     type="button"
                     className="tag-pill active-tag"
-                    onClick={() => setSelectedTag('')}
+                    onClick={() => {
+                      setSelectedTag('');
+                      const count = blogs.filter((b) => selectedCategory === 'All' || b.category === selectedCategory).length;
+                      trackBlogFilter('tag', 'all', count);
+                    }}
                   >
                     Clear: #{selectedTag} ✕
                   </button>
@@ -246,7 +254,16 @@ export default function Blog() {
                     key={tag}
                     type="button"
                     className={`tag-pill ${selectedTag === tag ? 'active' : ''}`}
-                    onClick={() => setSelectedTag(selectedTag === tag ? '' : tag)}
+                    onClick={() => {
+                      const nextTag = selectedTag === tag ? '' : tag;
+                      const count = blogs.filter(
+                        (b) =>
+                          (selectedCategory === 'All' || b.category === selectedCategory) &&
+                          (!nextTag || (b.tags && b.tags.includes(nextTag)))
+                      ).length;
+                      setSelectedTag(nextTag);
+                      trackBlogFilter('tag', nextTag || 'all', count);
+                    }}
                   >
                     #{tag}
                   </button>
@@ -301,6 +318,7 @@ export default function Blog() {
                 onClick={() => {
                   setSelectedCategory('All');
                   setSelectedTag('');
+                  trackBlogFilter('reset', 'all', blogs.length);
                 }}
               >
                 Reset Filters

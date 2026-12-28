@@ -1,198 +1,245 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { BACKEND_URL } from '../config/apiConfig';
+import { BACKEND_URL } from '../config/apiConfig.js';
+import { getConsentCapabilities } from '../utils/privacyConsent.js';
+import {
+  APPROVED_CANONICAL_ORIGIN,
+  redactPII,
+  sanitizeUrlPath,
+  sanitizePathOnly,
+  sanitizeGaPagePath,
+  sanitizeGaPageLocation,
+  sanitizeReferrer,
+  getSafeAttributionParams,
+  buildSanitizedPageContext,
+  recordSpaRoute,
+  resetSpaNavigationState,
+} from '../utils/urlPrivacy.js';
+import {
+  ROUTE_META_READY_EVENT,
+  DEFAULT_SITE_TITLE,
+  resolveRouteSeoMeta,
+} from '../utils/routeSeoMeta.js';
 
-const ALLOWED_QUERY_KEYS = new Set(['page', 'tab', 'sort', 'filter']);
-
-// PII & Sensitive Identifiers
-const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-const UUID_REGEX = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
-const HEX_TOKEN_REGEX = /\b[0-9a-fA-F]{24,64}\b/g;
-const PHONE_INTL_REGEX = /(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
-const PHONE_IN_REGEX = /(?:\+?91[-.\s]?)?[6-9]\d{9}\b/g;
-const CARD_NUM_REGEX = /\b(?:\d{4}[-\s]?){3}\d{1,4}\b|\b\d{13,19}\b/g;
-const BASE64_TOKEN_REGEX = /\b[A-Za-z0-9+/=]{28,}\b/g;
-
-// Sensitive keyword markers in path segments
-const SENSITIVE_PATH_KEYWORDS = /(?:password|secret|token|bearer|apikey|api_key|credential|auth|session|ssn|aadhaar|pan|license)/i;
-
-/**
- * Redacts personal data, telephone numbers, card numbers, tokens, and credentials from string payloads
- */
-export function redactPII(text) {
-  if (!text || typeof text !== 'string') return '';
-  return text
-    .replace(EMAIL_REGEX, '[redacted_email]')
-    .replace(UUID_REGEX, '[redacted_id]')
-    .replace(HEX_TOKEN_REGEX, '[redacted_token]')
-    .replace(BASE64_TOKEN_REGEX, '[redacted_token]')
-    .replace(CARD_NUM_REGEX, '[redacted_num]')
-    .replace(PHONE_INTL_REGEX, '[redacted_phone]')
-    .replace(PHONE_IN_REGEX, '[redacted_phone]');
-}
-
-/**
- * Validates individual query values against strict semantic schemas
- */
-function isSafeQueryValue(key, val) {
-  if (typeof val !== 'string' || !val) return false;
-  const trimmed = val.trim();
-  if (trimmed.length > 32) return false;
-
-  // Block any value containing sensitive marker keywords or symbols
-  if (SENSITIVE_PATH_KEYWORDS.test(trimmed)) return false;
-  if (/[:;@%<>{}[\]\\^`~|]/.test(trimmed)) return false;
-
-  switch (key) {
-    case 'page':
-      // Must be numeric page number (1 to 9999)
-      return /^\d{1,4}$/.test(trimmed);
-    case 'tab':
-    case 'sort':
-    case 'filter':
-      // Must be alphanumeric slug with hyphens or underscores
-      return /^[a-zA-Z0-9_-]{1,32}$/.test(trimmed);
-    default:
-      return false;
-  }
-}
+export {
+  redactPII,
+  sanitizeUrlPath,
+  sanitizePathOnly,
+  sanitizeGaPagePath,
+  sanitizeGaPageLocation,
+  sanitizeReferrer,
+  getSafeAttributionParams,
+  buildSanitizedPageContext,
+  recordSpaRoute,
+  resetSpaNavigationState,
+};
 
 /**
- * Enforces strict multi-tier data minimization:
- * 1. Sanitizes path segments (path-traversal elimination, dynamic ID redaction, PII regex)
- * 2. Transmits only explicitly allowlisted query keys with strict type validation
+ * Fires sanitized GA4 `page_view` and first-party beacon once per eligible navigation:
+ * - Explicitly sets sanitized `page_location`, `page_path`, and `page_referrer` on both
+ *   `gtag('set', ...)` (protecting automatic SDK events) and `gtag('event', 'page_view', ...)`.
+ * - Resolves route-specific SEO titles reliably (never emitting stale titles from prior routes
+ *   or `"Loading article..."` on async dynamic blog/category pages).
+ * - Deduplicates `?view=` tab switches on `/pricing` so `pricing_view_mode_change` never causes
+ *   duplicate `page_view` hits.
+ * - Cancels pending callbacks cleanly during rapid navigation and React StrictMode double-mounts.
  */
-export function sanitizeUrlPath(pathname, search) {
-  if (!pathname || typeof pathname !== 'string') pathname = '/';
+export function useGAPageViews() {
+  const location = useLocation();
+  const lastDispatchedPathRef = useRef(null);
+  const navSequenceRef = useRef(0);
+  const [consentVersion, setConsentVersion] = useState(0);
 
-  // Normalize path and eliminate path traversal attacks
-  const rawSegments = pathname
-    .replace(/\\/g, '/')
-    .replace(/\/+/g, '/')
-    .split('/')
-    .filter(Boolean);
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onConsentUpdate = () => {
+      const caps = getConsentCapabilities();
+      if (!caps.canTrackAnalytics) {
+        lastDispatchedPathRef.current = null;
+      }
+      setConsentVersion((v) => v + 1);
+    };
+    window.addEventListener('cookie-consent-updated', onConsentUpdate);
+    return () => window.removeEventListener('cookie-consent-updated', onConsentUpdate);
+  }, []);
 
-  const cleanSegments = rawSegments.map((segment) => {
-    // If the segment contains sensitive keywords or high-entropy tokens, redact it
-    if (SENSITIVE_PATH_KEYWORDS.test(segment)) {
-      return '[redacted_sensitive]';
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+
+    const pageCtx = buildSanitizedPageContext(
+      location.pathname,
+      location.search,
+      typeof document !== 'undefined' ? document.referrer : '',
+      APPROVED_CANONICAL_ORIGIN
+    );
+
+    // Record SPA history immediately (even if analytics consent is denied, so 404 source tracking stays accurate without storing PII)
+    recordSpaRoute(pageCtx.safePathname);
+
+    const caps = getConsentCapabilities();
+    if (!caps.canTrackAnalytics) {
+      lastDispatchedPathRef.current = null;
+      return undefined;
     }
-    return redactPII(segment);
-  });
 
-  const safePathname = '/' + cleanSegments.join('/');
-
-  if (!search) return safePathname;
-
-  try {
-    const params = new URLSearchParams(search);
-    const cleanParams = new URLSearchParams();
-
-    for (const [key, val] of params.entries()) {
-      const lowerKey = key.toLowerCase();
-      if (ALLOWED_QUERY_KEYS.has(lowerKey) && isSafeQueryValue(lowerKey, val)) {
-        cleanParams.set(lowerKey, redactPII(val.trim()));
+    // Always keep GA4 global page context sanitized so automatic SDK events never leak raw URLs
+    if (typeof window.gtag === 'function') {
+      try {
+        window.gtag('set', {
+          page_location: pageCtx.page_location,
+          page_path: pageCtx.page_path,
+          page_referrer: pageCtx.page_referrer || '',
+        });
+      } catch {
+        // Non-blocking
       }
     }
 
-    const queryStr = cleanParams.toString();
-    return queryStr ? `${safePathname}?${queryStr}` : safePathname;
-  } catch {
-    return safePathname;
-  }
-}
-
-export function useGAPageViews() {
-  const location = useLocation();
-  const lastDispatchedRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-
-    const safePath = sanitizeUrlPath(location.pathname, location.search);
-    const safeTitle = redactPII(document.title || 'Gyan VaniAi');
-
-    // Prevent duplicate events on React StrictMode double-mounts & identical route re-renders
-    if (lastDispatchedRef.current === safePath) return;
-    lastDispatchedRef.current = safePath;
-
-    // 1. Google Analytics 4 Dispatch
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: safePath,
-        page_title: safeTitle,
-      });
+    // Prevent duplicate page_view on StrictMode double-mounts or tab-only query updates (e.g. /pricing -> /pricing?view=saas)
+    if (lastDispatchedPathRef.current === pageCtx.safePathname) {
+      return undefined;
     }
 
-    // 2. First-Party Native Visitor Telemetry (Cookieless, DPDP 2023 & GDPR Compliant)
-    try {
-      const backendBase = BACKEND_URL || 'https://api-cms.gyanvaniai.info';
-      const consentData = localStorage.getItem('gyanvaniai_cookie_consent');
-      let consentStatus = false;
-      if (consentData) {
+    const activeNavId = ++navSequenceRef.current;
+    let cancelled = false;
+    let rafId = null;
+    let usedTimeout = false;
+
+    const dispatchPageView = (resolvedTitle) => {
+      if (cancelled || activeNavId !== navSequenceRef.current) return;
+      const latestCaps = getConsentCapabilities();
+      if (!latestCaps.canTrackAnalytics) {
+        lastDispatchedPathRef.current = null;
+        return;
+      }
+      if (lastDispatchedPathRef.current === pageCtx.safePathname) return;
+      lastDispatchedPathRef.current = pageCtx.safePathname;
+
+      const safeTitle = redactPII(resolvedTitle || DEFAULT_SITE_TITLE);
+
+      // 1. Google Analytics 4 Dispatch
+      if (typeof window.gtag === 'function') {
         try {
-          const parsed = JSON.parse(consentData);
-          consentStatus = Boolean(parsed.preferences?.analytics || parsed.status === 'all');
+          window.gtag('set', {
+            page_location: pageCtx.page_location,
+            page_path: pageCtx.page_path,
+            page_referrer: pageCtx.page_referrer || '',
+          });
+          const payload = {
+            page_path: pageCtx.page_path,
+            page_location: pageCtx.page_location,
+            page_title: safeTitle,
+          };
+          if (pageCtx.page_referrer) {
+            payload.page_referrer = pageCtx.page_referrer;
+          }
+          window.gtag('event', 'page_view', payload);
+        } catch {
+          // Non-blocking
+        }
+      }
+
+      // 2. First-Party Native Visitor Telemetry (sanitized path, referrer & validated UTMs)
+      try {
+        const backendBase = BACKEND_URL || 'https://api-cms.gyanvaniai.info';
+
+        let countryCode = null;
+        let countryName = null;
+        try {
+          const geoRaw = localStorage.getItem('gyanvaniai_visitor_geo');
+          if (geoRaw) {
+            const geo = JSON.parse(geoRaw);
+            countryCode = geo.country || geo.countryCode || null;
+            countryName = geo.countryName || null;
+          }
         } catch {
           // ignore
         }
-      }
 
-      let countryCode = null;
-      let countryName = null;
-      try {
-        const geoRaw = localStorage.getItem('gyanvaniai_visitor_geo');
-        if (geoRaw) {
-          const geo = JSON.parse(geoRaw);
-          countryCode = geo.country || geo.countryCode || null;
-          countryName = geo.countryName || null;
+        const safeUtm = getSafeAttributionParams(location.search);
+
+        const payload = JSON.stringify({
+          path: pageCtx.page_path,
+          title: safeTitle,
+          referrer: pageCtx.page_referrer || null,
+          hostname: window.location.hostname,
+          channel: 'crm',
+          consent: true,
+          countryCode,
+          countryName,
+          utmSource: safeUtm.utmSource,
+          utmMedium: safeUtm.utmMedium,
+          utmCampaign: safeUtm.utmCampaign,
+          event: 'pageview',
+          flag: 'consent_granted',
+        });
+
+        const hitEndpoint = `${backendBase}/api/public/analytics/hit`;
+        if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
+          navigator.sendBeacon(hitEndpoint, new Blob([payload], { type: 'application/json' }));
+        } else {
+          fetch(hitEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true,
+          }).catch(() => {});
         }
-        // Geo lookup runs lazily on interaction or consent to avoid cold-load 3rd-party requests/429s
       } catch {
-        // ignore
+        // Non-blocking
       }
+    };
 
-      let utmSource = null;
-      let utmMedium = null;
-      let utmCampaign = null;
-      try {
-        const sp = new URLSearchParams(location.search);
-        utmSource = sp.get('utm_source');
-        utmMedium = sp.get('utm_medium');
-        utmCampaign = sp.get('utm_campaign');
-      } catch {
-        // ignore
-      }
-
-      const payload = JSON.stringify({
-        path: safePath,
-        title: safeTitle,
-        referrer: document.referrer || null,
-        hostname: typeof window !== 'undefined' ? window.location.hostname : 'www.gyanvaniai.com',
-        channel: 'crm',
-        consent: consentStatus,
-        countryCode,
-        countryName,
-        utmSource,
-        utmMedium,
-        utmCampaign,
-        event: 'pageview',
-        flag: consentStatus ? 'consent_granted' : 'consent_essential',
-      });
-
-      const hitEndpoint = `${backendBase}/api/public/analytics/hit`;
-      if (typeof navigator !== 'undefined' && navigator.sendBeacon) {
-        navigator.sendBeacon(hitEndpoint, new Blob([payload], { type: 'application/json' }));
+    const scheduleDispatch = (title) => {
+      if (typeof window.requestAnimationFrame === 'function') {
+        rafId = window.requestAnimationFrame(() => dispatchPageView(title));
       } else {
-        fetch(hitEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: payload,
-          keepalive: true,
-        }).catch(() => {});
+        usedTimeout = true;
+        rafId = setTimeout(() => dispatchPageView(title), 0);
       }
-    } catch {
-      // Non-blocking
+    };
+
+    const routeMeta = resolveRouteSeoMeta(location.pathname);
+
+    if (!routeMeta.isDynamicPending) {
+      scheduleDispatch(routeMeta.title || (typeof document !== 'undefined' ? document.title : DEFAULT_SITE_TITLE));
+      return () => {
+        cancelled = true;
+        if (rafId !== null) {
+          if (!usedTimeout && typeof window.cancelAnimationFrame === 'function') {
+            window.cancelAnimationFrame(rafId);
+          } else {
+            clearTimeout(rafId);
+          }
+        }
+      };
     }
-  }, [location.pathname, location.search]);
+
+    // Dynamic async routes (/blog/:slug not in static fallbacks, /category/:slug):
+    // Wait until the route resolves real metadata (or confirms 404) before emitting page_view.
+    const handleMetaReady = (event) => {
+      if (cancelled || activeNavId !== navSequenceRef.current) return;
+      const detail = event?.detail;
+      if (!detail || !detail.pathname) return;
+      if (sanitizePathOnly(detail.pathname) !== pageCtx.safePathname) return;
+      if (detail.status === 'error') {
+        // Do not emit fake article or 404 page_view during temporary CMS/network outages
+        return;
+      }
+      scheduleDispatch(detail.title || DEFAULT_SITE_TITLE);
+    };
+
+    window.addEventListener(ROUTE_META_READY_EVENT, handleMetaReady);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(ROUTE_META_READY_EVENT, handleMetaReady);
+      if (rafId !== null) {
+        if (!usedTimeout && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(rafId);
+        } else {
+          clearTimeout(rafId);
+        }
+      }
+    };
+  }, [location.pathname, location.search, consentVersion]);
 }

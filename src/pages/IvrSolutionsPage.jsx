@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   PhoneCall,
   Headset,
@@ -101,7 +102,8 @@ export default function IvrSolutionsPage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('ivr_solutions_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'ivr_solutions_page' } }));
   };
 
   const faqs = [

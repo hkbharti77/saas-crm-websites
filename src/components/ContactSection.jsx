@@ -1,10 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, Check, XCircle, CheckCircle2, Lock, MapPin } from 'lucide-react';
+import { CheckCircle, Check, XCircle, CheckCircle2, Lock, MapPin, AlertCircle } from 'lucide-react';
 import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import { trackContactFormSubmit, trackEmailClick, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
-import { API_BASE_URL } from '../config/apiConfig';
+import { buildContactLeadPayload, submitContactLead } from '../services/contactService';
+import {
+  CONTACT_ERROR_MESSAGES,
+  classifyContactError,
+  isConfirmedContactSuccess,
+} from '../utils/contactErrors';
 import {
   CANONICAL_GOOGLE_MAPS_URL,
   CANONICAL_TELEGRAM_BOT_TAG,
@@ -44,6 +49,14 @@ export default function ContactSection({
   const [phone, setPhone] = useState();
   const [values, setValues] = useState({ name: '', email: '', company: '', message: '' });
   const [honeypot, setHoneypot] = useState('');
+  const [touched, setTouched] = useState({ name: false, email: false, company: false, phone: false, message: false });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+  const [serverFieldErrors, setServerFieldErrors] = useState({});
+  const [serviceType, setServiceType] = useState('');
+  const isSubmittingRef = useRef(false);
+  const hasSucceededRef = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -56,19 +69,24 @@ export default function ContactSection({
        };
        if(serviceNames[service]) {
           // eslint-disable-next-line react-hooks/set-state-in-effect
+          setServiceType(service);
           setValues(prev => ({...prev, message: `I am interested in your ${serviceNames[service]} services. Please provide more information.`}));
        }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const [touched, setTouched] = useState({ name: false, email: false, company: false, phone: false });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues(prev => ({ ...prev, [name]: value }));
+    if (serverFieldErrors[name]) {
+      setServerFieldErrors(prev => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (submitError) setSubmitError(null);
   };
 
   const handleBlur = (e) => {
@@ -77,15 +95,21 @@ export default function ContactSection({
   };
 
   const getErrors = () => {
-    const newErrors = {};
+    const newErrors = { ...serverFieldErrors };
     if (touched.name && (values.name.trim().length < 2 || values.name.length > 66)) {
       newErrors.name = 'Please enter your full name';
     }
     if (touched.email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 266)) {
       newErrors.email = 'Please enter a valid work email';
     }
+    if (touched.company && values.company.length > 120) {
+      newErrors.company = 'Company name must be 120 characters or fewer';
+    }
     if (touched.phone && phone && !isValidPhoneNumber(phone)) {
       newErrors.phone = 'Please enter a valid phone number';
+    }
+    if (touched.message && (values.message.trim().length < 5 || values.message.length > 1000)) {
+      newErrors.message = 'Please enter between 5 and 1000 characters';
     }
     return newErrors;
   };
@@ -98,63 +122,94 @@ export default function ContactSection({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    setTouched({ name: true, email: true, company: true, phone: true });
-    
-    if (!consentGiven) {
-      setConsentError(true);
+    if (isSubmittingRef.current || hasSucceededRef.current || isSuccess) {
       return;
     }
-    setConsentError(false);
+    
+    setTouched({ name: true, email: true, company: true, phone: true, message: true });
+    setSubmitError(null);
+    setServerFieldErrors({});
 
     const submitErrors = {};
     if (values.name.trim().length < 2 || values.name.length > 66) submitErrors.name = 'Please enter your full name';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || values.email.length > 266) submitErrors.email = 'Please enter a valid work email';
+    if (values.company.length > 120) submitErrors.company = 'Company name must be 120 characters or fewer';
     if (phone && !isValidPhoneNumber(phone)) submitErrors.phone = 'Please enter a valid phone number';
-    if (values.message.length > 1000) submitErrors.message = 'Message exceeds 1000 characters';
+    if (values.message.trim().length < 5 || values.message.length > 1000) submitErrors.message = 'Please enter between 5 and 1000 characters';
 
-    if (Object.keys(submitErrors).length > 0) {
+    if (!consentGiven) {
+      setConsentError(true);
+    } else {
+      setConsentError(false);
+    }
+
+    if (Object.keys(submitErrors).length > 0 || !consentGiven) {
+      setSubmitError({
+        kind: 'validation',
+        message: CONTACT_ERROR_MESSAGES.validation,
+        showDirectFallback: false,
+      });
       return;
     }
-    
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSubmitError(classifyContactError({ isOffline: true }));
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     try {
-      const cmsApiBase = API_BASE_URL;
-      const payload = {
-        name: values.name.trim(),
-        email: values.email.trim(),
+      const payload = buildContactLeadPayload({
+        name: values.name,
+        email: values.email,
         phone: phone || '',
-        company: values.company?.trim() || '',
+        company: values.company || '',
         subject: `Lead from ${values.company?.trim() || 'Website Contact Form'}`,
-        message: values.message.trim(),
+        message: values.message,
         channel: 'crm',
         source: 'website_contact_section',
         consent: consentGiven,
         consentVersion: 'DPDP-2023-v1',
-        ndaRequired: ndaRequired,
-        _hp_company: honeypot,
-      };
-
-      const response = await fetch(`${cmsApiBase}/api/public/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify(payload),
+        ndaRequired,
+        honeypot,
+        inquiryType: serviceType ? 'Service Inquiry' : 'demo_request',
       });
 
-      const data = await response.json();
-      if (response.ok) {
+      const response = await submitContactLead(payload);
+
+      const data = await response.json().catch(() => null);
+      if (isConfirmedContactSuccess(response, data)) {
+        hasSucceededRef.current = true;
         setIsSuccess(true);
-        trackContactFormSubmit();
+        setSubmitError(null);
+        setServerFieldErrors({});
+        trackContactFormSubmit({
+          form_name: 'contact_section',
+          source: 'website_contact_section',
+          inquiry_type: 'demo_request',
+          ...(serviceType ? { service_type: serviceType } : {}),
+        });
       } else {
-        alert(data.error || 'Oops! There was a problem submitting your demo request. Please try again.');
+        const classified = classifyContactError({ response, data });
+        if (classified.field === 'consent') {
+          setConsentError(true);
+        } else if (classified.field) {
+          const fieldLabels = {
+            name: 'Please enter your full name',
+            email: 'Please enter a valid work email',
+            phone: 'Please enter a valid phone number',
+            company: 'Company name must be 120 characters or fewer',
+            message: 'Please enter between 5 and 1000 characters',
+          };
+          setServerFieldErrors({ [classified.field]: fieldLabels[classified.field] || CONTACT_ERROR_MESSAGES.validation });
+        }
+        setSubmitError(classified);
       }
-    } catch (err) {
-      console.error('Contact section submission error:', err);
-      alert(err?.message ? `Network error: ${err.message}. Please refresh the page and verify backend is running on port 5000.` : 'Network error. Please refresh the page and try again.');
+    } catch {
+      setSubmitError(classifyContactError({ response: null }));
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -269,11 +324,13 @@ export default function ContactSection({
           {/* Right Column: Compact, Content-Driven Form Card */}
           <div className="contact-form-container premium-card">
             {isSuccess ? (
-              <div className="contact-success-box">
+              <div className="contact-success-box" role="status" aria-live="polite">
                 <CheckCircle size={56} color="var(--primary-color)" style={{ margin: '0 auto 1rem' }} />
-                <h3 className="h3" style={{ marginBottom: '0.5rem', fontSize: '1.35rem' }}>Demo Request Received!</h3>
+                <h3 className="h3" style={{ marginBottom: '0.5rem', fontSize: '1.35rem' }}>
+                  {CONTACT_ERROR_MESSAGES.success}
+                </h3>
                 <p className="text-muted" style={{ fontSize: '0.98rem', lineHeight: '1.55' }}>
-                  Thank you for reaching out. A senior solutions architect will review your workflow and get back to you within 24 hours.
+                  A senior solutions architect will review your workflow and get back to you within 24 hours.
                 </p>
               </div>
             ) : (
@@ -307,9 +364,11 @@ export default function ContactSection({
                     className={`form-input ${errors.name ? 'error' : ''}`}
                     placeholder="Jane Doe"
                     maxLength={66}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     required
                   />
-                  {errors.name && <span className="form-error-msg">{errors.name}</span>}
+                  {errors.name && <span id="contact-name-error" className="form-error-msg" role="alert">{errors.name}</span>}
                 </div>
 
                 {/* 2. Work Email */}
@@ -329,9 +388,11 @@ export default function ContactSection({
                     className={`form-input ${errors.email ? 'error' : ''}`}
                     placeholder="name@company.com"
                     maxLength={266}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     required
                   />
-                  {errors.email && <span className="form-error-msg">{errors.email}</span>}
+                  {errors.email && <span id="contact-email-error" className="form-error-msg" role="alert">{errors.email}</span>}
                 </div>
 
                 {/* 3. Company Name */}
@@ -346,10 +407,13 @@ export default function ContactSection({
                     value={values.company}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    className="form-input"
+                    className={`form-input ${errors.company ? 'error' : ''}`}
                     placeholder="Acme Corp"
-                    maxLength={100}
+                    maxLength={120}
+                    aria-invalid={Boolean(errors.company)}
+                    aria-describedby={errors.company ? 'contact-company-error' : undefined}
                   />
+                  {errors.company && <span id="contact-company-error" className="form-error-msg" role="alert">{errors.company}</span>}
                 </div>
 
                 {/* 4. Phone Number (Optional) with Integrated Country Selector */}
@@ -366,14 +430,27 @@ export default function ContactSection({
                       defaultCountry="IN"
                       flagComponent={PhoneFlag}
                       value={phone}
-                      onChange={(val) => { setPhone(val); setTouched(prev => ({...prev, phone: true})); }}
+                      onChange={(val) => {
+                        setPhone(val);
+                        setTouched(prev => ({ ...prev, phone: true }));
+                        if (serverFieldErrors.phone) {
+                          setServerFieldErrors(prev => {
+                            const next = { ...prev };
+                            delete next.phone;
+                            return next;
+                          });
+                        }
+                        if (submitError) setSubmitError(null);
+                      }}
                       onBlur={() => setTouched(prev => ({...prev, phone: true}))}
                       name="phone"
                       placeholder="Enter phone number"
                       className="form-input-phone"
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                     />
                   </div>
-                  {errors.phone && <span className="form-error-msg">{errors.phone}</span>}
+                  {errors.phone && <span id="contact-phone-error" className="form-error-msg" role="alert">{errors.phone}</span>}
                 </div>
 
                 {/* 5. What are you looking for? */}
@@ -388,16 +465,19 @@ export default function ContactSection({
                       value={values.message}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      className="form-textarea"
+                      className={`form-textarea ${errors.message ? 'error' : ''}`}
                       rows="3"
                       placeholder="Tell us about your team, CRM requirements, or automation goals..."
                       maxLength={1000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       required
                     ></textarea>
                     <span className="char-counter" style={{ color: values.message.length > 1000 ? '#ef4444' : 'var(--text-muted)' }}>
                       {values.message.length}/1000
                     </span>
                   </div>
+                  {errors.message && <span id="contact-message-error" className="form-error-msg" role="alert">{errors.message}</span>}
                 </div>
 
                 {/* NDA Optional Checkbox */}
@@ -422,7 +502,11 @@ export default function ContactSection({
                     <input
                       type="checkbox"
                       checked={consentGiven}
-                      onChange={(e) => { setConsentGiven(e.target.checked); if(e.target.checked) setConsentError(false); }}
+                      onChange={(e) => {
+                        setConsentGiven(e.target.checked);
+                        if (e.target.checked) setConsentError(false);
+                        if (submitError?.kind === 'validation') setSubmitError(null);
+                      }}
                       style={{ cursor: 'pointer', width: '16px', height: '16px', accentColor: 'var(--primary-color)' }}
                       required
                     />
@@ -430,7 +514,7 @@ export default function ContactSection({
                       I confirm I am 18 years of age or older, and agree to the <Link to="/terms" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}>Terms &amp; Conditions</Link> and <Link to="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}>Privacy Policy</Link>.
                     </span>
                   </label>
-                  {consentError && <span className="form-error-msg">Please confirm you are 18+ and accept the Terms &amp; Privacy Policy to proceed.</span>}
+                  {consentError && <span className="form-error-msg" role="alert">Please confirm you are 18+ and accept the Terms &amp; Privacy Policy to proceed.</span>}
                 </div>
 
                 {/* 6. CTA Button */}
@@ -442,6 +526,35 @@ export default function ContactSection({
                 >
                   {isSubmitting ? 'Booking Demo...' : 'Book a Demo →'}
                 </button>
+
+                {submitError && (
+                  <div className="contact-inline-error" role="alert" aria-live="assertive">
+                    <div className="contact-inline-error-row">
+                      <AlertCircle size={17} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                      <span>{submitError.message}</span>
+                    </div>
+                    {submitError.showDirectFallback && (
+                      <div className="contact-inline-error-fallbacks">
+                        <a
+                          href={buildWhatsAppUrl('Hi Gyan VaniAi, I tried submitting an enquiry on your website and would like to connect.')}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="contact-inline-error-link"
+                          onClick={() => trackWhatsAppClick('contact_section_error')}
+                        >
+                          Chat on WhatsApp
+                        </a>
+                        <a
+                          href="mailto:contact@gyanvaniai.com?subject=Website%20Enquiry"
+                          className="contact-inline-error-link"
+                          onClick={() => trackEmailClick('contact_section_error')}
+                        >
+                          Email contact@gyanvaniai.com
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* 7. Trust Microcopy */}
                 <p className="contact-trust-microcopy">

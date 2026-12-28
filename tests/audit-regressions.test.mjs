@@ -192,13 +192,16 @@ test('useScrollReveal integrates motion/react useScroll & useTransform with moti
   assert.equal(motionConfig.SCROLL_REVEAL_CONFIG.yOffset, 12);
   assert.equal(motionConfig.SCROLL_REVEAL_CONFIG.duration, motionConfig.MOTION_DURATION.fadeIn);
   assert.deepEqual(motionConfig.SCROLL_REVEAL_CONFIG.parallaxRange, [10, -10]);
-  assert.equal(motionConfig.SCROLL_REVEAL_CONFIG.enableParallax, true);
+  // Commit 7cf489d disabled default scroll parallax for Web Vitals/CLS while preserving opt-in hook support
+  assert.equal(motionConfig.SCROLL_REVEAL_CONFIG.enableParallax, false);
 
   assert.ok(hookSrc.includes("from 'motion/react'"), 'useScrollReveal must import from motion/react');
   assert.ok(hookSrc.includes('useScroll'), 'useScrollReveal must integrate useScroll');
   assert.ok(hookSrc.includes('useTransform'), 'useScrollReveal must integrate useTransform');
   assert.ok(hookSrc.includes('useInView'), 'useScrollReveal must integrate useInView for one-time reveal');
   assert.ok(hookSrc.includes('useReducedMotion'), 'useScrollReveal must respect prefers-reduced-motion');
+  assert.ok(hookSrc.includes('Boolean(enableParallax) && !prefersReducedMotion'), 'useScrollReveal must disable parallax when disabled or reduced motion is requested');
+  assert.ok(hookSrc.includes('prefersReducedMotion ? true : inView'), 'useScrollReveal must keep content visible immediately under reduced motion');
   assert.ok(hookSrc.includes('../lib/motion.config'), 'useScrollReveal must consume tokens from motion.config.js');
 
   assert.ok(revealSrc.includes('useScrollReveal'), 'ScrollReveal component must consume useScrollReveal');
@@ -469,16 +472,75 @@ test('Comparison config formats dual INR/USD/single currency dynamically and pre
   );
 });
 
-test('Live repository manifests, schemas, RSS, sitemap, and HTML pass all 8 2026 Technical GEO Health checks', async () => {
+test('Live repository manifests, schemas, dynamic RSS, sitemap, and HTML pass all 8 2026 Technical GEO Health checks', async () => {
   const { evaluateTechnicalGeoHealth } = await import('../src/utils/aiVisibilityAnalyzer.js');
+  const { default: rssHandler } = await import('../api/rss.js');
+  const { clearLastGoodFeedCache } = await import('../api/_cms.js');
 
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+  // Ensure no static RSS file shadows Vercel's /rss.xml -> /api/rss rewrite
+  assert.equal(fs.existsSync(path.join(ROOT, 'public/rss.xml')), false, 'public/rss.xml must not shadow /api/rss');
+  assert.equal(fs.existsSync(path.join(ROOT, 'dist/rss.xml')), false, 'dist/rss.xml must not be emitted into build output');
+  assert.equal(fs.existsSync(path.join(ROOT, 'tests/fixtures/rss-sample.xml')), true, 'Historical RSS fixture must be preserved in tests/fixtures/');
+
+  const vercelJson = JSON.parse(read('vercel.json'));
+  assert.ok(
+    vercelJson.rewrites.some((r) => r.source === '/rss.xml' && r.destination === '/api/rss'),
+    'vercel.json must rewrite /rss.xml to /api/rss'
+  );
+
+  // Execute api/rss.js with deterministic mocked CMS response
+  clearLastGoodFeedCache();
+  const originalFetch = globalThis.fetch;
+  let rssBody = '';
+  let rssStatus = 0;
+  const rssHeaders = {};
+  const mockRes = {
+    setHeader(k, v) { rssHeaders[k.toLowerCase()] = v; },
+    status(code) { rssStatus = code; return this; },
+    send(payload) { rssBody = String(payload || ''); return this; },
+    end() { return this; },
+  };
+  try {
+    globalThis.fetch = async () => ({
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          posts: [
+            {
+              slug: 'whatsapp-business-api-automation',
+              title: 'Meta WhatsApp Business API Automation & Coexistence',
+              excerpt: 'Deterministic RSS test fixture article.',
+              status: 'published',
+              publishedAt: '2026-11-22T00:00:00Z',
+            },
+            {
+              slug: 'draft-should-not-appear',
+              title: 'Draft Article',
+              status: 'draft',
+            },
+          ],
+        };
+      },
+    });
+    await rssHandler({ method: 'GET' }, mockRes);
+  } finally {
+    globalThis.fetch = originalFetch;
+    clearLastGoodFeedCache();
+  }
+
+  assert.equal(rssStatus, 200);
+  assert.match(rssHeaders['content-type'], /application\/rss\+xml/i);
+  assert.equal(rssBody.includes('draft-should-not-appear'), false);
+
   const report = evaluateTechnicalGeoHealth({
     robotsTxt: read('public/robots.txt'),
     llmsTxt: read('public/llms.txt'),
     llmsFullTxt: read('public/llms-full.txt'),
     llmSummaryRaw: read('public/api/llm-summary.json'),
-    rssXml: read('public/rss.xml'),
+    rssXml: rssBody,
     sitemapXml: read('public/sitemap.xml'),
     indexHtml: read('index.html'),
     schemasJs: read('src/utils/schemas.js'),
@@ -512,10 +574,19 @@ test('Browser SEO & SERP Readiness passes edge routing, depth-1 Header link equi
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const viteConfigSrc = read('vite.config.js');
   const prerenderSrc = read('scripts/prerender.js');
+  // Commit 7cf489d intentionally enabled cssCodeSplit for PageSpeed optimization
   assert.ok(
-    viteConfigSrc.includes('cssCodeSplit: false'),
-    'vite.config.js must disable cssCodeSplit so all prerendered routes load complete CSS immediately'
+    viteConfigSrc.includes('cssCodeSplit: true'),
+    'vite.config.js must enable cssCodeSplit for per-route CSS optimization'
   );
+  const distAssetsDir = path.join(ROOT, 'dist/assets');
+  if (fs.existsSync(distAssetsDir)) {
+    const cssBundles = fs.readdirSync(distAssetsDir).filter((f) => f.endsWith('.css'));
+    assert.ok(
+      cssBundles.length > 1,
+      'Production dist/assets should contain split CSS bundles when cssCodeSplit is enabled'
+    );
+  }
   assert.ok(
     prerenderSrc.includes('CRITICAL SSG ASSET ERROR'),
     'scripts/prerender.js must assert that Vite production CSS and JS bundles exist in <head>'

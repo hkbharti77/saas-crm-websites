@@ -327,6 +327,41 @@
   gap: 0.2rem;
 }
 
+.enterprise-inline-error {
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+[data-theme]:not([data-theme="light"]) .enterprise-inline-error,
+body.dark-theme .enterprise-inline-error {
+  color: #fca5a5;
+}
+
+.enterprise-inline-error-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.enterprise-inline-error-fallbacks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-left: 1.35rem;
+  font-size: 0.78rem;
+}
+
 /* Light Mode Overrides for Inputs */
 [data-theme="light"] .enterprise-input,
 [data-theme="light"] .enterprise-select,

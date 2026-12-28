@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   Scale,
   ShieldCheck,
@@ -106,7 +107,8 @@ export default function LegalPage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('legal_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'legal_page' } }));
   };
 
   const faqs = [

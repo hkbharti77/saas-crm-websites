@@ -1,9 +1,24 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useLocation, Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { trackPageNotFound } from '../utils/analytics';
+import { sanitizePathOnly } from '../utils/urlPrivacy';
 
-export default function NotFound() {
+export default function NotFound({ source = 'unknown_route' }) {
+  const location = useLocation();
+  const trackedPathRef = useRef(null);
+
+  useEffect(() => {
+    const safePath = sanitizePathOnly(location.pathname);
+    if (trackedPathRef.current === safePath) return;
+    trackedPathRef.current = safePath;
+    trackPageNotFound({
+      requested_path: location.pathname,
+      source,
+    });
+  }, [location.pathname, source]);
+
   return (
     <>
       <SeoHead
@@ -11,7 +26,7 @@ export default function NotFound() {
         description="The page you are looking for does not exist."
         noindex={true}
       />
-      
+
       <section className="section" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '70vh', textAlign: 'center' }}>
         <div className="container">
           <h1 className="h1" style={{ fontSize: '6rem', color: 'var(--primary-color)', marginBottom: '1rem' }}>404</h1>

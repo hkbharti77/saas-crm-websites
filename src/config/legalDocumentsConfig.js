@@ -1,4 +1,4 @@
-import { CANONICAL_ENTITY } from './entityIdentityConfig';
+import { CANONICAL_ENTITY } from './entityIdentityConfig.js';
 
 /**
  * Single source of truth for Gyan VaniAi's Legal & Trust Center (/privacy and /terms).
@@ -337,8 +337,9 @@ export const INTEGRATION_FLOW_TABS = [
         detail: 'Using the widget’s clear/reset control removes the active browser chat session and selected web-chat messages. Clearing local browser storage does not automatically delete separate CRM lead records, support tickets, or invoices held by the business; submit a DSR request below for full record erasure.',
       },
       {
-        name: 'Website Cookies & Global Privacy Control (GPC)',
-        detail: 'Essential site functionality operates without advertising cookies. Optional analytics (GA4) and UX diagnostics (Microsoft Clarity) remain blocked by default until affirmative consent is granted via our Cookie Preferences control, and Global Privacy Control (GPC) browser signals are honored.',
+        name: 'Website Cookies, Chat Widget & Global Privacy Control (GPC)',
+        detail:
+          'Production analytics (GA4, Vercel Web Analytics, Speed Insights, Cloudflare Web Analytics, first-party page telemetry), session replay (Microsoft Clarity), and the optional web chat widget run exclusively on www.gyanvaniai.com—never on localhost, preview (*.vercel.app), staging, or automated test environments. Optional analytics remain blocked by default until affirmative Analytics consent, Microsoft Clarity remains blocked until explicit Session Replay consent, and the third-party web chat widget loads only after Functional consent (or explicit user activation). WhatsApp, Telegram, and contact forms always remain available when tracking is declined. When Global Privacy Control (navigator.globalPrivacyControl === true, distinct from legacy Do Not Track) is active, optional tracking defaults to denied and previously stored consent cannot silently override GPC unless explicitly re-confirmed in Cookie Preferences.',
       },
     ],
     complianceNoteTitle: 'Tenant Widget Configuration',
@@ -349,32 +350,32 @@ export const INTEGRATION_FLOW_TABS = [
 
 export const TELEMETRY_PROVIDERS = [
   {
-    provider: 'Vercel Web Analytics',
-    dataFlow: 'Aggregate page paths, OS, and browser family with query parameters stripped.',
+    provider: 'Vercel Web Analytics & Speed Insights',
+    dataFlow: 'Aggregate page paths (with query/PII sanitization), OS, browser family, and Web Vitals on www.gyanvaniai.com only.',
     storage: 'Cookieless; 24h rotating request-derived hash. Zero persistent client storage.',
-    basis: 'Legitimate Interest (Operational reliability)',
-    revocation: 'Honors browser privacy signals & opt-out controls.',
+    basis: 'Explicit Analytics Consent (DPDP §6 / GDPR Art. 6(1)(a))',
+    revocation: 'Unmounts immediately upon Analytics revocation or active GPC signal; honors environment & consent gates.',
   },
   {
     provider: 'Cloudflare Web Analytics',
-    dataFlow: 'Aggregate Core Web Vitals (LCP, INP, CLS) and HTTP response latency.',
-    storage: 'Cookieless beacon reading browser Performance APIs. No cross-site identifiers.',
-    basis: 'Legitimate Interest (Service availability)',
-    revocation: 'Non-profiling telemetry; honors Global Privacy Control (GPC).',
+    dataFlow: 'Aggregate Core Web Vitals (LCP, INP, CLS) and HTTP response latency on www.gyanvaniai.com only.',
+    storage: 'Cookieless beacon reading browser Performance APIs (SPA auto-tracking disabled). No cross-site identifiers.',
+    basis: 'Explicit Analytics Consent (DPDP §6 / GDPR Art. 6(1)(a))',
+    revocation: 'Blocked prior to Analytics consent and when GPC is active; no subsequent SPA hits on revocation.',
   },
   {
     provider: 'Google Analytics 4 (GA4)',
-    dataFlow: 'Page navigation metrics. Cookieless pings in default denied state; full session analytics only after opt-in.',
-    storage: 'Default: Cookieless. Consented: _ga cookies (up to 14 months).',
-    basis: 'Google Consent Mode v2 (Default Denied → Affirmative Opt-In)',
-    revocation: 'Toggle off anytime in Cookie Preferences to restore denied state.',
+    dataFlow: 'Sanitized page navigation and product events on www.gyanvaniai.com only; gtag.js remains unloaded while denied.',
+    storage: 'Default/Denied: Unloaded (no cookies). Consented: _ga cookies (up to 14 months).',
+    basis: 'Google Consent Mode v2 (Default Denied → Affirmative Analytics Opt-In)',
+    revocation: 'Toggle off anytime in Cookie Preferences to restore denied state and activate the GA4 SDK disable switch.',
   },
   {
     provider: 'Microsoft Clarity',
-    dataFlow: 'Scroll depth, click heatmaps, and UX trajectories with automatic masking of sensitive form inputs.',
+    dataFlow: 'Scroll depth, click heatmaps, and UX trajectories on www.gyanvaniai.com only with automatic masking of sensitive form inputs.',
     storage: 'Consented only: _clck (1 year), _clsk (24 hours).',
-    basis: 'Explicit Consent (DPDP §6 / GDPR Art. 6(1)(a))',
-    revocation: 'Gated behind Session Replay opt-in; revocation calls clarity("consent", false).',
+    basis: 'Explicit Session Replay Consent (DPDP §6 / GDPR Art. 6(1)(a))',
+    revocation: 'Gated behind Session Replay opt-in and GPC; revocation calls clarity("consentv2", denied) and clarity("consent", false).',
   },
 ];
 

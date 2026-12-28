@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, X, ChevronDown, ShieldCheck, CreditCard, RefreshCcw, Gauge, ShieldAlert } from 'lucide-react';
-import { trackPricingPlanClick, trackPricingView } from '../utils/analytics';
+import { trackBookDemo, trackPricingPlanClick, trackPricingView } from '../utils/analytics';
+import {
+  SAAS_TRIAL_INQUIRY_TYPE,
+  ENTERPRISE_INQUIRY_TYPE,
+  buildPlanModalDetail,
+} from '../config/contactInquiryConfig';
 import {
   PRICING_CONFIG,
   formatDualCurrencyPrice,
@@ -17,7 +22,7 @@ const TRUST_STRIP_ITEMS = [
   { icon: Gauge, label: 'Usage-based transparency' },
 ];
 
-export default function Pricing({ onSelectPlan }) {
+export default function Pricing({ onSelectPlan, trackViewOnIntersect = true }) {
   const sectionRef = useRef(null);
   const hasFiredView = useRef(false);
   const [billing, setBilling] = useState('monthly');
@@ -25,31 +30,56 @@ export default function Pricing({ onSelectPlan }) {
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
+    if (!trackViewOnIntersect) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !hasFiredView.current) {
           hasFiredView.current = true;
-          trackPricingView();
+          trackPricingView({ source: 'pricing_section' });
         }
       },
       { threshold: 0.2 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [trackViewOnIntersect]);
 
   function handleCta(plan) {
-    trackPricingPlanClick(plan.name);
-    if (plan.isContactUs) {
-      window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill: `I'm interested in the Enterprise plan.` } }));
-    } else {
+    trackPricingPlanClick(plan.name, {
+      plan_name: plan.name,
+      billing_cycle: billing,
+      source: 'pricing_section',
+    });
+    const source = plan.isContactUs
+      ? 'pricing_section_enterprise'
+      : `pricing_section_${plan.name.toLowerCase()}`;
+    if (!plan.isContactUs) {
       onSelectPlan && onSelectPlan(plan.name);
-      window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill: `I'm interested in the ${plan.name} plan.` } }));
     }
+    window.dispatchEvent(
+      new CustomEvent('open-demo-modal', {
+        detail: buildPlanModalDetail(plan, { billingCycle: billing, source }),
+      })
+    );
   }
 
   function handleAddonCta(addon) {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill: `I'm interested in the ${addon.name}.` } }));
+    trackPricingPlanClick(addon.name, {
+      plan_name: addon.name,
+      billing_cycle: 'monthly',
+      source: 'pricing_addon',
+    });
+    window.dispatchEvent(
+      new CustomEvent('open-demo-modal', {
+        detail: {
+          inquiryType: SAAS_TRIAL_INQUIRY_TYPE,
+          planName: addon.name,
+          billingCycle: 'monthly',
+          prefill: `I'm interested in the ${addon.name}.`,
+          source: 'pricing_addon',
+        },
+      })
+    );
   }
 
   return (
@@ -288,13 +318,25 @@ export default function Pricing({ onSelectPlan }) {
             <div className="pricing-cta-actions">
               <button
                 className="pricing-cta-btn pricing-cta-btn--primary"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))}
+                onClick={() => {
+                  trackBookDemo('pricing_trial_cta');
+                  window.dispatchEvent(
+                    new CustomEvent('open-demo-modal', {
+                      detail: {
+                        inquiryType: SAAS_TRIAL_INQUIRY_TYPE,
+                        billingCycle: billing,
+                        prefill: "I'd like to start a 7-day free trial of Gyan VaniAi.",
+                        source: 'pricing_trial_cta',
+                      },
+                    })
+                  );
+                }}
               >
                 Start Free Trial
               </button>
               <button
                 className="pricing-cta-btn pricing-cta-btn--ghost"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-live-demo'))}
+                onClick={() => window.dispatchEvent(new CustomEvent('open-live-demo', { detail: { source: 'pricing_cta_band' } }))}
               >
                 Launch Live Demo
               </button>
@@ -339,7 +381,17 @@ export default function Pricing({ onSelectPlan }) {
 
           <button
             className="pricing-faq-link"
-            onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))}
+            onClick={() => {
+              trackBookDemo('pricing_faq_sales');
+              window.dispatchEvent(
+                new CustomEvent('open-demo-modal', {
+                  detail: {
+                    inquiryType: ENTERPRISE_INQUIRY_TYPE,
+                    source: 'pricing_faq_sales',
+                  },
+                })
+              );
+            }}
           >
             Talk to sales about a custom setup
           </button>

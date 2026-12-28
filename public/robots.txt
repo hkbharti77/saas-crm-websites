@@ -151,6 +151,7 @@ Disallow: /seo/ai-visibility
 
 # Canonical XML Sitemap, RSS Feed & LLM Context Discovery
 Sitemap: https://www.gyanvaniai.com/sitemap.xml
+Sitemap: https://www.gyanvaniai.com/blog-sitemap.xml
 # RSS Syndication Feed: https://www.gyanvaniai.com/rss.xml
 # LLMs Context Manifest: https://www.gyanvaniai.com/llms.txt
 # Full LLMs Technical Documentation: https://www.gyanvaniai.com/llms-full.txt

@@ -10,6 +10,9 @@ import {
   evaluateBrowserSeoReadiness,
   PRIORITY_SERP_ROUTES,
 } from './src/utils/aiVisibilityAnalyzer.js';
+import { filterAndDeduplicatePosts } from './api/_cms.js';
+import { buildRssXml } from './api/rss.js';
+import { STATIC_BLOG_LIST } from './src/data/staticBlogData.js';
 
 dotenv.config();
 if (fs.existsSync(path.resolve(process.cwd(), '.env.local'))) {
@@ -59,12 +62,29 @@ async function createServer() {
   app.get('/api/ai-visibility/health', (_req: Request, res: Response) => {
     try {
       const sitemapXml = safeReadFile('public/sitemap.xml');
+      const hasStaticRssShadow =
+        fs.existsSync(path.resolve(ROOT_DIR, 'public/rss.xml')) ||
+        fs.existsSync(path.resolve(ROOT_DIR, 'dist/rss.xml'));
+      const vercelJsonRaw = safeReadFile('vercel.json');
+      let hasDynamicRssRewrite = false;
+      try {
+        const parsedVercel = JSON.parse(vercelJsonRaw);
+        hasDynamicRssRewrite =
+          Array.isArray(parsedVercel.rewrites) &&
+          parsedVercel.rewrites.some((r: { source?: string; destination?: string }) => r.source === '/rss.xml' && r.destination === '/api/rss');
+      } catch {
+        hasDynamicRssRewrite = false;
+      }
+      const dynamicRssXml =
+        hasDynamicRssRewrite && !hasStaticRssShadow
+          ? buildRssXml(filterAndDeduplicatePosts(STATIC_BLOG_LIST))
+          : '';
       const report = evaluateTechnicalGeoHealth({
         robotsTxt: safeReadFile('public/robots.txt'),
         llmsTxt: safeReadFile('public/llms.txt'),
         llmsFullTxt: safeReadFile('public/llms-full.txt'),
         llmSummaryRaw: safeReadFile('public/api/llm-summary.json'),
-        rssXml: safeReadFile('public/rss.xml'),
+        rssXml: dynamicRssXml,
         sitemapXml,
         indexHtml: safeReadFile('index.html'),
         schemasJs: safeReadFile('src/utils/schemas.js'),

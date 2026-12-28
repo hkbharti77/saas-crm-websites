@@ -1,5 +1,5 @@
-import { PRICING_CONFIG } from '../config/pricingConfig';
-import { ENGINEERING_PARTNERSHIP_TIERS } from '../config/engineeringPartnershipsConfig';
+import { PRICING_CONFIG } from '../config/pricingConfig.js';
+import { ENGINEERING_PARTNERSHIP_TIERS } from '../config/engineeringPartnershipsConfig.js';
 
 const BASE = 'https://www.gyanvaniai.com';
 const ORG_ID = `${BASE}/#organization`;

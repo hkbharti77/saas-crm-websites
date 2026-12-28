@@ -1,431 +1,698 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Google tag (gtag.js) with Google Consent Mode v2 (GDPR & DPDP 2023 Compliant) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
 
-      // 1. Initial default state: DENIED (Privacy-by-default before user interaction)
-      gtag('consent', 'default', {
-        'analytics_storage': 'denied',
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied',
-        'wait_for_update': 500
-      });
+<head>
+  <!-- Google tag (gtag.js) + Environment, GPC & Consent Mode v2 Bootstrap -->
+  <script>
+    (function () {
+      var GA_ID = 'G-RN6FQWDQ6M';
+      var CF_TOKEN = 'e68d0475ffde4e0ba1f1c7e1250d9e69';
+      var CLARITY_ID = 'xfxahvnxk7';
+      var CONSENT_KEY = 'gyanvaniai_cookie_consent';
+      var ESSENTIAL_PREFS = {
+        necessary: true,
+        functional: false,
+        analytics: false,
+        sessionReplay: false,
+        marketing: false
+      };
 
-      gtag('js', new Date());
-      gtag('config', 'G-RN6FQWDQ6M', {
-        send_page_view: false // Managed by useGAPageViews in React Router
-      });
+      // Fail closed by default until approved production host + affirmative consent are confirmed
+      window['ga-disable-' + GA_ID] = true;
 
-      // Defer loading gtag.js off the critical rendering path while preserving dataLayer queue
-      (function () {
-        var loaded = false;
-        function loadGtag() {
-          if (loaded) return;
-          loaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RN6FQWDQ6M';
-          document.head.appendChild(s);
+      function isApprovedProdHost() {
+        if (!window.location) return false;
+        var p = typeof window.location.protocol === 'string' ? window.location.protocol.trim().toLowerCase() : '';
+        if (p && p !== 'https:') return false;
+        var h = typeof window.location.hostname === 'string' ? window.location.hostname.trim().toLowerCase() : '';
+        return h === 'www.gyanvaniai.com';
+      }
+
+      function isAutomatedTest() {
+        if (typeof navigator !== 'undefined' && navigator.webdriver === true) return true;
+        if (window.Cypress || window.__nightmare || window.__playwright__binding__ || window.__pwInitScripts) return true;
+        if (typeof navigator !== 'undefined' && /\bjsdom\b/i.test(navigator.userAgent || '')) return true;
+        return false;
+      }
+
+      function isSensitivePrivacyRoute() {
+        if (!window.location || typeof window.location.pathname !== 'string') return false;
+        var p = window.location.pathname.split('?')[0].split('#')[0].trim().toLowerCase().replace(/\/+$/, '');
+        return p === '/unsubscribe' || p.indexOf('/unsubscribe/') === 0;
+      }
+
+      function isEligibleProd() {
+        return isApprovedProdHost() && !isAutomatedTest() && !isSensitivePrivacyRoute();
+      }
+
+      function isGpcActive() {
+        return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true;
+      }
+
+      var APPROVED_ORIGIN = 'https://www.gyanvaniai.com';
+      var GA_ATTRIBUTION_KEYS = {
+        utm_source: true,
+        utm_medium: true,
+        utm_campaign: true,
+        utm_content: true,
+        utm_term: true
+      };
+      var GA_STRICT_KEYS = { page: true, tab: true, sort: true, filter: true };
+      var GA_PRICING_VIEWS = { saas: 'saas', plans: 'saas', platform: 'saas', partnerships: 'partnerships' };
+      var SENSITIVE_KW_RE = /(?:password|passwd|secret|token|bearer|apikey|api_key|credential|auth|authorization|session|ssn|aadhaar|pan|license|otp)/i;
+      var SENSITIVE_VAL_KW_RE = /(?:password|passwd|secret|token|bearer|apikey|api_key|credential|auth|authorization|session|customer_id|session_id|ssn|aadhaar|pan|license|otp|unsubscribe)/i;
+      var FORBIDDEN_VAL_RE = /[:;@%<>{}[\]\\^`~|/?=&#"']/;
+      var SAFE_UTM_RE = /^[a-zA-Z0-9._+\- ]{1,64}$/;
+      var SAFE_SLUG_RE = /^[a-zA-Z0-9_-]{1,32}$/;
+
+      function decodeOnceSafe(v) {
+        if (typeof v !== 'string') return null;
+        try {
+          var d = decodeURIComponent(v);
+          return d.indexOf('%') !== -1 ? null : d;
+        } catch (e) {
+          return null;
         }
-        var h = window.location.hostname;
-        if (!h || h === 'localhost' || h === '127.0.0.1') return;
-        function scheduleGtag() {
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGtag, { timeout: 3500 });
+      }
+
+      function redactPIIInline(text) {
+        if (!text || typeof text !== 'string') return '';
+        return text
+          .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[redacted_email]')
+          .replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]+)?\b/g, '[redacted_token]')
+          .replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g, '[redacted_id]')
+          .replace(/\b[0-9a-fA-F]{24,64}\b/g, '[redacted_token]')
+          .replace(/\b[A-Za-z0-9+/=]{28,}\b/g, '[redacted_token]')
+          .replace(/\b(?:\d{4}[-\s]?){3}\d{1,4}\b|\b\d{13,19}\b/g, '[redacted_num]')
+          .replace(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g, '[redacted_phone]')
+          .replace(/(?:\+?91[-.\s]?)?[6-9]\d{9}\b/g, '[redacted_phone]');
+      }
+
+      function isHighEntropyInline(str) {
+        return typeof str === 'string' && str.length >= 20 && !/[\s_-]/.test(str) && /[A-Z]/.test(str) && /[a-z]/.test(str) && /\d/.test(str);
+      }
+
+      function isSensitiveValueInline(v) {
+        if (typeof v !== 'string') return true;
+        if (/[\u0000-\u001F\u007F]/.test(v)) return true;
+        if (SENSITIVE_VAL_KW_RE.test(v)) return true;
+        if (/(?:https?|javascript|data|mailto|tel):/i.test(v)) return true;
+        if (/\d{7,}/.test(v)) return true;
+        if (isHighEntropyInline(v)) return true;
+        return redactPIIInline(v) !== v;
+      }
+
+      function sanitizePathInline(pathname) {
+        if (!pathname || typeof pathname !== 'string') return '/';
+        var clean = pathname.split('?')[0].split('#')[0].replace(/\\/g, '/').replace(/\/+/g, '/');
+        var raw = clean.split('/');
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          var seg = raw[i];
+          if (!seg || seg === '.' || seg === '..') continue;
+          var dec = decodeOnceSafe(seg);
+          var val = dec !== null ? dec : seg;
+          if (SENSITIVE_KW_RE.test(val) || isHighEntropyInline(val) || val.length > 96) {
+            out.push('[redacted_sensitive]');
           } else {
-            setTimeout(loadGtag, 2500);
+            out.push(redactPIIInline(val).slice(0, 80));
           }
         }
+        return '/' + out.join('/');
+      }
+
+      function sanitizeUrlPartInline(pathname, search, includeUtm) {
+        var safePath = sanitizePathInline(pathname);
+        if (!search || typeof search !== 'string') return safePath;
+        var qStr = search.split('#')[0].replace(/^\?/, '');
+        if (!qStr) return safePath;
+        var pairs = qStr.split('&');
+        var out = [];
+        for (var i = 0; i < pairs.length; i++) {
+          if (!pairs[i]) continue;
+          var eq = pairs[i].indexOf('=');
+          var rawKey = eq === -1 ? pairs[i] : pairs[i].slice(0, eq);
+          var rawVal = eq === -1 ? '' : pairs[i].slice(eq + 1);
+          var decKey = decodeOnceSafe(rawKey.replace(/\+/g, ' '));
+          if (!decKey) continue;
+          var key = decKey.toLowerCase();
+          var decVal = decodeOnceSafe(rawVal.replace(/\+/g, ' '));
+          if (!decVal) continue;
+          var trimmed = decVal.trim().replace(/\s+/g, ' ');
+          if (!trimmed || FORBIDDEN_VAL_RE.test(trimmed) || isSensitiveValueInline(trimmed)) continue;
+
+          if (key === 'view' && safePath === '/pricing') {
+            var mappedView = GA_PRICING_VIEWS[trimmed.toLowerCase()];
+            if (mappedView) out.push('view=' + encodeURIComponent(mappedView));
+          } else if (GA_STRICT_KEYS[key] && trimmed.length <= 32) {
+            var ok = key === 'page' ? /^\d{1,4}$/.test(trimmed) : SAFE_SLUG_RE.test(trimmed);
+            if (ok) out.push(encodeURIComponent(key) + '=' + encodeURIComponent(trimmed));
+          } else if (includeUtm && GA_ATTRIBUTION_KEYS[key] && trimmed.length <= 64 && SAFE_UTM_RE.test(trimmed)) {
+            out.push(encodeURIComponent(key) + '=' + encodeURIComponent(trimmed));
+          }
+        }
+        return out.length ? safePath + '?' + out.join('&') : safePath;
+      }
+
+      function sanitizeReferrerInline(rawRef) {
+        if (!rawRef || typeof rawRef !== 'string') return '';
+        try {
+          var u = new URL(rawRef);
+          if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+          if (u.username || u.password) return '';
+          var host = u.hostname.toLowerCase();
+          if (host === 'www.gyanvaniai.com') {
+            return APPROVED_ORIGIN + sanitizeUrlPartInline(u.pathname, u.search, false);
+          }
+          if (!/^[a-z0-9.-]+$/i.test(host)) return '';
+          return u.protocol + '//' + host + (u.port ? ':' + u.port : '') + '/';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function resolveEffectivePrefs(rawPrefs, gpcOverride) {
+        if (!rawPrefs || typeof rawPrefs !== 'object') {
+          return {
+            necessary: true,
+            functional: false,
+            analytics: false,
+            sessionReplay: false,
+            marketing: false
+          };
+        }
+        if (isGpcActive() && gpcOverride !== true) {
+          return {
+            necessary: true,
+            functional: false,
+            analytics: false,
+            sessionReplay: false,
+            marketing: false
+          };
+        }
+        return {
+          necessary: true,
+          functional: Boolean(rawPrefs.functional),
+          analytics: Boolean(rawPrefs.analytics),
+          sessionReplay: Boolean(rawPrefs.sessionReplay),
+          marketing: Boolean(rawPrefs.marketing)
+        };
+      }
+
+      var gtagLoaded = false;
+      var cfLoaded = false;
+      var cfScheduled = false;
+      var chatWidgetLoaded = false;
+      var chatWidgetRevoked = false;
+
+      function loadGtag() {
+        if (!isEligibleProd() || gtagLoaded) return;
+        gtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+      }
+
+      function injectCloudflare() {
+        if (!isEligibleProd() || cfLoaded) return;
+        // Re-verify consent + GPC right before async injection
+        try {
+          var savedRaw = localStorage.getItem(CONSENT_KEY);
+          var parsed = savedRaw ? JSON.parse(savedRaw) : null;
+          var prefs = resolveEffectivePrefs(parsed && parsed.preferences, Boolean(parsed && parsed.gpcOverride));
+          if (!prefs.analytics) {
+            cfScheduled = false;
+            return;
+          }
+        } catch (e) {
+          cfScheduled = false;
+          return;
+        }
+        cfLoaded = true;
+        var cf = document.createElement('script');
+        cf.defer = true;
+        cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN, spa: false }));
+        document.head.appendChild(cf);
+      }
+
+      function loadCloudflare() {
+        if (!isEligibleProd() || cfLoaded || cfScheduled) return;
+        cfScheduled = true;
         if (document.readyState === 'complete') {
-          scheduleGtag();
+          setTimeout(injectCloudflare, 1500);
         } else {
-          window.addEventListener('load', scheduleGtag, { once: true });
+          window.addEventListener('load', function () { setTimeout(injectCloudflare, 1500); }, { once: true });
         }
-        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
-          window.addEventListener(evt, loadGtag, { once: true, passive: true });
-        });
-      })();
-    </script>
+      }
 
-    <!-- Cloudflare Web Analytics (Cookieless aggregate browser performance telemetry) -->
-    <script>
-      (function() {
-        var h = window.location.hostname;
-        if (h && h !== 'localhost' && h !== '127.0.0.1') {
-          function loadCf() {
-            var cf = document.createElement('script');
-            cf.defer = true;
-            cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-            cf.setAttribute('data-cf-beacon', '{"token": "e68d0475ffde4e0ba1f1c7e1250d9e69"}');
-            document.head.appendChild(cf);
-          }
-          if (document.readyState === 'complete') {
-            setTimeout(loadCf, 1500);
-          } else {
-            window.addEventListener('load', function() { setTimeout(loadCf, 1500); }, { once: true });
-          }
-        }
-      })();
-    </script>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <meta name="renderer" content="webkit" />
-    <meta name="force-rendering" content="webkit" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-
-    <!-- Microsoft Edge & Windows Start Tiles -->
-    <meta name="msapplication-TileColor" content="#0F766E" />
-    <meta name="msapplication-TileImage" content="/android-chrome-192x192.png" />
-    <meta name="msapplication-tap-highlight" content="no" />
-
-    <!-- Apple Safari & Mobile Web -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Gyan VaniAi" />
-
-    <!-- Chinese Mobile Browsers (QQ / WeChat / UC Browser) -->
-    <meta name="x5-fullscreen" content="true" />
-    <meta name="x5-page-mode" content="app" />
-    <meta name="browsermode" content="application" />
-    <meta name="layoutmode" content="standard" />
-
-    <!-- Universal Mobile Web App & Handheld Browser Support (Samsung Internet, Opera, Vivaldi, Brave, Arc) -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="HandheldFriendly" content="True" />
-    <meta name="MobileOptimized" content="320" />
-    <meta name="format-detection" content="telephone=no, address=no, email=no" />
-
-    <!-- Universal Browser Icon & Favicon Declarations -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#0F766E" />
-    <meta name="description" content="Autonomous AI CRM platform with official Meta WhatsApp Coexistence, sub-300ms RAG, and Voice AI calling. SaaS plans from ₹1,999 / $19 & custom sprints." data-rh="true" />
-    <meta name="keywords" content="Gyan Vani, Gyanvani, Gyan Vani AI, Gyanvani AI, GyanVani, AI Agency, Enterprise AI, WhatsApp Automation, CRM Development, Full-Stack Development, RAG Pipelines, AI Chatbots, Voice AI Bots, WhatsApp Coexistence, Website Development with WhatsApp Booking Bihar, WhatsApp Appointment Booking Patna, Website Developer Bihar, Mobile App Development Bihar, Software Development Company in Bihar" />
-    <meta name="author" content="Gyan VaniAi" />
-    <link rel="canonical" href="https://www.gyanvaniai.com/" data-rh="true" />
-    <meta name="robots" content="index, follow" data-rh="true" />
-    <meta name="coverage" content="Worldwide" />
-    <meta name="distribution" content="Global" />
-    <meta name="rating" content="General" />
-    <meta name="target-markets" content="USA, Canada, United Kingdom, Germany, France, Italy, Spain, Netherlands, Switzerland, Sweden, Poland, UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, Egypt, South Africa, Nigeria, Kenya, Morocco, Ghana, India, China, Japan, South Korea, Singapore, Malaysia, Indonesia, Vietnam, Philippines, Australia, Brazil, Mexico, Russia, Worldwide" />
-    <meta name="indexnow-key" content="e58f9214b74a49c693a19b88c42ef84a" />
-    <link rel="alternate" type="application/rss+xml" title="Gyan VaniAi RSS Feed" href="https://www.gyanvaniai.com/rss.xml" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.gyanvaniai.com/sitemap.xml" />
-
-    <!-- Geographic & Spatial GEO Targeting (Standardized Operational HQ) -->
-    <meta name="geo.region" content="IN-UP" />
-    <meta name="geo.placename" content="Noida, Delhi NCR, India" />
-
-    <!-- Generative Engine Optimization (GEO) & Machine Discoverability (LLMs) -->
-    <link rel="author" href="https://www.gyanvaniai.com/llms.txt" />
-    <link rel="alternate" type="text/plain" href="https://www.gyanvaniai.com/llms.txt" title="LLM Context Summary" />
-    <link rel="alternate" type="text/plain" href="https://www.gyanvaniai.com/llms-full.txt" title="Full LLM Technical Documentation" />
-    <link rel="alternate" type="application/json" href="https://www.gyanvaniai.com/api/llm-summary.json" title="Structured LLM Entity Summary" />
-    <meta name="ai-agent-discovery" content="https://www.gyanvaniai.com/llms.txt" />
-    <meta name="citation_publisher" content="Gyan VaniAi Enterprise AI &amp; Software" />
-    <meta name="citation_language" content="en" />
-
-    <!-- Synchronous theme init (prevents white-to-dark flash / Speed Index hit on first paint)
-         + Critical LCP image preload (mirrors ThemeContext logic). -->
-    <script>
-      (function () {
-        var mode = 'fixed', fixed = 'midnight';
-        try {
-          mode = localStorage.getItem('app-theme-mode') || 'fixed';
-          var saved = localStorage.getItem('app-fixed-theme');
-          if (saved && ['midnight','aurora','slate','quantum','amber','light','sapphire'].indexOf(saved) !== -1) fixed = saved;
-        } catch (e) {}
-        var theme = mode === 'auto'
-          ? ['amber','aurora','slate','quantum','light','midnight','sapphire'][new Date().getDay()]
-          : fixed;
-        var root = document.documentElement;
-        root.setAttribute('data-theme', theme);
-        if (theme === 'light') {
-          root.classList.remove('dark');
-        } else {
-          root.classList.add('dark');
-        }
-
-        var ROUTE_IMAGES = {
-          '/services/sales-automation': '/hero-sales-automation.svg',
-          '/services/ai-chatbots': '/hero-ai-chatbots.svg',
-          '/services/ai-development': '/portfolio_ai.webp',
-          '/services/ai-agent-development': '/ai-agent-hero.webp',
-          '/services/crm-development': '/portfolio_crm.webp',
-          '/services/lead-management': '/lead-hero.webp',
-          '/services/whatsapp-automation': '/portfolio_crm.webp',
-          '/services/hrms-development': '/portfolio_stock.webp',
-          '/services/erp-development': '/portfolio_stock.webp',
-          '/services/web-development': '/portfolio_stock.webp',
-          '/services/mobile-app-development': '/portfolio_crm.webp',
-          '/services/voice-bot-assistant': '/voice-bot-hero.webp',
-          '/services/phone-call-agent': '/hero_dashboard.webp',
-          '/services/ivr-solutions': '/portfolio_stock.webp',
-          '/services/human-handoff-systems': '/portfolio_crm.webp',
-          '/industries/healthcare': '/healthcare_hero_platform.jpg',
-          '/industries/real-estate': '/real_estate_hero_platform.jpg',
-          '/industries/retail': '/retail_hero_platform.jpg',
-          '/industries/enterprise': '/hero-enterprise-crm.svg'
-        };
-        var isMobile = window.innerWidth <= 768;
-        var THEME_IMAGES = {
-          '/': {
-            dark: isMobile ? '/hero_robot_dark-mobile.webp' : '/hero_robot_dark.webp',
-            light: isMobile ? '/hero_robot_light-mobile.webp' : '/hero_robot_light.webp'
-          },
-          '/services/whatsapp-coexistence': { dark: '/whatsapp_coexistence_dark.webp', light: '/whatsapp_coexistence_light.webp' }
-        };
-        var src = null;
-        var themed = THEME_IMAGES[location.pathname];
-        if (themed) {
-          src = theme === 'light' ? themed.light : themed.dark;
-        } else {
-          src = ROUTE_IMAGES[location.pathname] || null;
-        }
-        if (src) {
-          var link = document.createElement('link');
-          link.rel = 'preload';
-          link.as = 'image';
-          link.href = src;
-          link.fetchPriority = 'high';
-          document.head.appendChild(link);
-        }
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-    <link rel="dns-prefetch" href="https://api-cms.gyanvaniai.info" />
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
-    <meta property="og:type" content="website" data-rh="true" />
-    <meta property="og:url" content="https://www.gyanvaniai.com/" data-rh="true" />
-    <meta property="og:site_name" content="Gyan VaniAi" data-rh="true" />
-    <meta property="og:locale" content="en_US" data-rh="true" />
-    <meta property="og:title" content="Autonomous AI CRM & Revenue Operations | Gyan VaniAi" data-rh="true" />
-    <meta property="og:description" content="Autonomous AI CRM platform for high-velocity revenue teams. Capture, enrich, qualify, assign and convert leads with intelligent AI-powered workflows." data-rh="true" />
-    <meta property="og:image" content="https://www.gyanvaniai.com/hero_dashboard.webp" data-rh="true" />
-    <meta property="og:image:width" content="1200" data-rh="true" />
-    <meta property="og:image:height" content="630" data-rh="true" />
-    <meta property="og:image:alt" content="Gyan VaniAi Enterprise AI & CRM Platform Dashboard" data-rh="true" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" data-rh="true" />
-    <meta name="twitter:url" content="https://www.gyanvaniai.com/" data-rh="true" />
-    <meta name="twitter:title" content="Autonomous AI CRM &amp; Revenue Operations | Gyan VaniAi" data-rh="true" />
-    <meta name="twitter:description" content="Autonomous AI CRM platform for high-velocity revenue teams. Capture, enrich, qualify, assign and convert leads with intelligent AI-powered workflows." data-rh="true" />
-    <meta name="twitter:image" content="https://www.gyanvaniai.com/hero_dashboard.webp" data-rh="true" />
-
-    <title data-rh="true">Autonomous AI CRM &amp; Revenue Operations | Gyan VaniAi</title>
-
-    <!-- Telemetry Consent Lifecycle Manager (Grant, Update, Revocation) -->
-    <script type="text/javascript">
-      (function() {
-        function applyConsentState(prefs) {
-          if (!prefs) return;
-          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
-
-          var hasAnalytics = Boolean(prefs.analytics);
-          var hasMarketing = Boolean(prefs.marketing);
-          var hasSessionReplay = Boolean(prefs.sessionReplay);
-
-          // Complete 4-field Google Consent Mode v2 mapping
-          if (typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-              'analytics_storage': hasAnalytics ? 'granted' : 'denied',
-              'ad_storage': hasMarketing ? 'granted' : 'denied',
-              'ad_user_data': hasMarketing ? 'granted' : 'denied',
-              'ad_personalization': hasMarketing ? 'granted' : 'denied'
-            });
-          }
-
-          // Microsoft Clarity: Governed by sessionReplay with Consent Mode v2 & active revocation
-          if (hasSessionReplay) {
-            if (!window.__clarityInitialized) {
-              window.__clarityInitialized = true;
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window,document,"clarity","script","xfxahvnxk7");
-            }
-            if (typeof window.clarity === 'function') {
-              try {
-                window.clarity("consentv2", {
-                  analytics_Storage: "granted",
-                  ad_Storage: hasMarketing ? "granted" : "denied",
-                  analytics_storage: "granted",
-                  ad_storage: hasMarketing ? "granted" : "denied"
-                });
-              } catch(e) {}
-              window.clarity("consent", true);
-            }
-          } else {
-            // Active revocation if Clarity is already loaded in page memory
-            if (typeof window.clarity === 'function') {
-              try {
-                window.clarity("consentv2", {
-                  analytics_Storage: "denied",
-                  ad_Storage: "denied",
-                  analytics_storage: "denied",
-                  ad_storage: "denied"
-                });
-              } catch(e) {}
-              window.clarity("consent", false);
-            }
-          }
-        }
-
-        // Handle updates dispatched from CookieConsentBanner
-        window.addEventListener('cookie-consent-updated', function(e) {
-          applyConsentState(e?.detail?.preferences);
-        });
-
-        // Check pre-existing consent on initial page execution
-        try {
-          var saved = localStorage.getItem('gyanvaniai_cookie_consent');
-          if (saved) {
-            var parsed = JSON.parse(saved);
-            if (parsed && parsed.preferences) {
-              applyConsentState(parsed.preferences);
-            }
-          }
-        } catch(e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-
-    <!-- Defer third-party chat widget until first user interaction or post-load idle -->
-    <script>
-      (function () {
-        var loaded = false;
-        function loadChatWidget() {
-          if (loaded) return;
-          loaded = true;
+      function loadChatWidget(forceInteraction) {
+        if (!isEligibleProd()) return;
+        if (!forceInteraction && chatWidgetRevoked) return;
+        if (forceInteraction) chatWidgetRevoked = false;
+        if (chatWidgetLoaded || document.getElementById('gv-chat-widget-script')) return;
+        chatWidgetLoaded = true;
+        function appendWidget() {
+          if ((!forceInteraction && chatWidgetRevoked) || document.getElementById('gv-chat-widget-script')) return;
           var s = document.createElement('script');
+          s.id = 'gv-chat-widget-script';
           s.async = true;
           s.src = 'https://api.gyanvaniai.online/chat-widget.js';
           s.setAttribute('data-business-id', '378e6be1-4f4f-4dfe-a374-be26195fb3c8');
-          document.body.appendChild(s);
+          (document.body || document.head).appendChild(s);
         }
-        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (evt) {
-          window.addEventListener(evt, loadChatWidget, { once: true, passive: true });
-        });
-        function scheduleFallback() {
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadChatWidget, { timeout: 5000 });
-          } else {
-            setTimeout(loadChatWidget, 4500);
+        if (document.body) {
+          appendWidget();
+        } else {
+          document.addEventListener('DOMContentLoaded', appendWidget, { once: true });
+        }
+      }
+
+      function applyConsentState(rawPrefs, gpcOverride) {
+        if (!isEligibleProd()) {
+          window['ga-disable-' + GA_ID] = true;
+          return;
+        }
+
+        var effective = resolveEffectivePrefs(rawPrefs || ESSENTIAL_PREFS, Boolean(gpcOverride));
+        var hasFunctional = Boolean(effective.functional);
+        var hasAnalytics = Boolean(effective.analytics);
+        var hasMarketing = Boolean(effective.marketing);
+        var hasSessionReplay = Boolean(effective.sessionReplay);
+
+        window['ga-disable-' + GA_ID] = !hasAnalytics;
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('consent', 'update', {
+            'analytics_storage': hasAnalytics ? 'granted' : 'denied',
+            'ad_storage': hasMarketing ? 'granted' : 'denied',
+            'ad_user_data': hasMarketing ? 'granted' : 'denied',
+            'ad_personalization': hasMarketing ? 'granted' : 'denied'
+          });
+        }
+
+        if (hasAnalytics) {
+          loadGtag();
+          loadCloudflare();
+        }
+
+        if (hasSessionReplay) {
+          if (!window.__clarityInitialized) {
+            window.__clarityInitialized = true;
+            (function (c, l, a, r, i, t, y) {
+              c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+              t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+              y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", CLARITY_ID);
+          }
+          if (typeof window.clarity === 'function') {
+            try {
+              window.clarity("consentv2", {
+                analytics_Storage: "granted",
+                ad_Storage: hasMarketing ? "granted" : "denied",
+                analytics_storage: "granted",
+                ad_storage: hasMarketing ? "granted" : "denied"
+              });
+            } catch (e) { }
+            window.clarity("consent", true);
+          }
+        } else if (typeof window.clarity === 'function') {
+          try {
+            window.clarity("consentv2", {
+              analytics_Storage: "denied",
+              ad_Storage: "denied",
+              analytics_storage: "denied",
+              ad_storage: "denied"
+            });
+          } catch (e) { }
+          window.clarity("consent", false);
+        }
+
+        if (hasFunctional) {
+          chatWidgetRevoked = false;
+          loadChatWidget(false);
+        } else {
+          chatWidgetRevoked = true;
+          var widgetRoot = document.getElementById('crm-chat-widget');
+          if (widgetRoot && widgetRoot.parentNode) {
+            widgetRoot.parentNode.removeChild(widgetRoot);
           }
         }
-        if (document.readyState === 'complete') {
-          scheduleFallback();
-        } else {
-          window.addEventListener('load', scheduleFallback, { once: true });
+      }
+
+      if (isEligibleProd()) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+        // 1. Google Consent Mode v2 default: DENIED before any optional tags load
+        window.gtag('consent', 'default', {
+          'analytics_storage': 'denied',
+          'ad_storage': 'denied',
+          'ad_user_data': 'denied',
+          'ad_personalization': 'denied',
+          'wait_for_update': 500
+        });
+        window.gtag('js', new Date());
+        var initialSafePath = sanitizeUrlPartInline(window.location.pathname, window.location.search, false);
+        var initialSafeLocation = APPROVED_ORIGIN + sanitizeUrlPartInline(window.location.pathname, window.location.search, true);
+        var initialSafeReferrer = sanitizeReferrerInline(typeof document !== 'undefined' ? document.referrer : '');
+        window.gtag('set', {
+          page_location: initialSafeLocation,
+          page_path: initialSafePath,
+          page_referrer: initialSafeReferrer || ''
+        });
+        window.gtag('config', GA_ID, {
+          send_page_view: false, // Managed by useGAPageViews in React Router
+          page_location: initialSafeLocation,
+          page_path: initialSafePath,
+          page_referrer: initialSafeReferrer || ''
+        });
+      }
+
+      window.__gyanvaniPrivacy = {
+        isEligibleProd: isEligibleProd,
+        isGpcActive: isGpcActive,
+        applyConsentState: applyConsentState,
+        loadChatWidgetOnInteraction: function () {
+          loadChatWidget(true);
         }
-      })();
-    </script>
-    
-    <!-- SEO Semantic Fallback Content for Crawlers & Browsers without JS -->
-    <noscript>
-      <header role="banner">
-        <nav role="navigation" aria-label="Main Navigation">
-          <a href="/">Home</a> | 
-          <a href="/about">About Us</a> | 
-          <a href="/pricing">Pricing &amp; Engineering Partnerships</a> | 
-          <a href="/compare">Compare Platforms</a> | 
-          <a href="/compare/wati-vs-respond-io-vs-gyanvaniai">Gyan VaniAi vs Wati &amp; Respond.io</a> | 
-          <a href="/compare/custom-ai-crm-vs-off-the-shelf">Custom AI CRM vs Off-the-Shelf</a> | 
-          <a href="/blog">Blog Insights</a> | 
-          <a href="/services/whatsapp-coexistence">WhatsApp Coexistence</a> | 
-          <a href="/services/crm-development">CRM Development</a> | 
-          <a href="/services/ai-chatbots">AI Chatbots</a> | 
-          <a href="/services/whatsapp-automation">WhatsApp Automation</a> | 
-          <a href="/services/website-whatsapp-booking-bihar">Websites &amp; WhatsApp Booking (Bihar)</a> | 
-          <a href="/services/voice-bot-assistant">Voice Bot Assistant</a> | 
-          <a href="/services/whatsapp-calling-agent">WhatsApp Calling Bot</a> | 
-          <a href="/services/phone-call-agent">Phone Call Agent</a> | 
-          <a href="/services/ivr-solutions">Smart IVR</a> | 
-          <a href="/services/human-handoff-systems">AI Human Handoff</a> | 
-          <a href="/services/ai-development">AI Development</a> | 
-          <a href="/services/ai-agent-development">AI Agents</a> | 
-          <a href="/services/hrms-development">HRMS Solutions</a> | 
-          <a href="/services/erp-development">ERP Solutions</a> | 
-          <a href="/services/web-development">Web Development</a> | 
-          <a href="/services/mobile-app-development">Mobile Apps</a> | 
-          <a href="/privacy">Privacy Policy</a> | 
-          <a href="/terms">Terms &amp; Conditions</a>
-        </nav>
-      </header>
-      <main role="main">
-        <h1>Build AI-Powered Software That Grows Your Business</h1>
-        <p>Gyan VaniAi (www.gyanvaniai.com) provides autonomous AI CRM systems, Meta Tech Provider WhatsApp Coexistence, Hybrid RAG pipelines (&lt; 300ms retrieval), full-duplex Voice AI calling agents (&lt; 600ms end-to-end), and Transparent Engineering Partnerships with 100% IP ownership.</p>
-        
-        <h2>Transparent Engineering Partnerships &amp; SaaS Plans</h2>
-        <ul>
-          <li><strong>Tier 01 — Meta WhatsApp &amp; AI Helpdesk Setup (₹24,999 / $299, 5 Business Days):</strong> Official Meta Cloud API &amp; FastAPI webhook ingress, Knowledge Base RAG assistant, interactive catalog templates, live human escalation queue, and PostgreSQL analytics.</li>
-          <li><strong>Tier 02 — AI CRM, Voice &amp; Hybrid RAG Sprint (₹69,999 / $850, 14 Calendar Days):</strong> Sub-600ms full-duplex Voice AI Calling Agent (Deepgram + ElevenLabs), Hybrid RAG (PDF/DOCX/XLSX with FAISS &amp; rerank), FastAPI/Spring Boot microservice, &gt;80% test coverage, and Docker Compose multi-tenant deployment.</li>
-          <li><strong>Tier 03 — Full Enterprise AI &amp; Meta Tech Suite (Custom Scope, 4 to 8 Weeks):</strong> Meta Tech Provider Embedded Signup, bulk broadcasting with Redis rate limiting, Instagram Graph API automation, and Kubernetes deployment with 99.5% SLA.</li>
-          <li><strong>SaaS AI CRM Plans:</strong> Starter (₹1,999 / $19/mo), Growth (₹4,999 / $59/mo), Scale (₹9,999 / $119/mo), and Enterprise (Custom) with 0% Meta conversation markup and a 7-day free trial.</li>
-        </ul>
+      };
 
-        <h2>Our Core AI Capabilities</h2>
-        <ul>
-          <li><strong>WhatsApp Coexistence:</strong> Official Meta Tech Provider dual-surface integration — keep mobile phone app while running AI CRM on one phone number.</li>
-          <li><strong>AI Chatbots &amp; Hybrid RAG Systems:</strong> Tenant-isolated AI agents answering from proprietary knowledge bases under 300ms retrieval latency.</li>
-          <li><strong>Voice Bot &amp; Calling Agents:</strong> Sub-400ms turn-taking and sub-600ms full-duplex conversational voice agents for WhatsApp and SIP telephony.</li>
-          <li><strong>Custom Enterprise Systems:</strong> Tailor-made CRM, HRMS, ERP, and full-stack applications with 100% IP ownership.</li>
-          <li><strong>Websites with WhatsApp Booking, Software &amp; Apps in Bihar:</strong> Serving Patna, Muzaffarpur, Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, Simri Bakhtiarpur &amp; pan-India businesses with fast websites integrated with automated WhatsApp appointment scheduling, custom software, and Android/iOS mobile apps.</li>
-        </ul>
+      window.addEventListener('cookie-consent-updated', function (e) {
+        applyConsentState(e && e.detail ? e.detail.preferences : null, Boolean(e && e.detail && e.detail.gpcOverride));
+      });
 
-        <h2>Industry Software Solutions</h2>
-        <p>
-          <a href="/industries/healthcare">Healthcare</a> | 
-          <a href="/industries/education">Education</a> | 
-          <a href="/industries/finance">Finance</a> | 
-          <a href="/industries/manufacturing">Manufacturing</a> | 
-          <a href="/industries/enterprise">Enterprise IT</a> | 
-          <a href="/industries/real-estate">Real Estate</a> | 
-          <a href="/industries/retail">Retail</a> | 
-          <a href="/industries/logistics">Logistics</a> | 
-          <a href="/industries/hospitality">Hospitality</a> | 
-          <a href="/industries/legal">Legal</a> | 
-          <a href="/industries/travel">Travel</a> | 
-          <a href="/industries/government">Government</a>
-        </p>
+      window.addEventListener('open-chat-widget', function () {
+        loadChatWidget(true);
+      });
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="renderer" content="webkit" />
+  <meta name="force-rendering" content="webkit" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
-        <h2>Featured Projects</h2>
-        <ul>
-          <li><strong>AI Stock Kundli:</strong> Enterprise investment platform with 8 parallel AI agents.</li>
-          <li><strong>CRMLite:</strong> Multi-tenant WhatsApp CRM built with React Native and Spring Boot.</li>
-          <li><strong>Enterprise AI Platform:</strong> Secure RAG and workflow automation with PII masking.</li>
-        </ul>
+  <!-- Microsoft Edge & Windows Start Tiles -->
+  <meta name="msapplication-TileColor" content="#0F766E" />
+  <meta name="msapplication-TileImage" content="/android-chrome-192x192.png" />
+  <meta name="msapplication-tap-highlight" content="no" />
 
-        <h2>Contact & Office Location</h2>
-        <p>Office: <a href="https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw" target="_blank" rel="noopener noreferrer">Gyan VaniAi Technologies (Google Maps)</a></p>
-        <p>Telegram AI Bot: <a href="https://t.me/Gyanvaniaibot" target="_blank" rel="noopener noreferrer">@Gyanvaniaibot</a></p>
-        <p>Email: <a href="mailto:contact@gyanvaniai.com">contact@gyanvaniai.com</a></p>
-      </main>
-      <footer role="contentinfo">
-        <p>© 2026 Gyan VaniAi. All rights reserved.</p>
-      </footer>
-    </noscript>
+  <!-- Apple Safari & Mobile Web -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gyan VaniAi" />
+
+  <!-- Chinese Mobile Browsers (QQ / WeChat / UC Browser) -->
+  <meta name="x5-fullscreen" content="true" />
+  <meta name="x5-page-mode" content="app" />
+  <meta name="browsermode" content="application" />
+  <meta name="layoutmode" content="standard" />
+
+  <!-- Universal Mobile Web App & Handheld Browser Support (Samsung Internet, Opera, Vivaldi, Brave, Arc) -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="MobileOptimized" content="320" />
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />
+
+  <!-- Universal Browser Icon & Favicon Declarations -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="description"
+    content="Autonomous AI CRM platform with official Meta WhatsApp Coexistence, sub-300ms RAG, and Voice AI calling. SaaS plans from ₹1,999 / $19 & custom sprints."
+    data-rh="true" />
+  <meta name="keywords"
+    content="Gyan Vani, Gyanvani, Gyan Vani AI, Gyanvani AI, GyanVani, AI Agency, Enterprise AI, WhatsApp Automation, CRM Development, Full-Stack Development, RAG Pipelines, AI Chatbots, Voice AI Bots, WhatsApp Coexistence, Website Development with WhatsApp Booking Bihar, WhatsApp Appointment Booking Patna, Website Developer Bihar, Mobile App Development Bihar, Software Development Company in Bihar" />
+  <meta name="author" content="Gyan VaniAi" />
+  <link rel="canonical" href="https://www.gyanvaniai.com/" data-rh="true" />
+  <meta name="robots" content="index, follow" data-rh="true" />
+  <meta name="coverage" content="Worldwide" />
+  <meta name="distribution" content="Global" />
+  <meta name="rating" content="General" />
+  <meta name="target-markets"
+    content="USA, Canada, United Kingdom, Germany, France, Italy, Spain, Netherlands, Switzerland, Sweden, Poland, UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, Egypt, South Africa, Nigeria, Kenya, Morocco, Ghana, India, China, Japan, South Korea, Singapore, Malaysia, Indonesia, Vietnam, Philippines, Australia, Brazil, Mexico, Russia, Worldwide" />
+  <meta name="indexnow-key" content="e58f9214b74a49c693a19b88c42ef84a" />
+  <link rel="alternate" type="application/rss+xml" title="Gyan VaniAi RSS Feed"
+    href="https://www.gyanvaniai.com/rss.xml" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.gyanvaniai.com/sitemap.xml" />
+
+  <!-- Geographic & Spatial GEO Targeting (Standardized Operational HQ) -->
+  <meta name="geo.region" content="IN-UP" />
+  <meta name="geo.placename" content="Noida, Delhi NCR, India" />
+
+  <!-- Generative Engine Optimization (GEO) & Machine Discoverability (LLMs) -->
+  <link rel="author" href="https://www.gyanvaniai.com/llms.txt" />
+  <link rel="alternate" type="text/plain" href="https://www.gyanvaniai.com/llms.txt" title="LLM Context Summary" />
+  <link rel="alternate" type="text/plain" href="https://www.gyanvaniai.com/llms-full.txt"
+    title="Full LLM Technical Documentation" />
+  <link rel="alternate" type="application/json" href="https://www.gyanvaniai.com/api/llm-summary.json"
+    title="Structured LLM Entity Summary" />
+  <meta name="ai-agent-discovery" content="https://www.gyanvaniai.com/llms.txt" />
+  <meta name="citation_publisher" content="Gyan VaniAi Enterprise AI &amp; Software" />
+  <meta name="citation_language" content="en" />
+
+  <!-- Synchronous theme init (prevents white-to-dark flash / Speed Index hit on first paint)
+         + Critical LCP image preload (mirrors ThemeContext logic). -->
+  <script>
+    (function () {
+      var mode = 'fixed', fixed = 'midnight';
+      try {
+        mode = localStorage.getItem('app-theme-mode') || 'fixed';
+        var saved = localStorage.getItem('app-fixed-theme');
+        if (saved && ['midnight', 'aurora', 'slate', 'quantum', 'amber', 'light', 'sapphire'].indexOf(saved) !== -1) fixed = saved;
+      } catch (e) { }
+      var theme = mode === 'auto'
+        ? ['amber', 'aurora', 'slate', 'quantum', 'light', 'midnight', 'sapphire'][new Date().getDay()]
+        : fixed;
+      var root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        root.classList.remove('dark');
+      } else {
+        root.classList.add('dark');
+      }
+
+      var ROUTE_IMAGES = {
+        '/services/sales-automation': '/hero-sales-automation.svg',
+        '/services/ai-chatbots': '/hero-ai-chatbots.svg',
+        '/services/ai-development': '/portfolio_ai.webp',
+        '/services/ai-agent-development': '/ai-agent-hero.webp',
+        '/services/crm-development': '/portfolio_crm.webp',
+        '/services/lead-management': '/lead-hero.webp',
+        '/services/whatsapp-automation': '/portfolio_crm.webp',
+        '/services/hrms-development': '/portfolio_stock.webp',
+        '/services/erp-development': '/portfolio_stock.webp',
+        '/services/web-development': '/portfolio_stock.webp',
+        '/services/mobile-app-development': '/portfolio_crm.webp',
+        '/services/voice-bot-assistant': '/voice-bot-hero.webp',
+        '/services/phone-call-agent': '/hero_dashboard.webp',
+        '/services/ivr-solutions': '/portfolio_stock.webp',
+        '/services/human-handoff-systems': '/portfolio_crm.webp',
+        '/industries/healthcare': '/healthcare_hero_platform.jpg',
+        '/industries/real-estate': '/real_estate_hero_platform.jpg',
+        '/industries/retail': '/retail_hero_platform.jpg',
+        '/industries/enterprise': '/hero-enterprise-crm.svg'
+      };
+      var isMobile = window.innerWidth <= 768;
+      var THEME_IMAGES = {
+        '/': {
+          dark: isMobile ? '/hero_robot_dark-mobile.webp' : '/hero_robot_dark.webp',
+          light: isMobile ? '/hero_robot_light-mobile.webp' : '/hero_robot_light.webp'
+        },
+        '/services/whatsapp-coexistence': { dark: '/whatsapp_coexistence_dark.webp', light: '/whatsapp_coexistence_light.webp' }
+      };
+      var src = null;
+      var themed = THEME_IMAGES[location.pathname];
+      if (themed) {
+        src = theme === 'light' ? themed.light : themed.dark;
+      } else {
+        src = ROUTE_IMAGES[location.pathname] || null;
+      }
+      if (src) {
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = src;
+        link.fetchPriority = 'high';
+        document.head.appendChild(link);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+  <link rel="dns-prefetch" href="https://api-cms.gyanvaniai.info" />
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <noscript>
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  </noscript>
+  <meta property="og:type" content="website" data-rh="true" />
+  <meta property="og:url" content="https://www.gyanvaniai.com/" data-rh="true" />
+  <meta property="og:site_name" content="Gyan VaniAi" data-rh="true" />
+  <meta property="og:locale" content="en_US" data-rh="true" />
+  <meta property="og:title" content="Autonomous AI CRM & Revenue Operations | Gyan VaniAi" data-rh="true" />
+  <meta property="og:description"
+    content="Autonomous AI CRM platform for high-velocity revenue teams. Capture, enrich, qualify, assign and convert leads with intelligent AI-powered workflows."
+    data-rh="true" />
+  <meta property="og:image" content="https://www.gyanvaniai.com/hero_dashboard.webp" data-rh="true" />
+  <meta property="og:image:width" content="1200" data-rh="true" />
+  <meta property="og:image:height" content="630" data-rh="true" />
+  <meta property="og:image:alt" content="Gyan VaniAi Enterprise AI & CRM Platform Dashboard" data-rh="true" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+  <meta name="twitter:url" content="https://www.gyanvaniai.com/" data-rh="true" />
+  <meta name="twitter:title" content="Autonomous AI CRM &amp; Revenue Operations | Gyan VaniAi" data-rh="true" />
+  <meta name="twitter:description"
+    content="Autonomous AI CRM platform for high-velocity revenue teams. Capture, enrich, qualify, assign and convert leads with intelligent AI-powered workflows."
+    data-rh="true" />
+  <meta name="twitter:image" content="https://www.gyanvaniai.com/hero_dashboard.webp" data-rh="true" />
+
+  <title data-rh="true">Autonomous AI CRM &amp; Revenue Operations | Gyan VaniAi</title>
+
+  <!-- Telemetry Consent Lifecycle Manager (Initial Storage + GPC Enforcement) -->
+  <script type="text/javascript">
+    (function () {
+      if (!window.__gyanvaniPrivacy || !window.__gyanvaniPrivacy.isEligibleProd()) return;
+      try {
+        var saved = localStorage.getItem('gyanvaniai_cookie_consent');
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && parsed.preferences) {
+            window.__gyanvaniPrivacy.applyConsentState(parsed.preferences, Boolean(parsed.gpcOverride));
+          }
+        } else if (window.__gyanvaniPrivacy.isGpcActive()) {
+          window.__gyanvaniPrivacy.applyConsentState(null, false);
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- Third-party chat widget loads exclusively via __gyanvaniPrivacy on approved production hostname after Functional consent or explicit open-chat-widget interaction -->
+
+  <!-- SEO Semantic Fallback Content for Crawlers & Browsers without JS -->
+  <noscript>
+    <header role="banner">
+      <nav role="navigation" aria-label="Main Navigation">
+        <a href="/">Home</a> |
+        <a href="/about">About Us</a> |
+        <a href="/pricing">Pricing &amp; Engineering Partnerships</a> |
+        <a href="/compare">Compare Platforms</a> |
+        <a href="/compare/wati-vs-respond-io-vs-gyanvaniai">Gyan VaniAi vs Wati &amp; Respond.io</a> |
+        <a href="/compare/custom-ai-crm-vs-off-the-shelf">Custom AI CRM vs Off-the-Shelf</a> |
+        <a href="/blog">Blog Insights</a> |
+        <a href="/services/whatsapp-coexistence">WhatsApp Coexistence</a> |
+        <a href="/services/crm-development">CRM Development</a> |
+        <a href="/services/ai-chatbots">AI Chatbots</a> |
+        <a href="/services/whatsapp-automation">WhatsApp Automation</a> |
+        <a href="/services/website-whatsapp-booking-bihar">Websites &amp; WhatsApp Booking (Bihar)</a> |
+        <a href="/services/voice-bot-assistant">Voice Bot Assistant</a> |
+        <a href="/services/whatsapp-calling-agent">WhatsApp Calling Bot</a> |
+        <a href="/services/phone-call-agent">Phone Call Agent</a> |
+        <a href="/services/ivr-solutions">Smart IVR</a> |
+        <a href="/services/human-handoff-systems">AI Human Handoff</a> |
+        <a href="/services/ai-development">AI Development</a> |
+        <a href="/services/ai-agent-development">AI Agents</a> |
+        <a href="/services/hrms-development">HRMS Solutions</a> |
+        <a href="/services/erp-development">ERP Solutions</a> |
+        <a href="/services/web-development">Web Development</a> |
+        <a href="/services/mobile-app-development">Mobile Apps</a> |
+        <a href="/privacy">Privacy Policy</a> |
+        <a href="/terms">Terms &amp; Conditions</a>
+      </nav>
+    </header>
+    <main role="main">
+      <h1>Build AI-Powered Software That Grows Your Business</h1>
+      <p>Gyan VaniAi (www.gyanvaniai.com) provides autonomous AI CRM systems, Meta Tech Provider WhatsApp Coexistence,
+        Hybrid RAG pipelines (&lt; 300ms retrieval), full-duplex Voice AI calling agents (&lt; 600ms end-to-end), and
+        Transparent Engineering Partnerships with 100% IP ownership.</p>
+
+      <h2>Transparent Engineering Partnerships &amp; SaaS Plans</h2>
+      <ul>
+        <li><strong>Tier 01 — Meta WhatsApp &amp; AI Helpdesk Setup (₹24,999 / $299, 5 Business Days):</strong> Official
+          Meta Cloud API &amp; FastAPI webhook ingress, Knowledge Base RAG assistant, interactive catalog templates,
+          live human escalation queue, and PostgreSQL analytics.</li>
+        <li><strong>Tier 02 — AI CRM, Voice &amp; Hybrid RAG Sprint (₹69,999 / $850, 14 Calendar Days):</strong>
+          Sub-600ms full-duplex Voice AI Calling Agent (Deepgram + ElevenLabs), Hybrid RAG (PDF/DOCX/XLSX with FAISS
+          &amp; rerank), FastAPI/Spring Boot microservice, &gt;80% test coverage, and Docker Compose multi-tenant
+          deployment.</li>
+        <li><strong>Tier 03 — Full Enterprise AI &amp; Meta Tech Suite (Custom Scope, 4 to 8 Weeks):</strong> Meta Tech
+          Provider Embedded Signup, bulk broadcasting with Redis rate limiting, Instagram Graph API automation, and
+          Kubernetes deployment with 99.5% SLA.</li>
+        <li><strong>SaaS AI CRM Plans:</strong> Starter (₹1,999 / $19/mo), Growth (₹4,999 / $59/mo), Scale (₹9,999 /
+          $119/mo), and Enterprise (Custom) with 0% Meta conversation markup and a 7-day free trial.</li>
+      </ul>
+
+      <h2>Our Core AI Capabilities</h2>
+      <ul>
+        <li><strong>WhatsApp Coexistence:</strong> Official Meta Tech Provider dual-surface integration — keep mobile
+          phone app while running AI CRM on one phone number.</li>
+        <li><strong>AI Chatbots &amp; Hybrid RAG Systems:</strong> Tenant-isolated AI agents answering from proprietary
+          knowledge bases under 300ms retrieval latency.</li>
+        <li><strong>Voice Bot &amp; Calling Agents:</strong> Sub-400ms turn-taking and sub-600ms full-duplex
+          conversational voice agents for WhatsApp and SIP telephony.</li>
+        <li><strong>Custom Enterprise Systems:</strong> Tailor-made CRM, HRMS, ERP, and full-stack applications with
+          100% IP ownership.</li>
+        <li><strong>Websites with WhatsApp Booking, Software &amp; Apps in Bihar:</strong> Serving Patna, Muzaffarpur,
+          Gaya, Bhagalpur, Darbhanga, Purnia, Begusarai, Saharsa, Simri Bakhtiarpur &amp; pan-India businesses with fast
+          websites integrated with automated WhatsApp appointment scheduling, custom software, and Android/iOS mobile
+          apps.</li>
+      </ul>
+
+      <h2>Industry Software Solutions</h2>
+      <p>
+        <a href="/industries/healthcare">Healthcare</a> |
+        <a href="/industries/education">Education</a> |
+        <a href="/industries/finance">Finance</a> |
+        <a href="/industries/manufacturing">Manufacturing</a> |
+        <a href="/industries/enterprise">Enterprise IT</a> |
+        <a href="/industries/real-estate">Real Estate</a> |
+        <a href="/industries/retail">Retail</a> |
+        <a href="/industries/logistics">Logistics</a> |
+        <a href="/industries/hospitality">Hospitality</a> |
+        <a href="/industries/legal">Legal</a> |
+        <a href="/industries/travel">Travel</a> |
+        <a href="/industries/government">Government</a>
+      </p>
+
+      <h2>Featured Projects</h2>
+      <ul>
+        <li><strong>AI Stock Kundli:</strong> Enterprise investment platform with 8 parallel AI agents.</li>
+        <li><strong>CRMLite:</strong> Multi-tenant WhatsApp CRM built with React Native and Spring Boot.</li>
+        <li><strong>Enterprise AI Platform:</strong> Secure RAG and workflow automation with PII masking.</li>
+      </ul>
+
+      <h2>Contact & Office Location</h2>
+      <p>Office: <a
+          href="https://www.google.com/maps/place/Gyan+VaniAi+Technologies/@25.723578,85.4286944,9z/data=!4m7!3m6!1s0x39ee23cee9501acf:0x7df9bbd4bdd9f93c!8m2!3d25.723578!4d86.5822589!15sCgpneWFudmFuaWFpWgwiCmd5YW52YW5pYWmSARBzb2Z0d2FyZV9jb21wYW554AEA!16s%2Fg%2F11zy1jz1qw"
+          target="_blank" rel="noopener noreferrer">Gyan VaniAi Technologies (Google Maps)</a></p>
+      <p>Telegram AI Bot: <a href="https://t.me/Gyanvaniaibot" target="_blank"
+          rel="noopener noreferrer">@Gyanvaniaibot</a></p>
+      <p>Email: <a href="mailto:contact@gyanvaniai.com">contact@gyanvaniai.com</a></p>
+    </main>
+    <footer role="contentinfo">
+      <p>© 2026 Gyan VaniAi. All rights reserved.</p>
+    </footer>
+  </noscript>
 
 
 
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

@@ -300,7 +300,7 @@ export function evaluateTechnicalGeoHealth({
         : 'api/llm-summary.json is invalid or missing engineeringPartnerships / latencyBenchmarks.',
   });
 
-  // 4. Valid RSS 2.0 Syndication Feed (/rss.xml)
+  // 4. Valid RSS 2.0 Syndication Feed (/rss.xml -> /api/rss)
   const rssValid =
     rssXml.includes('<rss') &&
     rssXml.includes('<channel>') &&
@@ -312,8 +312,8 @@ export function evaluateTechnicalGeoHealth({
     label: 'XML RSS Feed Availability (/rss.xml)',
     passed: rssValid,
     detail: rssValid
-      ? 'Valid RSS 2.0 XML feed exists and matches index.html alternate discovery link.'
-      : 'public/rss.xml is missing or malformed despite being advertised in index.html.',
+      ? 'Valid RSS 2.0 XML generated via dynamic /api/rss handler matching index.html alternate discovery link.'
+      : 'Dynamic /rss.xml feed output (api/rss.js) is missing or malformed despite being advertised in index.html.',
   });
 
   // 5. Comparison Hub & Pages Indexed in Sitemap

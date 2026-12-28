@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   Building,
   Home,
@@ -81,7 +82,8 @@ export default function RealEstatePage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('real_estate_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'real_estate_page' } }));
   };
 
   const faqs = [

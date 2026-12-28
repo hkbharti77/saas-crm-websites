@@ -217,6 +217,49 @@ body.dark-theme .contact-channel-telegram {
   display: block;
 }
 
+.contact-inline-error {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+[data-theme]:not([data-theme="light"]) .contact-inline-error,
+body.dark-theme .contact-inline-error {
+  color: #fca5a5;
+}
+
+.contact-inline-error-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.contact-inline-error-fallbacks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  padding-left: 1.45rem;
+}
+
+.contact-inline-error-link {
+  color: var(--primary-color);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.contact-form-container .form-textarea.error {
+  border-color: #ef4444;
+}
+
 /* Unified Phone Number Input */
 .phone-input-unified {
   display: flex;

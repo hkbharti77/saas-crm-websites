@@ -1,49 +1,49 @@
 /**
  * blogAnalytics.js
- * Blog-specific analytics tracker that writes aggregated metrics to Firestore & GA4.
- * Uses analytics_blog_daily collection (one document per blog per day).
+ * Blog-specific analytics tracker that writes aggregated metrics to GA4 & Vercel Analytics.
  *
  * PRIVACY:
  *   - No PII collected (no names, emails, IPs, passwords, or form content)
- *   - Only public, published article metadata (blogId, slug, category, date)
+ *   - Only public, published article metadata (blog_id, category, scroll_depth)
  *   - Draft, scheduled, and archived posts are NEVER tracked
  *
  * VIEW SEMANTICS:
  *   - `views` represents "Unique Blog Visits" (session-deduplicated once per blog post per session).
  *   - Consecutive reloads or re-navigations within the same session are deduplicated.
- *
- * ARCHITECTURE:
- *   Firestore doc ID: {blogId}_{YYYY-MM-DD}
- *   Increments counters atomically using FieldValue.increment()
- *   GA4 Custom Events fired safely via trackGA4Event adapter
- *   Fire-and-forget: never throws, never blocks the UI
+ */
+
 // ─── GA4 Safe Adapter ─────────────────────────────────────────────────────────
+import { getConsentCapabilities } from './privacyConsent.js';
+import { sanitizeEventName, sanitizeEventParams } from './analyticsMap.js';
+import { trackEvent } from './analytics.js';
 
 /**
  * Safe helper to send GA4 custom events without throwing or breaking the app.
  * Reuses existing gtag instance configured in index.html (Measurement ID: G-RN6FQWDQ6M).
- * Does not fire on localhost / 127.0.0.1.
+ * Strictly gated by approved production hostname, active analytics consent, and GPC.
  *
  * @param {string} eventName - Custom event name (e.g. blog_post_view, blog_scroll)
  * @param {Object} parameters - Minimal, non-PII params (blog_id, category, scroll_depth, etc.)
+ * @returns {boolean} True when dispatched, false when gated off.
  */
 function trackGA4Event(eventName, parameters = {}) {
   try {
-    if (typeof window === 'undefined') return;
-    if (typeof window.gtag !== 'function') return;
-    // Suppress in local development environment
-    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+    if (typeof window === 'undefined') return false;
+    if (!getConsentCapabilities().canTrackAnalytics) return false;
+    if (typeof window.gtag !== 'function') return false;
 
-    window.gtag('event', eventName, parameters);
-  } catch (err) {
-    // Fail silently: analytics failure must NEVER break the application
-    if (import.meta.env.DEV) console.debug('[GA4] Event tracking skipped:', err);
+    const cleanName = sanitizeEventName(eventName);
+    if (!cleanName) return false;
+
+    const cleanParams = sanitizeEventParams(parameters);
+    window.gtag('event', cleanName, cleanParams);
+    return true;
+  } catch {
+    return false;
   }
 }
 
 // ─── Seen-session guard ────────────────────────────────────────────────────────
-// Track which (blogId, event) pairs we've already sent this session
-// to avoid double-counting on React strict-mode double-mounts or re-navigations.
 const _fired = new Set();
 
 function hasFired(blogId, event) {
@@ -51,6 +51,10 @@ function hasFired(blogId, event) {
   if (_fired.has(key)) return true;
   _fired.add(key);
   return false;
+}
+
+export function resetBlogAnalyticsDedup() {
+  _fired.clear();
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────
@@ -62,9 +66,9 @@ function hasFired(blogId, event) {
  */
 export function trackBlogView(post) {
   if (!post?.id || post?.status !== 'published') return;
+  if (!getConsentCapabilities().canTrackAnalytics) return;
   if (hasFired(post.id, 'view')) return;
 
-  // Fire GA4 custom event
   trackGA4Event('blog_post_view', {
     blog_id: post.id,
     category: post.category || '',
@@ -78,16 +82,15 @@ export function trackBlogView(post) {
  */
 export function trackBlogScroll(post, depth) {
   if (!post?.id || post?.status !== 'published') return;
+  if (!getConsentCapabilities().canTrackAnalytics) return;
   const eventKey = `scroll_${depth}`;
   if (hasFired(post.id, eventKey)) return;
 
-  // GA4 event: blog_scroll
   trackGA4Event('blog_scroll', {
     blog_id: post.id,
     scroll_depth: depth,
   });
 
-  // GA4 event: blog_read_complete (when scroll reaches 100%)
   if (depth === 100) {
     trackGA4Event('blog_read_complete', {
       blog_id: post.id,
@@ -99,47 +102,45 @@ export function trackBlogScroll(post, depth) {
 /**
  * Track CTA button click on a blog post.
  */
-export function trackBlogCta(post, ctaName = 'book_demo') {
+export function trackBlogCta(post, ctaName = 'book_demo', position = 'end') {
   if (!post?.id || post?.status !== 'published') return;
+  if (!getConsentCapabilities().canTrackAnalytics) return;
 
-  // GA4 event: blog_cta_click
   trackGA4Event('blog_cta_click', {
     blog_id: post.id,
     cta_name: ctaName,
+    cta_position: position,
   });
 }
 
 /**
  * Track a share action on a blog post.
- * @param {Object} post
- * @param {string} method - 'copy' | 'twitter' | 'linkedin' | 'whatsapp' | 'native'
+ * Dispatches GA4 via trackGA4Event and Vercel Analytics via trackEvent({ skipGA4: true })
+ * so share events never double-fire in GA4.
  */
 export function trackBlogShare(post, method = 'unknown') {
   if (!post?.id || post?.status !== 'published') return;
+  if (!getConsentCapabilities().canTrackAnalytics) return;
 
-  // GA4 event: blog_share
   trackGA4Event('blog_share', {
     blog_id: post.id,
     share_method: method,
   });
 
-  // Also fire existing Vercel analytics event safely
-  try {
-    import('./analytics').then(({ trackEvent }) => {
-      trackEvent('blog_share', { blogId: post.id, method });
-    }).catch(() => {});
-  } catch { /* non-fatal */ }
+  trackEvent(
+    'blog_share',
+    { blog_id: post.id, share_method: method },
+    { skipGA4: true }
+  );
 }
 
 /**
  * Track a related article click.
- * @param {Object} post - Current post
- * @param {string} [relatedBlogId] - ID of target related article clicked
  */
 export function trackBlogRelated(post, relatedBlogId = null) {
   if (!post?.id || post?.status !== 'published') return;
+  if (!getConsentCapabilities().canTrackAnalytics) return;
 
-  // GA4 event: blog_related_click
   trackGA4Event('blog_related_click', {
     blog_id: post.id,
     ...(relatedBlogId ? { related_blog_id: relatedBlogId } : {}),
@@ -151,11 +152,9 @@ export function trackBlogRelated(post, relatedBlogId = null) {
  */
 export function trackBlogTagClick(post, tag) {
   if (!post?.id || post?.status !== 'published') return;
-  try {
-    import('./analytics').then(({ trackEvent }) => {
-      trackEvent('blog_tag_click', { blogId: post.id, tag });
-    }).catch(() => {});
-  } catch { /* non-fatal */ }
+  if (!getConsentCapabilities().canTrackAnalytics) return;
+
+  trackEvent('blog_tag_click', { blog_id: post.id, tag });
 }
 
 /**
@@ -163,26 +162,42 @@ export function trackBlogTagClick(post, tag) {
  */
 export function trackBlogCategoryClick(post) {
   if (!post?.id || post?.status !== 'published') return;
-  try {
-    import('./analytics').then(({ trackEvent }) => {
-      trackEvent('blog_category_click', { blogId: post.id, category: post.category });
-    }).catch(() => {});
-  } catch { /* non-fatal */ }
+  if (!getConsentCapabilities().canTrackAnalytics) return;
+
+  trackEvent('blog_category_click', { blog_id: post.id, category: post.category });
 }
 
 /**
- * Track public blog search queries.
- * @param {string} searchTerm
- * @param {number} resultCount
+ * Track blog category, tag, or reset filter changes (deduplicated via trackEvent).
  */
-export function trackBlogSearch(searchTerm, resultCount = 0) {
-  if (!searchTerm || typeof searchTerm !== 'string') return;
-  const cleanTerm = searchTerm.trim().slice(0, 100);
-  if (!cleanTerm) return;
-  trackGA4Event('blog_search', {
-    search_term: cleanTerm,
-    result_count: Number(resultCount) || 0,
-  });
+export function trackBlogFilter(filterType, filterValue, resultsCount = undefined) {
+  if (!filterType || typeof filterType !== 'string') return false;
+  if (!getConsentCapabilities().canTrackAnalytics) return false;
+
+  const payload = {
+    filter_type: filterType,
+    filter_value: filterValue || 'all',
+    source: 'blog_index',
+  };
+  if (typeof resultsCount === 'number' && Number.isFinite(resultsCount) && resultsCount >= 0) {
+    payload.results_count = Math.floor(resultsCount);
+  }
+
+  return trackEvent('blog_filter', payload, { dedupeWindowMs: 500 });
 }
 
-
+/**
+ * Track public blog search telemetry WITHOUT transmitting raw user-entered search queries.
+ * Emits only non-sensitive metadata: search_performed, search_length, and results_count.
+ */
+export function trackBlogSearch(searchTerm, resultCount = 0) {
+  if (!searchTerm || typeof searchTerm !== 'string') return false;
+  if (!getConsentCapabilities().canTrackAnalytics) return false;
+  const trimmed = searchTerm.trim();
+  if (!trimmed) return false;
+  return trackGA4Event('blog_search', {
+    search_performed: true,
+    search_length: Math.min(trimmed.length, 500),
+    results_count: Math.max(0, Math.floor(Number(resultCount) || 0)),
+  });
+}

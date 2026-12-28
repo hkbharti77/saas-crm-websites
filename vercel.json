@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/blog-post.js": {
+      "includeFiles": "dist/{index.html,404.html}"
+    }
+  },
   "crons": [
     {
       "path": "/api/publish-scheduled",
@@ -58,8 +63,7 @@
     {
       "source": "/blog-sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        { "key": "Content-Type", "value": "application/xml" }
       ]
     },
     {
@@ -84,15 +88,13 @@
     {
       "source": "/rss.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=1800" }
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" }
       ]
     },
     {
       "source": "/api/blog-sitemap",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        { "key": "Content-Type", "value": "application/xml" }
       ]
     },
     {
@@ -111,12 +113,6 @@
     },
     {
       "source": "/seo/(.*)",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
-    },
-    {
-      "source": "/unsubscribe",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
@@ -143,6 +139,24 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(self \"https://api.gyanvaniai.online\" \"https://api.gyanvaniai.com\"), geolocation=(self)" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }
+      ]
+    },
+    {
+      "source": "/unsubscribe",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+        { "key": "Pragma", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/unsubscribe/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+        { "key": "Pragma", "value": "no-cache" }
       ]
     }
   ],
@@ -172,19 +186,15 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/blog/:path*",
+      "source": "/blog/search",
       "destination": "/index.html"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/api/blog-post?slug=:path*"
     },
     {
       "source": "/category/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/admin/:path*",
       "destination": "/index.html"
     }
   ]

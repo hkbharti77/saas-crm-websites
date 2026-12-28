@@ -1,4 +1,5 @@
 import React from 'react';
+import { trackBookDemo } from '../utils/analytics';
 import { CheckCircle, Sparkles, HelpCircle, ArrowRight } from 'lucide-react';
 import './AEOAnswerBlock.css';
 
@@ -43,8 +44,12 @@ export default function AEOAnswerBlock({
     if (onCtaClick) {
       onCtaClick();
     } else {
+      trackBookDemo('aeo_answer_block');
       window.dispatchEvent(new CustomEvent('open-demo-modal', {
-        detail: { prefill: `Inquiry regarding: ${question}` }
+        detail: {
+          prefill: `Inquiry regarding: ${question}`,
+          source: 'aeo_answer_block',
+        }
       }));
     }
   };

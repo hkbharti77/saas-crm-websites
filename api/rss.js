@@ -1,101 +1,85 @@
-const SITE = 'https://www.gyanvaniai.com';
+import {
+  SITE_ORIGIN,
+  escapeXml,
+  stripHtml,
+  toRfc822,
+  fetchPublishedCmsPosts,
+  getLastGoodFeed,
+  setLastGoodFeed,
+  CmsFetchError,
+} from './_cms.js';
 
-function escapeXml(str = '') {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
+const CACHE_KEY = 'blog-rss-xml';
+const CONTENT_TYPE = 'application/rss+xml; charset=utf-8';
 
-function toRfc822(value) {
-  if (!value) return new Date().toUTCString();
-  const d = new Date(value);
-  if (!Number.isNaN(d.getTime())) return d.toUTCString();
-  return new Date().toUTCString();
-}
+export function buildRssXml(posts = []) {
+  let latestTimestampMs = null;
 
-function stripHtml(html = '') {
-  return String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const items = posts.map((post) => {
+    const link = escapeXml(post._canonicalUrl);
+    const title = escapeXml(post.seoTitle || post.title || 'Untitled');
+    const rawDesc = (post.seoDescription || post.excerpt || stripHtml(post.content || '')).slice(0, 300);
+    const description = escapeXml(rawDesc);
+
+    const dateSource = post.publishedAt || post.createdAt || post.updatedAt || post.date;
+    const pubDate = toRfc822(dateSource);
+    if (pubDate) {
+      const ms = new Date(pubDate).getTime();
+      if (!Number.isNaN(ms) && (latestTimestampMs === null || ms > latestTimestampMs)) {
+        latestTimestampMs = ms;
+      }
+    }
+
+    const pubDateTag = pubDate ? `\n      <pubDate>${pubDate}</pubDate>` : '';
+
+    return `    <item>\n      <title>${title}</title>\n      <link>${link}</link>\n      <description>${description}</description>${pubDateTag}\n      <guid isPermaLink="true">${link}</guid>\n    </item>`;
+  });
+
+  const lastBuildDate =
+    latestTimestampMs !== null ? new Date(latestTimestampMs).toUTCString() : new Date().toUTCString();
+  const itemsBlock = items.length ? `\n${items.join('\n')}` : '';
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Gyan VaniAi Blog - AI CRM &amp; Automation Insights</title>\n    <link>${SITE_ORIGIN}/blog</link>\n    <description>Latest insights on AI CRM, WhatsApp Coexistence, RAG pipelines, and enterprise automation from Gyan VaniAi.</description>\n    <language>en-us</language>\n    <lastBuildDate>${lastBuildDate}</lastBuildDate>\n    <atom:link href="${SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml" />${itemsBlock}\n  </channel>\n</rss>`;
 }
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
   if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET, OPTIONS');
     return res.status(405).send('Method not allowed');
   }
 
   try {
-    const cmsApiBase = (
-      process.env.VITE_BACKEND_URL ||
-      process.env.VITE_API_URL ||
-      process.env.VITE_CMS_API_URL ||
-      process.env.CMS_API_URL ||
-      process.env.BACKEND_URL ||
-      'http://localhost:5000'
-    ).replace(/\/+$/, '');
-    const apiRes = await fetch(`${cmsApiBase}/api/public/posts?limit=100`);
-    let posts = [];
-    if (apiRes.ok) {
-      const data = await apiRes.json();
-      posts = data.posts || [];
-    }
+    const { posts } = await fetchPublishedCmsPosts();
+    const xml = buildRssXml(posts);
+    setLastGoodFeed(CACHE_KEY, xml, CONTENT_TYPE);
 
-    const items = posts.map((post) => {
-      const slug = post.slugId || post.slug || post.id;
-      const link = `${SITE}/blog/${slug}`;
-      const description = escapeXml(
-        (post.seoDescription || post.excerpt || stripHtml(post.content || '')).slice(0, 300)
-      );
-      return `    <item>
-      <title>${escapeXml(post.seoTitle || post.title || 'Untitled')}</title>
-      <link>${link}</link>
-      <description>${description}</description>
-      <pubDate>${toRfc822(post.publishedAt || post.createdAt || post.date)}</pubDate>
-      <guid isPermaLink="true">${link}</guid>
-    </item>`;
-    });
-
-    const serviceItems = `
-    <item>
-      <title>WhatsApp Coexistence Mode: Run Phone App and AI CRM on Same Number</title>
-      <link>${SITE}/services/whatsapp-coexistence</link>
-      <description>Meta's official Coexistence mode shipped by Gyan VaniAi. Run your WhatsApp Business mobile app and AI CRM simultaneously with real-time bidirectional sync.</description>
-      <pubDate>${new Date().toUTCString()}</pubDate>
-      <guid>${SITE}/services/whatsapp-coexistence</guid>
-    </item>`;
-
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Gyan VaniAi Blog - AI CRM &amp; Automation Insights</title>
-    <link>${SITE}/blog</link>
-    <description>Latest insights on AI CRM, WhatsApp Coexistence, RAG pipelines, and enterprise automation from Gyan VaniAi.</description>
-    <language>en-us</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-${items.join('\n')}
-${serviceItems}
-  </channel>
-</rss>`;
-
-    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+    res.setHeader('Content-Type', CONTENT_TYPE);
+    res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+    res.setHeader('X-Feed-Cache', 'FRESH');
     return res.status(200).send(xml);
   } catch (err) {
-    console.error('rss error:', err);
-    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
-    return res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>Gyan VaniAi Blog</title>
-<link>${SITE}/blog</link>
-<description>Gyan VaniAi insights</description>
-</channel></rss>`);
+    const errorCode = err instanceof CmsFetchError ? err.code : 'CMS_ERROR';
+    const status = err instanceof CmsFetchError ? err.httpStatus : 502;
+    console.error('rss upstream failure:', errorCode);
+
+    const stale = getLastGoodFeed(CACHE_KEY);
+    if (stale) {
+      res.setHeader('Content-Type', stale.contentType);
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      res.setHeader('X-Feed-Cache', 'STALE');
+      return res.status(200).send(stale.xml);
+    }
+
+    res.setHeader('Content-Type', CONTENT_TYPE);
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    return res.status(status).send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<error>\n  <code>${escapeXml(errorCode)}</code>\n  <message>RSS feed is temporarily unavailable.</message>\n  <site>${escapeXml(SITE_ORIGIN)}</site>\n</error>`
+    );
   }
 }

@@ -1,4 +1,5 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { trackPricingView, trackPricingViewModeChange } from '../utils/analytics';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ShieldCheck, CreditCard, RefreshCcw, Gauge } from 'lucide-react';
@@ -45,6 +46,13 @@ export default function PricingPage() {
 
   const activeMode = resolvePricingViewMode(searchParams.get('view'));
   const isPartnerships = activeMode === PRICING_VIEW_MODES.PARTNERSHIPS;
+  const hasTrackedViewRef = useRef(false);
+
+  useEffect(() => {
+    if (hasTrackedViewRef.current) return;
+    hasTrackedViewRef.current = true;
+    trackPricingView({ source: 'pricing_page', view_mode: activeMode });
+  }, [activeMode]);
 
   const schema = [
     softwareAppSchema(),
@@ -55,6 +63,7 @@ export default function PricingPage() {
 
   const handleModeChange = (nextMode) => {
     if (nextMode === activeMode) return;
+    trackPricingViewModeChange(activeMode, nextMode);
     const nextParams = new URLSearchParams(searchParams);
     if (nextMode === PRICING_VIEW_MODES.PARTNERSHIPS) {
       nextParams.delete('view');
@@ -221,7 +230,7 @@ export default function PricingPage() {
             animate={panelMotion.animate}
             exit={panelMotion.exit}
           >
-            <Pricing />
+            <Pricing trackViewOnIntersect={false} />
 
             {/* Detailed per-plan breakdown links */}
             <div className="container pricing-page-links">

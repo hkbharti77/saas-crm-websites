@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react';
 import FestiveParticles from './FestiveParticles';
 import { getSafeCampaignUrl } from '../config/CampaignConfig';
 import { useCampaignStatus } from '../hooks/useCampaignStatus';
+import { trackBookDemo } from '../utils/analytics';
 import './NewYearAnnouncement.css';
 
 export default function NewYearAnnouncement() {
@@ -28,7 +29,8 @@ export default function NewYearAnnouncement() {
   const handleActionClick = (e) => {
     if (isDemoModal) {
       e.preventDefault();
-      window.dispatchEvent(new CustomEvent('open-demo-modal'));
+      trackBookDemo('new_year_announcement');
+      window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source: 'new_year_announcement' } }));
     }
   };
 

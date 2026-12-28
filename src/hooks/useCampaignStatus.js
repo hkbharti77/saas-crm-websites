@@ -170,9 +170,9 @@ function isPopupSuppressedByRule(campaign, campaignKey) {
 export function useCampaignStatus() {
   const [state, setState] = useState(sharedCampaignState);
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [barDismissed, setBarDismissed] = useState(false);
-  const [popupDismissed, setPopupDismissed] = useState(false);
-  const [popupShownThisView, setPopupShownThisView] = useState(false);
+  const [dismissedBarKey, setDismissedBarKey] = useState(null);
+  const [dismissedPopupKey, setDismissedPopupKey] = useState(null);
+  const [shownPopupKey, setShownPopupKey] = useState(null);
 
   // Subscribe to shared store & fetch once
   useEffect(() => {
@@ -194,19 +194,7 @@ export function useCampaignStatus() {
 
   const campaign = state.campaign;
   const campaignKey = campaign?.slug || campaign?.id || 'default';
-
-  // Sync dismissal and popup cooldown state using CMS-defined refresh/reopen controls
-  useEffect(() => {
-    if (!campaign) {
-      setBarDismissed(false);
-      setPopupDismissed(false);
-      setPopupShownThisView(false);
-      return;
-    }
-
-    setBarDismissed(isBarSuppressedByRule(campaign, campaignKey));
-    setPopupDismissed(isPopupSuppressedByRule(campaign, campaignKey));
-  }, [campaign, campaignKey, state.fetchedAt]);
+  const campaignStateKey = `${campaignKey}:${state.fetchedAt || 0}`;
 
   const dismissBar = useCallback(() => {
     const bar = campaign?.announcement || {};
@@ -216,8 +204,8 @@ export function useCampaignStatus() {
     } else if (!(bar.showAgainOnRefresh && bar.showAgainOnReopen)) {
       writeStorage('local', key, '1');
     }
-    setBarDismissed(true);
-  }, [campaign, campaignKey]);
+    setDismissedBarKey(campaignStateKey);
+  }, [campaign, campaignKey, campaignStateKey]);
 
   const markPopupShown = useCallback(() => {
     const popup = campaign?.popup || {};
@@ -227,8 +215,8 @@ export function useCampaignStatus() {
     } else if (!(popup.showOnRefresh && popup.showOnReopen)) {
       writeStorage('local', key, String(Date.now()));
     }
-    setPopupShownThisView(true);
-  }, [campaign, campaignKey]);
+    setShownPopupKey(campaignStateKey);
+  }, [campaign, campaignKey, campaignStateKey]);
 
   const dismissPopup = useCallback(() => {
     const popup = campaign?.popup || {};
@@ -238,17 +226,23 @@ export function useCampaignStatus() {
     } else if (!(popup.showOnRefresh && popup.showOnReopen)) {
       writeStorage('local', key, String(Date.now()));
     }
-    setPopupDismissed(true);
-    setPopupShownThisView(true);
-  }, [campaign, campaignKey]);
+    setDismissedPopupKey(campaignStateKey);
+    setShownPopupKey(campaignStateKey);
+  }, [campaign, campaignKey, campaignStateKey]);
 
   const flags = resolveActiveFlags(campaign, nowMs);
   const computedISTYear = getISTYear(nowMs);
-  const barSuppressedNow = barDismissed || isBarSuppressedByRule(campaign, campaignKey);
-  const popupSuppressedNow =
-    popupDismissed ||
-    popupShownThisView ||
-    isPopupSuppressedByRule(campaign, campaignKey);
+  const barSuppressedNow = Boolean(
+    campaign &&
+      (dismissedBarKey === campaignStateKey ||
+        isBarSuppressedByRule(campaign, campaignKey))
+  );
+  const popupSuppressedNow = Boolean(
+    campaign &&
+      (dismissedPopupKey === campaignStateKey ||
+        shownPopupKey === campaignStateKey ||
+        isPopupSuppressedByRule(campaign, campaignKey))
+  );
 
   return {
     loading: !state.loaded,

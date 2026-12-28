@@ -194,7 +194,11 @@ export default function Footer({
               <button
                 type="button"
                 className="footer-link footer-demo-link"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-live-demo'))}
+                onClick={() =>
+                  window.dispatchEvent(
+                    new CustomEvent('open-live-demo', { detail: { source: 'footer' } })
+                  )
+                }
               >
                 Live CRM Demo (7-Day Trial)
               </button>

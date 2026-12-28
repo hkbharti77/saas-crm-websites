@@ -6,7 +6,7 @@ import {
   RETENTION_SCHEDULES,
   TELEMETRY_PROVIDERS,
   TERMS_SECTIONS,
-} from '../config/legalDocumentsConfig';
+} from '../config/legalDocumentsConfig.js';
 
 const PAGE_WIDTH = 595.28; // A4 width in pt
 const PAGE_HEIGHT = 841.89; // A4 height in pt

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { trackBookDemo } from '../utils/analytics';
 import {
   HeartPulse,
   ShieldCheck,
@@ -83,7 +84,8 @@ export default function HealthcarePage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('healthcare_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'healthcare_page' } }));
   };
 
   const faqs = [

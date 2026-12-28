@@ -1,4 +1,4 @@
-import { formatDualCurrencyPrice } from '../utils/formatPricing';
+import { formatDualCurrencyPrice } from '../utils/formatPricing.js';
 
 /**
  * Pure structured data for /compare Hub and head-to-head GEO Comparison pages.

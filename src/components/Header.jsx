@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import ThemePicker from './ThemePicker';
 import { prefetchRoute, prefetchModal } from '../utils/routePrefetch';
+import { trackBookDemo } from '../utils/analytics';
 import './Header.css';
 
 /* ── Solutions 3-Column Categorized Data ──────────────────── */
@@ -274,15 +275,16 @@ export default function Header() {
     setMobileExpanded((prev) => (prev === name ? null : name));
   };
 
-  const handleOpenLiveDemo = () => {
+  const handleOpenLiveDemo = (source = 'header') => {
     closeAll();
-    window.dispatchEvent(new CustomEvent('open-live-demo'));
+    window.dispatchEvent(new CustomEvent('open-live-demo', { detail: { source } }));
   };
 
-  const handleBookDemo = (e) => {
+  const handleBookDemo = (e, source = 'header') => {
     if (e) e.preventDefault();
     closeAll();
-    window.dispatchEvent(new CustomEvent('open-demo-modal'));
+    trackBookDemo(source);
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source } }));
   };
 
   // Determine active states for parent category dropdowns
@@ -543,7 +545,7 @@ export default function Header() {
             <button
               type="button"
               className="hdr-live-demo-link"
-              onClick={handleOpenLiveDemo}
+              onClick={() => handleOpenLiveDemo('header_desktop')}
               onMouseEnter={() => prefetchModal('demo')}
               onFocus={() => prefetchModal('demo')}
               aria-label="Open 7-Day Live Demo Sandbox"
@@ -561,7 +563,7 @@ export default function Header() {
             <button
               type="button"
               className="hdr-primary-cta"
-              onClick={handleBookDemo}
+              onClick={(e) => handleBookDemo(e, 'header_desktop')}
               onMouseEnter={() => prefetchModal('contact')}
               onFocus={() => prefetchModal('contact')}
               aria-label="Book a Demo"
@@ -770,7 +772,7 @@ export default function Header() {
             <button
               type="button"
               className="hdr-mobile-demo-btn"
-              onClick={handleOpenLiveDemo}
+              onClick={() => handleOpenLiveDemo('header_mobile')}
             >
               <Sparkles size={16} aria-hidden="true" />
               <span>Live Demo Sandbox</span>
@@ -780,7 +782,7 @@ export default function Header() {
             <button
               type="button"
               className="hdr-mobile-cta-btn"
-              onClick={handleBookDemo}
+              onClick={(e) => handleBookDemo(e, 'header_mobile')}
               aria-label="Book a Demo"
             >
               <span>Book a Demo</span>

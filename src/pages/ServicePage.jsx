@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 
 const serviceData = {
   'crm-development': {
@@ -92,9 +93,16 @@ export default function ServicePage() {
         <div style={{ textAlign: 'center' }}>
           <h2 className="h3" style={{ marginBottom: '1.5rem', color: 'var(--text-primary)' }}>Ready to get started?</h2>
           <button 
-            onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal', {
-              detail: { prefill: `I am interested in your ${service.title} services. Please provide more information.` }
-            }))}
+            onClick={() => {
+              const source = `service_${service.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`;
+              trackBookDemo(source);
+              window.dispatchEvent(new CustomEvent('open-demo-modal', {
+                detail: {
+                  prefill: `I am interested in your ${service.title} services. Please provide more information.`,
+                  source,
+                }
+              }));
+            }}
             className="btn btn-primary" 
             style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '12px' }}
           >

@@ -9,7 +9,7 @@ import {
   saveRecentSearch,
   clearRecentSearches,
 } from '../utils/searchEngine';
-import { trackBlogSearch } from '../utils/blogAnalytics';
+import { trackBlogFilter, trackBlogSearch } from '../utils/blogAnalytics';
 import { API_BASE_URL } from '../config/apiConfig';
 import './BlogSearch.css';
 
@@ -27,6 +27,7 @@ export default function BlogSearch() {
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   const debounceTimerRef = useRef(null);
+  const lastTrackedSearchRef = useRef('');
 
   // Sync state when URL query param changes
   useEffect(() => {
@@ -83,16 +84,24 @@ export default function BlogSearch() {
     });
   }, [blogs, debouncedQuery, selectedCategory, selectedTag]);
 
-  // Track search analytics and save recent searches in useEffect
+  // Track non-sensitive search telemetry once results settle (never transmits raw search text)
   useEffect(() => {
-    if (debouncedQuery.trim()) {
-      trackBlogSearch(debouncedQuery.trim(), searchResults.length);
-      saveRecentSearch(debouncedQuery.trim());
-      queueMicrotask(() => {
-        setRecentSearches(getRecentSearches());
-      });
+    const trimmed = debouncedQuery.trim();
+    if (!trimmed) {
+      lastTrackedSearchRef.current = '';
+      return;
     }
-  }, [debouncedQuery, searchResults.length]);
+    if (loading) return;
+    const dedupeKey = `${trimmed}:${searchResults.length}`;
+    if (lastTrackedSearchRef.current === dedupeKey) return;
+    lastTrackedSearchRef.current = dedupeKey;
+
+    trackBlogSearch(trimmed, searchResults.length);
+    saveRecentSearch(trimmed);
+    queueMicrotask(() => {
+      setRecentSearches(getRecentSearches());
+    });
+  }, [debouncedQuery, loading, searchResults.length]);
 
 
   // Suggestions derived from published titles, categories, tags
@@ -230,7 +239,12 @@ export default function BlogSearch() {
                 key={cat}
                 type="button"
                 className={`filter-tab ${selectedCategory === cat ? 'active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  if (cat === selectedCategory) return;
+                  setSelectedCategory(cat);
+                  const count = searchAndRank(blogs, debouncedQuery, { category: cat, tag: selectedTag }).length;
+                  trackBlogFilter('category', cat, count);
+                }}
               >
                 {cat}
               </button>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { 
   generateHreflangTags, 
@@ -181,6 +181,14 @@ export default function SEOHead({
     '@graph': graphNodes,
   };
 
+  // Ensure no stale canonical or JSON-LD schema (e.g. from index.html or a previous article)
+  // remains active in <head> when navigating to a noindex / 404 / unsubscribe page.
+  useEffect(() => {
+    if (!noindex || typeof document === 'undefined' || !document.head) return;
+    document.head.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
+    document.head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove());
+  }, [noindex]);
+
   return (
     <Helmet>
       {/* Primary Meta Tags */}
@@ -272,9 +280,11 @@ export default function SEOHead({
       {hreflangs.length > 0 && <link rel="alternate" hrefLang="x-default" href={effectiveCanonical} />}
 
       {/* Unified Structured Data (Schema.org @graph JSON-LD) */}
-      <script type="application/ld+json">
-        {JSON.stringify(unifiedJsonLd, null, 0)}
-      </script>
+      {!noindex && (
+        <script type="application/ld+json">
+          {JSON.stringify(unifiedJsonLd, null, 0)}
+        </script>
+      )}
 
       {/* LCP Image Preload */}
       {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchPriority="high" />}

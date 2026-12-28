@@ -32,6 +32,7 @@ const About = lazy(() => import('./pages/About'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
 const PlanDetailPage = lazy(() => import('./pages/PlanDetailPage'));
 const Security = lazy(() => import('./pages/Security'));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
 const TelegramBotRedirect = lazy(() => import('./pages/TelegramBotRedirect'));
 const IvrSolutionsPage = lazy(() => import('./pages/IvrSolutionsPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -55,6 +56,7 @@ import './App.css';
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useGAPageViews, sanitizeUrlPath } from './hooks/useGAPageViews';
+import { getConsentCapabilities } from './utils/privacyConsent.js';
 
 const DemoModal = lazy(() => import('./components/DemoModal'));
 // Lazy: pulls react-phone-number-input (~210KB) — only loaded when the modal is actually opened
@@ -112,8 +114,9 @@ function App() {
     prefetchAllIdleRoutes();
   }, []);
 
-  // Vercel Analytics: Data-minimization middleware enforcing dual-layer path & query sanitization
+  // Vercel Analytics: Data-minimization middleware enforcing consent, environment & URL sanitization
   const handleVercelBeforeSend = (event) => {
+    if (!getConsentCapabilities().canTrackAnalytics) return null;
     if (!event || !event.url) return event;
     try {
       const urlObj = new URL(event.url, window.location.origin);
@@ -132,34 +135,28 @@ function App() {
   const [isLiveDemoOpen, setIsLiveDemoOpen] = useState(false);
   const [modalPrefill, setModalPrefill] = useState('');
   const [modalInquiryType, setModalInquiryType] = useState('');
+  const [modalSource, setModalSource] = useState('');
+  const [modalPlanName, setModalPlanName] = useState('');
+  const [modalBillingCycle, setModalBillingCycle] = useState('');
+  const [liveDemoSource, setLiveDemoSource] = useState('unknown');
   const hasTriggeredRef = useRef({});
   const lastUrlTriggerRef = useRef('');
+  const isLiveDemoOpenRef = useRef(false);
 
-  // DPDP Act 2023 / GDPR Gating: Only mount Vercel Analytics if affirmative consent is present
+  // DPDP Act 2023 / GDPR / GPC Gating: Only mount Vercel Analytics & Speed Insights on approved production host with affirmative Analytics consent
   const [hasAnalyticsConsent, setHasAnalyticsConsent] = useState(() => {
-    try {
-      if (typeof window !== 'undefined') {
-        const saved = localStorage.getItem('gyanvaniai_cookie_consent');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return Boolean(parsed?.preferences?.analytics);
-        }
-      }
-    } catch {
-      /* ignore */
-    }
-    return false;
+    if (typeof window === 'undefined') return false;
+    return getConsentCapabilities().canTrackAnalytics;
   });
 
   useEffect(() => {
-    const handleConsentUpdate = (e) => {
-      if (e?.detail?.preferences) {
-        setHasAnalyticsConsent(Boolean(e.detail.preferences.analytics));
-      }
+    const handleConsentUpdate = () => {
+      setHasAnalyticsConsent(getConsentCapabilities().canTrackAnalytics);
     };
+    handleConsentUpdate();
     window.addEventListener('cookie-consent-updated', handleConsentUpdate);
     return () => window.removeEventListener('cookie-consent-updated', handleConsentUpdate);
-  }, []);
+  }, [location.pathname]);
 
   // Canonical host enforcement: redirect old domain or non-www to canonical https://www.gyanvaniai.com
   useEffect(() => {
@@ -184,6 +181,7 @@ function App() {
         import('./components/ContactModal').catch(() => {});
         const modalTimer = setTimeout(() => {
           lastUrlTriggerRef.current = triggerKey;
+          setModalSource('hash_contact');
           setIsDemoModalOpen(true);
         }, 0);
         return () => clearTimeout(modalTimer);
@@ -239,10 +237,11 @@ function App() {
 
   // Auto-open Book a Demo modal when user scrolls past 75% on any page
   useEffect(() => {
-    // Exclude admin, internal SEO telemetry, and blog pages
+    // Exclude admin, internal SEO telemetry, unsubscribe, and blog pages
     if (
       location.pathname.startsWith('/admin') ||
       location.pathname.startsWith('/seo/') ||
+      location.pathname.startsWith('/unsubscribe') ||
       location.pathname.startsWith('/blog')
     ) return;
 
@@ -268,6 +267,7 @@ function App() {
               const sessionKey = `demo_modal_75_${currentPath}`;
               if (!sessionStorage.getItem(sessionKey)) {
                 sessionStorage.setItem(sessionKey, 'true');
+                setModalSource('scroll_75_auto');
                 setIsDemoModalOpen(true);
               }
             }
@@ -293,10 +293,16 @@ function App() {
         setModalPrefill('');
       }
       setModalInquiryType(e?.detail?.inquiryType || '');
+      setModalSource(e?.detail?.source || 'website_connect_modal');
+      setModalPlanName(e?.detail?.planName || '');
+      setModalBillingCycle(e?.detail?.billingCycle || '');
       setIsDemoModalOpen(true);
     };
 
-    const handleLiveDemoOpen = () => {
+    const handleLiveDemoOpen = (e) => {
+      if (isLiveDemoOpenRef.current) return;
+      isLiveDemoOpenRef.current = true;
+      setLiveDemoSource(e?.detail?.source || 'unknown');
       setIsLiveDemoOpen(true);
     };
 
@@ -399,6 +405,7 @@ function App() {
                   <Route path="/pricing" element={<PricingPage />} />
                   <Route path="/pricing/:planId" element={<PlanDetailPage />} />
                   <Route path="/security" element={<Security />} />
+                  <Route path="/unsubscribe" element={<Unsubscribe />} />
                   <Route path="/telegram" element={<TelegramBotRedirect />} />
                   <Route path="/telegram-bot" element={<TelegramBotRedirect />} />
                   <Route path="/bot" element={<TelegramBotRedirect />} />
@@ -421,6 +428,9 @@ function App() {
                 setIsDemoModalOpen(false);
                 setModalPrefill('');
                 setModalInquiryType('');
+                setModalSource('');
+                setModalPlanName('');
+                setModalBillingCycle('');
                 lastUrlTriggerRef.current = '';
                 if (location.pathname === '/' && location.hash === '#contact') {
                   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -429,6 +439,9 @@ function App() {
               }}
               prefillMessage={modalPrefill}
               prefillInquiryType={modalInquiryType}
+              prefillSource={modalSource}
+              prefillPlanName={modalPlanName}
+              prefillBillingCycle={modalBillingCycle}
             />
           </Suspense>
         )}
@@ -436,7 +449,11 @@ function App() {
           <Suspense fallback={null}>
             <DemoModal
               isOpen={isLiveDemoOpen}
-              onClose={() => setIsLiveDemoOpen(false)}
+              source={liveDemoSource}
+              onClose={() => {
+                isLiveDemoOpenRef.current = false;
+                setIsLiveDemoOpen(false);
+              }}
             />
           </Suspense>
         )}
@@ -444,7 +461,7 @@ function App() {
         <TelegramBotWidget />
         <WhatsappBotWidget />
         <NewYearPopup />
-        <Analytics beforeSend={handleVercelBeforeSend} />
+        {hasAnalyticsConsent && <Analytics beforeSend={handleVercelBeforeSend} />}
         {hasAnalyticsConsent && <SpeedInsights />}
       </div>
     </ThemeProvider>

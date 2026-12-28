@@ -13,7 +13,7 @@ import {
   Activity,
   CheckCircle2,
 } from 'lucide-react';
-import { trackBookDemo } from '../utils/analytics';
+import { trackBookDemo, trackWhatsAppClick } from '../utils/analytics';
 import { useTheme } from '../context/ThemeContext';
 import {
   motion,
@@ -238,7 +238,7 @@ export default function Hero({
     if (onBookDemo) {
       onBookDemo();
     } else {
-      window.dispatchEvent(new CustomEvent('open-demo-modal'));
+      window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source } }));
     }
   };
 
@@ -455,6 +455,7 @@ export default function Hero({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('hero')}
                     className="btn hero-btn-whatsapp"
                     title="Chat with Gyan VaniAi WhatsApp AI Agent"
                   >
@@ -551,12 +552,19 @@ export default function Hero({
             <div className="hero-trust-bar">
               <div
                 className="trust-item"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-live-demo'))}
+                onClick={() =>
+                  window.dispatchEvent(
+                    new CustomEvent('open-live-demo', { detail: { source: 'hero_trust_bar' } })
+                  )
+                }
                 title="Click to view 7-Day Demo Terms"
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) =>
-                  e.key === 'Enter' && window.dispatchEvent(new CustomEvent('open-live-demo'))
+                  e.key === 'Enter' &&
+                  window.dispatchEvent(
+                    new CustomEvent('open-live-demo', { detail: { source: 'hero_trust_bar' } })
+                  )
                 }
               >
                 <span className="trust-dot"></span>

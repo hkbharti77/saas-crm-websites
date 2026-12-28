@@ -404,7 +404,7 @@ export {
   formatDualCurrencyPrice,
   formatPlanDualPrice,
   formatPlanYearlyTotals,
-} from '../utils/formatPricing';
+} from '../utils/formatPricing.js';
 
 export function formatPrice(amount, currency) {
   if (amount === null || amount === undefined) return null;

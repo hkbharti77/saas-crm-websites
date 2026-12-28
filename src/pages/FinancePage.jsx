@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   ShieldCheck,
   Lock,
@@ -82,7 +83,8 @@ export default function FinancePage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('finance_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'finance_page' } }));
   };
 
   const faqs = [

@@ -1,0 +1,648 @@
+{
+  "totalCaptured": 127,
+  "analyticsRequestsOnLocalhost": [],
+  "leakedTokenCount": 0,
+  "events": [
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/posts/non-existent-qa-test-article",
+      "status": 404
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/posts/non-existent-qa-test-article",
+      "status": 404
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/posts/non-existent-qa-test-article",
+      "status": 404
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/posts/non-existent-qa-test-article",
+      "status": 404
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/posts/non-existent-qa-test-article",
+      "status": 404
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://ipapi.co/json/",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://freeipapi.com/api/json",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://ipapi.co/json/",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://freeipapi.com/api/json",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://purecatamphetamine.github.io/country-flag-icons/3x2/IN.svg",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://purecatamphetamine.github.io/country-flag-icons/3x2/IN.svg",
+      "method": "GET"
+    },
+    {
+      "type": "mock_contact",
+      "url": "/api/public/contact",
+      "method": "POST",
+      "status": 500
+    },
+    {
+      "type": "mock_contact",
+      "url": "/api/public/contact",
+      "method": "POST",
+      "status": 429
+    },
+    {
+      "type": "mock_contact",
+      "url": "/api/public/contact",
+      "method": "POST",
+      "status": "network_error"
+    },
+    {
+      "type": "mock_contact",
+      "url": "/api/public/contact",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://purecatamphetamine.github.io/country-flag-icons/3x2/IN.svg",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://purecatamphetamine.github.io/country-flag-icons/3x2/IN.svg",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "external_blocked",
+      "url": "https://purecatamphetamine.github.io/country-flag-icons/3x2/IN.svg",
+      "method": "GET"
+    },
+    {
+      "type": "mock_api",
+      "url": "/api/public/campaigns/active",
+      "status": 200
+    },
+    {
+      "type": "external_blocked",
+      "url": "http://localhost:5000/api/public/site-settings/theme",
+      "method": "GET"
+    },
+    {
+      "type": "mock_privacy_request",
+      "url": "/api/public/privacy-requests",
+      "method": "POST",
+      "status": 200,
+      "leakedToken": false
+    }
+  ]
+}

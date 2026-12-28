@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   ShoppingBag,
   ShoppingCart,
@@ -79,7 +80,8 @@ export default function RetailPage() {
   };
 
   const handleOpenDemo = (prefill) => {
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackBookDemo('retail_page');
+    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill, source: 'retail_page' } }));
   };
 
   const faqs = [

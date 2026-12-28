@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo } from '../utils/analytics';
 import {
   COMPARISON_CATEGORIES,
   CURRENCY_DISPLAY_MODES,
@@ -47,11 +48,14 @@ export default function ComparisonDetailPage({ comparison }) {
   ];
 
   const handleOpenDemo = () => {
+    const source = comparison?.slug ? `comparison_${comparison.slug}` : 'comparison_page';
+    trackBookDemo(source);
     window.dispatchEvent(
       new CustomEvent('open-demo-modal', {
         detail: {
           inquiryType: comparison.ctaInquiryType,
           prefillMessage: comparison.ctaPrefill,
+          source,
         },
       })
     );

@@ -1,5 +1,6 @@
 import React from 'react';
 import SeoHead from '../components/SeoHead';
+import { trackBookDemo, trackEmailClick } from '../utils/analytics';
 import { ArrowRight, ShieldCheck, Key, Users, Lock, Server, Database, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './Security.css';
@@ -31,10 +32,20 @@ export default function Security() {
               Security is considered throughout the Gyan VaniAi platform, from authentication and access control to application workflows and data handling.
             </p>
             <div className="sec-hero-ctas">
-              <button onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))} className="btn btn-primary">
+              <button
+                onClick={() => {
+                  trackBookDemo('security_hero');
+                  window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source: 'security_hero' } }));
+                }}
+                className="btn btn-primary"
+              >
                 Talk to Our Team
               </button>
-              <a href="mailto:contact@gyanvaniai.com" className="btn btn-secondary">
+              <a
+                href="mailto:contact@gyanvaniai.com"
+                onClick={() => trackEmailClick('security_hero')}
+                className="btn btn-secondary"
+              >
                 Contact Support
               </a>
             </div>
@@ -215,7 +226,14 @@ export default function Security() {
           <div className="sec-container sec-cta">
             <h2>Have questions about security?</h2>
             <p>Talk with our team about your security, privacy, and implementation requirements.</p>
-            <button onClick={() => window.dispatchEvent(new CustomEvent('open-demo-modal'))} className="btn btn-primary" style={{ marginTop: '1.5rem' }}>
+            <button
+              onClick={() => {
+                trackBookDemo('security_bottom_cta');
+                window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { source: 'security_bottom_cta' } }));
+              }}
+              className="btn btn-primary"
+              style={{ marginTop: '1.5rem' }}
+            >
               Talk to Our Team
             </button>
           </div>

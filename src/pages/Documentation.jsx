@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { trackEmailClick } from '../utils/analytics';
 import { ArrowRight, BookOpen, Layers, Bot, MessageSquare, Zap, LifeBuoy, Code2 } from 'lucide-react';
 import './Documentation.css';
 
@@ -171,7 +172,7 @@ export default function Documentation() {
                 <h2>Support</h2>
               </div>
               <div className="doc-items">
-                <a href="mailto:contact@gyanvaniai.com" className="doc-item">
+                <a href="mailto:contact@gyanvaniai.com" onClick={() => trackEmailClick('documentation_support')} className="doc-item">
                   <div className="doc-item-content">
                     <h3>Contact Technical Support</h3>
                     <p>Get direct architectural assistance from our engineering team.</p>

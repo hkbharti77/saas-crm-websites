@@ -18,33 +18,16 @@ import {
 import { getVisitorGeo } from '../utils/geoDetection';
 import { BACKEND_URL } from '../config/apiConfig';
 import { MOTION_EASE } from '../lib/motion.config';
+import {
+  COOKIE_CONSENT_KEY,
+  ESSENTIAL_PREFS,
+  ALL_PREFS,
+  BALANCED_PREFS,
+  hasAnyOptionalConsent,
+  isGpcActive,
+  resolveEffectiveConsent,
+} from '../utils/privacyConsent.js';
 import './CookieConsentBanner.css';
-
-const COOKIE_CONSENT_KEY = 'gyanvaniai_cookie_consent';
-
-const ESSENTIAL_PREFS = {
-  necessary: true,
-  functional: false,
-  analytics: false,
-  sessionReplay: false,
-  marketing: false,
-};
-
-const ALL_PREFS = {
-  necessary: true,
-  functional: true,
-  analytics: true,
-  sessionReplay: true,
-  marketing: true,
-};
-
-const BALANCED_PREFS = {
-  necessary: true,
-  functional: true,
-  analytics: true,
-  sessionReplay: false,
-  marketing: false,
-};
 
 const COOKIE_CATEGORIES = [
   {
@@ -64,8 +47,8 @@ const COOKIE_CATEGORIES = [
     key: 'functional',
     label: 'Functional',
     shortLabel: 'Functional',
-    summary: 'Saved theme mode, language & form convenience',
-    description: 'Enables enhanced features: theme preferences, language settings, form auto-fill, and media embeds.',
+    summary: 'Saved theme mode, optional web chat widget & form convenience',
+    description: 'Enables enhanced features: theme preferences, language settings, optional AI web chat widget, form auto-fill, and media embeds.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / DPDP Act 2023 §6',
     retention: '30 days',
@@ -147,20 +130,11 @@ const CookieConsentBanner = () => {
     }
     return false;
   });
+  const [gpcActive] = useState(() => (typeof window !== 'undefined' ? isGpcActive() : false));
   const [expandedCat, setExpandedCat] = useState(null);
   const [preferences, setPreferences] = useState(() => {
-    try {
-      if (typeof window !== 'undefined') {
-        const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
-        if (saved) {
-          const p = JSON.parse(saved);
-          if (p.preferences) return { ...ESSENTIAL_PREFS, ...p.preferences, necessary: true };
-        }
-      }
-    } catch {
-      /* ignore */
-    }
-    return { ...ESSENTIAL_PREFS };
+    if (typeof window === 'undefined') return { ...ESSENTIAL_PREFS };
+    return resolveEffectiveConsent().preferences;
   });
 
   useEffect(() => {
@@ -177,6 +151,7 @@ const CookieConsentBanner = () => {
       timer = setTimeout(() => setVisible(true), 900);
     }
     const handleOpen = () => {
+      setPreferences(resolveEffectiveConsent().preferences);
       setHasInlineEdits(false);
       setInspectedCatKey(null);
       setVisible(true);
@@ -188,6 +163,18 @@ const CookieConsentBanner = () => {
       window.removeEventListener('open-cookie-banner', handleOpen);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const isBannerOpen = Boolean(visible || showPreferences);
+    document.body.classList.toggle('has-cookie-banner-open', isBannerOpen);
+    window.dispatchEvent(
+      new CustomEvent('cookie-consent-ui-state', { detail: { open: isBannerOpen } })
+    );
+    return () => {
+      document.body.classList.remove('has-cookie-banner-open');
+    };
+  }, [visible, showPreferences]);
 
   useEffect(() => {
     if (!showPreferences || typeof window === 'undefined') return undefined;
@@ -210,14 +197,27 @@ const CookieConsentBanner = () => {
           sessionReplay: status === 'all',
           marketing: status === 'all',
         };
+    const currentGpc = isGpcActive();
+    const gpcOverride = Boolean(currentGpc && hasAnyOptionalConsent(finalPrefs));
     setPreferences(finalPrefs);
     setHasInlineEdits(false);
     try {
       localStorage.setItem(
         COOKIE_CONSENT_KEY,
-        JSON.stringify({ status, preferences: finalPrefs, timestamp: new Date().toISOString(), version: '2.0' })
+        JSON.stringify({
+          status,
+          preferences: finalPrefs,
+          gpcActiveAtSave: currentGpc,
+          gpcOverride,
+          timestamp: new Date().toISOString(),
+          version: '2.1',
+        })
       );
-      window.dispatchEvent(new CustomEvent('cookie-consent-updated', { detail: { preferences: finalPrefs, status } }));
+      window.dispatchEvent(
+        new CustomEvent('cookie-consent-updated', {
+          detail: { preferences: finalPrefs, status, gpcActive: currentGpc, gpcOverride },
+        })
+      );
     } catch {
       /* ignore */
     }
@@ -351,7 +351,7 @@ const CookieConsentBanner = () => {
                   <div className="cookie-title-stack">
                     <h3 className="cookie-heading">Your privacy choices</h3>
                     <span className="cookie-compliance-meta" aria-label="Compliance frameworks">
-                      GDPR · DPDP 2023 · CCPA
+                      {gpcActive ? 'GDPR · DPDP 2023 · CCPA · GPC ACTIVE' : 'GDPR · DPDP 2023 · CCPA'}
                     </span>
                   </div>
                 </div>
@@ -415,6 +415,8 @@ const CookieConsentBanner = () => {
                       {inspectedCategory.alwaysOn ? 'Required' : preferences[inspectedCategory.key] ? 'Enabled' : 'Blocked'})
                     </span>
                   </>
+                ) : gpcActive ? (
+                  <span>Global Privacy Control (GPC) signal detected — optional tracking categories are blocked by default.</span>
                 ) : (
                   <span>Click any pill above to allow or block tracking categories live before saving.</span>
                 )}
@@ -510,7 +512,11 @@ const CookieConsentBanner = () => {
                   </span>
                   <div className="cookie-title-stack">
                     <h3 className="cookie-modal-title">Cookie &amp; Privacy Studio</h3>
-                    <span className="cookie-compliance-meta">GDPR Art.6 &amp; 7 · DPDP Act 2023 §6 · CCPA §1798.120</span>
+                    <span className="cookie-compliance-meta">
+                      {gpcActive
+                        ? 'GDPR Art.6 & 7 · DPDP Act 2023 §6 · CCPA §1798.120 · GPC ACTIVE'
+                        : 'GDPR Art.6 & 7 · DPDP Act 2023 §6 · CCPA §1798.120'}
+                    </span>
                   </div>
                 </div>
                 <button

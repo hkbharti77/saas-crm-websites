@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, X, ChevronDown } from 'lucide-react';
 import SEOHead from '../components/SeoHead';
@@ -9,7 +9,11 @@ import {
   formatPlanYearlyTotals,
 } from '../config/pricingConfig';
 import { planProductSchema, pricingFaqSchema, faqsForPlan } from '../utils/pricingSchemas';
-import { trackPricingPlanClick } from '../utils/analytics';
+import { trackPageNotFound, trackPricingPlanClick } from '../utils/analytics';
+import {
+  SAAS_TRIAL_INQUIRY_TYPE,
+  buildPlanModalDetail,
+} from '../config/contactInquiryConfig';
 import '../components/Pricing.css';
 import './PricingPages.css';
 
@@ -36,6 +40,16 @@ export default function PlanDetailPage() {
   const { planId } = useParams();
   const plan = PRICING_CONFIG.plans.find((p) => p.plan === planId);
   const [openFaq, setOpenFaq] = useState(0);
+  const trackedInvalidRef = useRef(null);
+
+  useEffect(() => {
+    if (plan || trackedInvalidRef.current === planId) return;
+    trackedInvalidRef.current = planId;
+    trackPageNotFound({
+      requested_path: `/pricing/${planId || ''}`,
+      source: 'invalid_plan',
+    });
+  }, [plan, planId]);
 
   if (!plan) return <Navigate to="/pricing" replace />;
 
@@ -53,11 +67,19 @@ export default function PlanDetailPage() {
   const flatFeatures = plan.features.flatMap((group) => group.items);
 
   function handleCta() {
-    trackPricingPlanClick(plan.name);
-    const prefill = plan.isContactUs
-      ? `I'm interested in the Enterprise plan.`
-      : `I'm interested in the ${plan.name} plan.`;
-    window.dispatchEvent(new CustomEvent('open-demo-modal', { detail: { prefill } }));
+    trackPricingPlanClick(plan.name, {
+      plan_name: plan.name,
+      billing_cycle: 'monthly',
+      source: 'plan_detail_page',
+    });
+    window.dispatchEvent(
+      new CustomEvent('open-demo-modal', {
+        detail: buildPlanModalDetail(plan, {
+          billingCycle: 'monthly',
+          source: `plan_detail_${plan.plan}`,
+        }),
+      })
+    );
   }
 
   return (
@@ -183,11 +205,22 @@ export default function PlanDetailPage() {
                     </div>
                     <button
                       className="pcard-cta pcard-cta--outline plan-addon-btn"
-                      onClick={() =>
+                      onClick={() => {
+                        trackPricingPlanClick(addon.name, {
+                          plan_name: addon.name,
+                          billing_cycle: 'monthly',
+                          source: 'plan_detail_addon',
+                        });
                         window.dispatchEvent(new CustomEvent('open-demo-modal', {
-                          detail: { prefill: `I'm interested in the ${addon.name} with the ${plan.name} plan.` },
-                        }))
-                      }
+                          detail: {
+                            inquiryType: SAAS_TRIAL_INQUIRY_TYPE,
+                            planName: addon.name,
+                            billingCycle: 'monthly',
+                            prefill: `I'm interested in the ${addon.name} with the ${plan.name} plan.`,
+                            source: 'plan_detail_addon',
+                          },
+                        }));
+                      }}
                     >
                       {addon.cta}
                     </button>

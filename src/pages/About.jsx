@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { trackEmailClick, trackTelegramClick } from '../utils/analytics';
 import { 
   ArrowRight, 
   Code2, 
@@ -191,7 +192,7 @@ export default function About() {
                 <div className="about-contact-callout">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                     <Mail size={17} color="var(--primary-color)" />
-                    <span>Direct: <a href="mailto:contact@gyanvaniai.com">contact@gyanvaniai.com</a></span>
+                    <span>Direct: <a href="mailto:contact@gyanvaniai.com" onClick={() => trackEmailClick('about_intro')}>contact@gyanvaniai.com</a></span>
                   </div>
                   <span>·</span>
                   <Link to="/#contact">Book a free consultation →</Link>
@@ -333,7 +334,7 @@ export default function About() {
                   </li>
                   <li className="about-facts-item">
                     <span className="fact-label">Direct Email</span>
-                    <a href="mailto:contact@gyanvaniai.com" className="fact-link">contact@gyanvaniai.com</a>
+                    <a href="mailto:contact@gyanvaniai.com" onClick={() => trackEmailClick('about_facts')} className="fact-link">contact@gyanvaniai.com</a>
                   </li>
                   <li className="about-facts-item">
                     <span className="fact-label">Direct Line</span>
@@ -341,7 +342,7 @@ export default function About() {
                   </li>
                   <li className="about-facts-item">
                     <span className="fact-label">Telegram AI Bot</span>
-                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" className="fact-link">
+                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackTelegramClick('about_facts')} className="fact-link">
                       <span>{CANONICAL_TELEGRAM_BOT_TAG} ↗</span>
                     </a>
                   </li>
@@ -383,7 +384,7 @@ export default function About() {
                       <span>LinkedIn</span>
                       <ExternalLink size={14} />
                     </a>
-                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" className="about-action-btn">
+                    <a href={buildTelegramUrl()} target="_blank" rel="noopener noreferrer" onClick={() => trackTelegramClick('about_actions')} className="about-action-btn">
                       <span>Telegram Bot</span>
                       <ExternalLink size={14} />
                     </a>

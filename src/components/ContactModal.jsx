@@ -1,11 +1,17 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, CheckCircle2, Send, ChevronDown, Check, XCircle } from 'lucide-react';
+import { X, CheckCircle2, Send, ChevronDown, Check, XCircle, AlertCircle } from 'lucide-react';
 import 'react-phone-number-input/style.css';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
-import { trackContactFormSubmit, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
-import { API_BASE_URL } from '../config/apiConfig';
+import { trackContactFormSubmit, trackEmailClick, trackTelegramClick, trackWhatsAppClick } from '../utils/analytics';
+import { buildContactLeadPayload, submitContactLead } from '../services/contactService';
 import { CANONICAL_TELEGRAM_BOT_TAG, buildTelegramUrl, buildWhatsAppUrl } from '../config/entityIdentityConfig';
+import { INQUIRY_OPTIONS } from '../config/contactInquiryConfig';
+import {
+  CONTACT_ERROR_MESSAGES,
+  classifyContactError,
+  isConfirmedContactSuccess,
+} from '../utils/contactErrors';
 import TelegramIcon from './icons/TelegramIcon';
 import './ContactModal.css';
 
@@ -28,22 +34,14 @@ const WhatsAppIcon = ({ size = 16, color = "currentColor" }) => (
   </svg>
 );
 
-const INQUIRY_OPTIONS = [
-  'WhatsApp Coexistence & Multi-Agent CRM',
-  'Custom AI CRM Development',
-  'Autonomous AI Workflow Agents',
-  'WhatsApp Calling Agent (Voice AI)',
-  'Voice AI & Calling Bots',
-  'Omnichannel Support Architecture',
-  'Enterprise Consultation',
-  'General Inquiry'
-];
-
 export default function ContactModal({
   isOpen,
   onClose,
   prefillMessage = '',
   prefillInquiryType = '',
+  prefillSource = '',
+  prefillPlanName = '',
+  prefillBillingCycle = '',
 }) {
   const [phone, setPhone] = useState();
   const [values, setValues] = useState({
@@ -65,26 +63,51 @@ export default function ContactModal({
   const [ndaRequired, setNdaRequired] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState('');
+  const [submitError, setSubmitError] = useState(null);
+  const [serverFieldErrors, setServerFieldErrors] = useState({});
+  const isSubmittingRef = useRef(false);
+  const hasSucceededRef = useRef(false);
+  const modalCardRef = useRef(null);
+  const previousFocusRef = useRef(null);
+  const nameInputRef = useRef(null);
 
   const effectiveInquiryType = values.inquiryType ?? prefillInquiryType ?? '';
   const effectiveMessage = values.message ?? prefillMessage ?? '';
+  const isPlanContextActive =
+    Boolean(prefillPlanName) &&
+    (values.inquiryType === null || values.inquiryType === prefillInquiryType);
 
   useEffect(() => {
     if (isOpen) {
+      previousFocusRef.current = document.activeElement;
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      const raf = typeof window.requestAnimationFrame === 'function'
+        ? window.requestAnimationFrame(() => nameInputRef.current?.focus())
+        : null;
+      return () => {
+        document.body.style.overflow = '';
+        if (raf !== null && typeof window.cancelAnimationFrame === 'function') {
+          window.cancelAnimationFrame(raf);
+        }
+        const prev = previousFocusRef.current;
+        previousFocusRef.current = null;
+        if (prev && prev.isConnected && typeof prev.focus === 'function') {
+          prev.focus({ preventScroll: true });
+        }
+      };
     }
-
+    document.body.style.overflow = '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [isOpen]);
 
   const handleClose = useCallback(() => {
+    isSubmittingRef.current = false;
+    hasSucceededRef.current = false;
     setIsSuccess(false);
-    setSubmitError('');
+    setSubmitError(null);
+    setServerFieldErrors({});
     setPhone();
     setValues({ name: '', email: '', inquiryType: null, message: null });
     setTouched({ name: false, email: false, phone: false, inquiryType: false, message: false });
@@ -99,6 +122,24 @@ export default function ContactModal({
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         handleClose();
+        return;
+      }
+      if (e.key === 'Tab' && modalCardRef.current) {
+        const focusables = [
+          ...modalCardRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          ),
+        ].filter((el) => el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !modalCardRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !modalCardRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -108,6 +149,14 @@ export default function ContactModal({
   const handleChange = (e) => {
     const { name, value } = e.target;
     setValues(prev => ({ ...prev, [name]: value }));
+    if (serverFieldErrors[name]) {
+      setServerFieldErrors(prev => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (submitError) setSubmitError(null);
   };
 
   const handleBlur = (e) => {
@@ -116,7 +165,7 @@ export default function ContactModal({
   };
 
   const getErrors = () => {
-    const newErrors = {};
+    const newErrors = { ...serverFieldErrors };
     if (touched.name && (values.name.trim().length < 2 || values.name.length > 66)) {
       newErrors.name = 'Name must be between 2 and 66 characters';
     }
@@ -139,6 +188,9 @@ export default function ContactModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmittingRef.current || hasSucceededRef.current || isSuccess) {
+      return;
+    }
 
     setTouched({
       name: true,
@@ -148,11 +200,14 @@ export default function ContactModal({
       message: true
     });
 
+    setSubmitError(null);
+    setServerFieldErrors({});
+
     if (!consentGiven) {
       setConsentError(true);
-      return;
+    } else {
+      setConsentError(false);
     }
-    setConsentError(false);
 
     const submitErrors = {};
     if (values.name.trim().length < 2 || values.name.length > 66) {
@@ -171,48 +226,87 @@ export default function ContactModal({
       submitErrors.message = 'Message must be between 5 and 1000 characters';
     }
 
-    if (Object.keys(submitErrors).length > 0) {
+    if (Object.keys(submitErrors).length > 0 || !consentGiven) {
+      setSubmitError({
+        kind: 'validation',
+        message: CONTACT_ERROR_MESSAGES.validation,
+        showDirectFallback: false,
+      });
       return;
     }
 
-    setSubmitError('');
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setSubmitError(classifyContactError({ isOffline: true }));
+      return;
+    }
+
+    const cycleSuffix =
+      isPlanContextActive && prefillBillingCycle && prefillBillingCycle !== 'custom'
+        ? ` (${prefillBillingCycle})`
+        : '';
+    const subjectLine = isPlanContextActive
+      ? `[${effectiveInquiryType || 'General'}] ${prefillPlanName} Plan${cycleSuffix}`
+      : `[${effectiveInquiryType || 'General'}] Website Inquiry`;
+
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     try {
-      const cmsApiBase = API_BASE_URL;
-      const payload = {
-        name: values.name.trim(),
-        email: values.email.trim(),
+      const leadSource = prefillSource || 'website_connect_modal';
+      const payload = buildContactLeadPayload({
+        name: values.name,
+        email: values.email,
         phone: phone || '',
-        subject: `[${effectiveInquiryType || 'General'}] Website Inquiry`,
-        message: effectiveMessage.trim(),
+        subject: subjectLine,
+        message: effectiveMessage,
         channel: 'crm',
-        source: 'website_connect_modal',
+        source: leadSource,
         consent: consentGiven,
         consentVersion: 'DPDP-2023-v1',
-        ndaRequired: ndaRequired,
-        _hp_company: honeypot,
-      };
-
-      const response = await fetch(`${cmsApiBase}/api/public/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify(payload),
+        ndaRequired,
+        honeypot,
+        inquiryType: effectiveInquiryType || 'General Inquiry',
+        planName: isPlanContextActive ? prefillPlanName : '',
+        billingCycle: isPlanContextActive ? prefillBillingCycle : '',
       });
 
-      const data = await response.json();
-      if (response.ok) {
+      const response = await submitContactLead(payload);
+
+      const data = await response.json().catch(() => null);
+      if (isConfirmedContactSuccess(response, data)) {
+        hasSucceededRef.current = true;
         setIsSuccess(true);
-        trackContactFormSubmit();
+        setSubmitError(null);
+        setServerFieldErrors({});
+        trackContactFormSubmit({
+          form_name: 'contact_modal',
+          source: prefillSource || 'website_connect_modal',
+          inquiry_type: effectiveInquiryType || 'General Inquiry',
+          ...(isPlanContextActive ? { plan_name: prefillPlanName } : {}),
+          ...(isPlanContextActive && prefillBillingCycle && prefillBillingCycle !== 'custom'
+            ? { billing_cycle: prefillBillingCycle }
+            : {}),
+        });
       } else {
-        setSubmitError(data.error || 'Oops! There was a problem submitting your request. Please try again.');
+        const classified = classifyContactError({ response, data });
+        if (classified.field === 'consent') {
+          setConsentError(true);
+        } else if (classified.field) {
+          const fieldLabels = {
+            name: 'Name must be between 2 and 66 characters',
+            email: 'Please provide a valid work email',
+            phone: 'Please enter a valid phone number',
+            message: 'Message must be between 5 and 1000 characters',
+          };
+          if (fieldLabels[classified.field]) {
+            setServerFieldErrors({ [classified.field]: fieldLabels[classified.field] });
+          }
+        }
+        setSubmitError(classified);
       }
-    } catch (err) {
-      console.error('Contact modal submission error:', err);
-      setSubmitError(err?.message ? `Network error: ${err.message}. Please try again shortly.` : 'Network error. Please try again.');
+    } catch {
+      setSubmitError(classifyContactError({ response: null }));
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -229,7 +323,7 @@ export default function ContactModal({
       aria-modal="true"
       aria-labelledby="connect-modal-title"
     >
-      <div className="enterprise-modal-card">
+      <div className="enterprise-modal-card" ref={modalCardRef}>
         {/* Close Button */}
         <button
           className="enterprise-modal-close"
@@ -241,13 +335,13 @@ export default function ContactModal({
         </button>
 
         {isSuccess ? (
-          <div className="enterprise-modal-success">
+          <div className="enterprise-modal-success" role="status" aria-live="polite">
             <div className="enterprise-success-icon-badge">
               <CheckCircle2 size={32} />
             </div>
-            <h3 className="enterprise-success-title">Request Received!</h3>
+            <h3 className="enterprise-success-title">{CONTACT_ERROR_MESSAGES.success}</h3>
             <p className="enterprise-success-desc">
-              Thank you for reaching out. A dedicated solution architect from Gyan VaniAi will review your requirements and connect with you shortly.
+              A dedicated solution architect from Gyan VaniAi will review your requirements and connect with you shortly.
             </p>
             <button
               type="button"
@@ -301,6 +395,7 @@ export default function ContactModal({
                     {touched.name && errors.name && <XCircle size={12} color="#ef4444" />}
                   </label>
                   <input
+                    ref={nameInputRef}
                     id="connect-name"
                     type="text"
                     name="name"
@@ -310,10 +405,12 @@ export default function ContactModal({
                     className={`enterprise-input ${errors.name ? 'field-error' : ''}`}
                     placeholder="John Doe"
                     maxLength={66}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'connect-name-error' : undefined}
                     required
                   />
                   {errors.name && (
-                    <span className="enterprise-field-error-msg">{errors.name}</span>
+                    <span id="connect-name-error" className="enterprise-field-error-msg" role="alert">{errors.name}</span>
                   )}
                 </div>
 
@@ -336,10 +433,12 @@ export default function ContactModal({
                     className={`enterprise-input ${errors.email ? 'field-error' : ''}`}
                     placeholder="john@example.com"
                     maxLength={266}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'connect-email-error' : undefined}
                     required
                   />
                   {errors.email && (
-                    <span className="enterprise-field-error-msg">{errors.email}</span>
+                    <span id="connect-email-error" className="enterprise-field-error-msg" role="alert">{errors.email}</span>
                   )}
                 </div>
 
@@ -361,14 +460,24 @@ export default function ContactModal({
                     onChange={(val) => {
                       setPhone(val);
                       setTouched(prev => ({ ...prev, phone: true }));
+                      if (serverFieldErrors.phone) {
+                        setServerFieldErrors(prev => {
+                          const next = { ...prev };
+                          delete next.phone;
+                          return next;
+                        });
+                      }
+                      if (submitError) setSubmitError(null);
                     }}
                     onBlur={() => setTouched(prev => ({ ...prev, phone: true }))}
                     name="phone"
                     className={errors.phone ? 'field-error' : ''}
                     placeholder="Enter phone number"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'connect-phone-error' : undefined}
                   />
                   {errors.phone && (
-                    <span className="enterprise-field-error-msg">{errors.phone}</span>
+                    <span id="connect-phone-error" className="enterprise-field-error-msg" role="alert">{errors.phone}</span>
                   )}
                 </div>
 
@@ -389,6 +498,8 @@ export default function ContactModal({
                       onChange={handleChange}
                       onBlur={handleBlur}
                       className={`enterprise-select ${!effectiveInquiryType ? 'is-placeholder' : ''} ${errors.inquiryType ? 'field-error' : ''}`}
+                      aria-invalid={Boolean(errors.inquiryType)}
+                      aria-describedby={errors.inquiryType ? 'connect-inquiry-error' : undefined}
                       required
                     >
                       <option value="" disabled>Select inquiry type</option>
@@ -399,7 +510,7 @@ export default function ContactModal({
                     <ChevronDown size={14} className="enterprise-select-chevron" />
                   </div>
                   {errors.inquiryType && (
-                    <span className="enterprise-field-error-msg">{errors.inquiryType}</span>
+                    <span id="connect-inquiry-error" className="enterprise-field-error-msg" role="alert">{errors.inquiryType}</span>
                   )}
                 </div>
 
@@ -423,6 +534,8 @@ export default function ContactModal({
                       rows="2"
                       placeholder="Write your message here..."
                       maxLength={1000}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'connect-message-error' : undefined}
                       required
                     />
                     <span className="enterprise-char-count">
@@ -430,7 +543,7 @@ export default function ContactModal({
                     </span>
                   </div>
                   {errors.message && (
-                    <span className="enterprise-field-error-msg">{errors.message}</span>
+                    <span id="connect-message-error" className="enterprise-field-error-msg" role="alert">{errors.message}</span>
                   )}
                 </div>
               </div>
@@ -460,6 +573,7 @@ export default function ContactModal({
                     onChange={(e) => {
                       setConsentGiven(e.target.checked);
                       if (e.target.checked) setConsentError(false);
+                      if (submitError?.kind === 'validation') setSubmitError(null);
                     }}
                     required
                   />
@@ -485,18 +599,31 @@ export default function ContactModal({
               )}
 
               {submitError && (
-                <div
-                  className="enterprise-field-error-msg"
-                  role="alert"
-                  style={{
-                    marginTop: '0.65rem',
-                    padding: '0.6rem 0.85rem',
-                    borderRadius: '8px',
-                    background: 'rgba(239, 68, 68, 0.1)',
-                    border: '1px solid rgba(239, 68, 68, 0.3)',
-                  }}
-                >
-                  {submitError}
+                <div className="enterprise-inline-error" role="alert" aria-live="assertive">
+                  <span className="enterprise-inline-error-row">
+                    <AlertCircle size={15} style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
+                    <span>{submitError.message}</span>
+                  </span>
+                  {submitError.showDirectFallback && (
+                    <span className="enterprise-inline-error-fallbacks">
+                      <a
+                        href={buildWhatsAppUrl('Hi Gyan VaniAi, I tried submitting an enquiry on your website and would like to connect.')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="enterprise-terms-link"
+                        onClick={() => trackWhatsAppClick('contact_modal_error')}
+                      >
+                        Chat on WhatsApp
+                      </a>
+                      <a
+                        href="mailto:contact@gyanvaniai.com?subject=Website%20Enquiry"
+                        className="enterprise-terms-link"
+                        onClick={() => trackEmailClick('contact_modal_error')}
+                      >
+                        Email contact@gyanvaniai.com
+                      </a>
+                    </span>
+                  )}
                 </div>
               )}
 

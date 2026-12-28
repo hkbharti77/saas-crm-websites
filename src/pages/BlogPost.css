@@ -693,7 +693,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -709,7 +709,7 @@
 }
 
 .toc-progress-pill {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--primary-color);
   background: color-mix(in srgb, var(--primary-color) 12%, transparent);
@@ -727,7 +727,7 @@
 
 .toc-cta-eyebrow {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;

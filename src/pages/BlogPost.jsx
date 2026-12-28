@@ -9,6 +9,8 @@ import {
   trackBlogShare,
   trackBlogRelated,
 } from '../utils/blogAnalytics';
+import { trackPageNotFound } from '../utils/analytics';
+import { formatBlogPostTitle, notifyRouteMetaReady } from '../utils/routeSeoMeta';
 import { recordRecentView, recordReadingProgress } from '../utils/personalizationEngine';
 import SeoHead from '../components/SeoHead';
 import {
@@ -177,6 +179,9 @@ export default function BlogPost() {
   const { id } = useParams();
   const [post, setPost] = useState(() => STATIC_BLOG_FALLBACKS[id] || null);
   const [loading, setLoading] = useState(!STATIC_BLOG_FALLBACKS[id]);
+  const [fetchStatus, setFetchStatus] = useState(() => (STATIC_BLOG_FALLBACKS[id] ? 'loaded' : 'loading'));
+  const [errorKind, setErrorKind] = useState(null); // null | 'timeout' | 'server' | 'network'
+  const [retryCount, setRetryCount] = useState(0);
   const [readProgress, setReadProgress] = useState(0);
   const [activeHeadingId, setActiveHeadingId] = useState('');
   const [prevPost, setPrevPost] = useState(null);
@@ -184,22 +189,46 @@ export default function BlogPost() {
   const [copyNotification, setCopyNotification] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
   const scrollMilestonesRef = useRef(new Set());
+  const trackedNotFoundSlugRef = useRef(null);
   const contentRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const fallbackPost = STATIC_BLOG_FALLBACKS[id] || null;
+    scrollMilestonesRef.current = new Set();
+    trackedNotFoundSlugRef.current = null;
 
     async function fetchPost() {
+      setErrorKind(null);
+      if (fallbackPost) {
+        setPost(fallbackPost);
+        setFetchStatus('loaded');
+        setLoading(false);
+      } else {
+        setPost(null);
+        setFetchStatus('loading');
+        setLoading(true);
+      }
+
       try {
         const cmsApiBase = API_BASE_URL;
         const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
         const previewToken = searchParams ? searchParams.get('preview') : null;
         const previewQuery = previewToken ? `?preview=${encodeURIComponent(previewToken)}` : '';
 
-        const res = await fetch(`${cmsApiBase}/api/public/posts/${encodeURIComponent(id)}?channel=all${previewQuery ? `&${previewQuery.replace(/^\?/, '')}` : ''}`);
+        const res = await fetch(`${cmsApiBase}/api/public/posts/${encodeURIComponent(id)}?channel=all${previewQuery ? `&${previewQuery.replace(/^\?/, '')}` : ''}`, {
+          signal: controller.signal,
+        });
+        if (!active) return;
+
         if (res.ok) {
-          const data = await res.json();
-          if (data.post) {
+          const data = await res.json().catch(() => null);
+          if (!active) return;
+
+          if (data?.post) {
             const rawImg = typeof data.post.featuredImage === 'string'
               ? data.post.featuredImage
               : (data.post.featuredImage?.url || data.post.imageUrl || data.post.coverImage || '');
@@ -211,30 +240,121 @@ export default function BlogPost() {
             setPost(normalizedPost);
             if (data.post.prevPost) setPrevPost(data.post.prevPost);
             if (data.post.nextPost) setNextPost(data.post.nextPost);
+            setFetchStatus('loaded');
             setLoading(false);
+            notifyRouteMetaReady({
+              pathname: `/blog/${id}`,
+              title: formatBlogPostTitle(normalizedPost) || 'Gyan VaniAi Blog',
+              status: 'ok',
+            });
             return;
           }
+
+          if (fallbackPost) {
+            setPost(fallbackPost);
+            setFetchStatus('loaded');
+            notifyRouteMetaReady({
+              pathname: `/blog/${id}`,
+              title: formatBlogPostTitle(fallbackPost) || 'Gyan VaniAi Blog',
+              status: 'ok',
+            });
+          } else if (data !== null && typeof data === 'object' && Object.prototype.hasOwnProperty.call(data, 'post') && !data.post) {
+            setPost(null);
+            setFetchStatus('not_found');
+            notifyRouteMetaReady({
+              pathname: `/blog/${id}`,
+              title: 'Article Not Found | Gyan VaniAi Blog',
+              status: 'not_found',
+            });
+          } else {
+            // Malformed or empty 200 payload (e.g., proxy/CMS outage) — do NOT emit 404
+            setPost(null);
+            setErrorKind('server');
+            setFetchStatus('error');
+            notifyRouteMetaReady({
+              pathname: `/blog/${id}`,
+              title: 'Temporarily Unavailable | Gyan VaniAi Blog',
+              status: 'error',
+            });
+          }
+          setLoading(false);
+          return;
         }
 
-        if (STATIC_BLOG_FALLBACKS[id]) {
-          setPost(STATIC_BLOG_FALLBACKS[id]);
+        // Authoritative missing article (HTTP 404 or 410)
+        if (res.status === 404 || res.status === 410) {
+          if (fallbackPost) {
+            setPost(fallbackPost);
+            setFetchStatus('loaded');
+          } else {
+            setPost(null);
+            setFetchStatus('not_found');
+            notifyRouteMetaReady({
+              pathname: `/blog/${id}`,
+              title: 'Article Not Found | Gyan VaniAi Blog',
+              status: 'not_found',
+            });
+          }
+          setLoading(false);
+          return;
+        }
+
+        // Temporary server/CMS errors (5xx, 429, etc.): do NOT treat as 404
+        if (fallbackPost) {
+          setPost(fallbackPost);
+          setFetchStatus('loaded');
         } else {
           setPost(null);
+          setErrorKind('server');
+          setFetchStatus('error');
+          notifyRouteMetaReady({
+            pathname: `/blog/${id}`,
+            title: 'Temporarily Unavailable | Gyan VaniAi Blog',
+            status: 'error',
+          });
         }
       } catch (error) {
+        if (!active) return;
+        const isTimeout = error?.name === 'AbortError' || controller.signal.aborted;
         console.warn('Backend API notice: falling back to static post data:', error);
-        if (STATIC_BLOG_FALLBACKS[id]) {
-          setPost(STATIC_BLOG_FALLBACKS[id]);
+        if (fallbackPost) {
+          setPost(fallbackPost);
+          setFetchStatus('loaded');
         } else {
           setPost(null);
+          setErrorKind(isTimeout ? 'timeout' : 'network');
+          setFetchStatus('error');
+          notifyRouteMetaReady({
+            pathname: `/blog/${id}`,
+            title: isTimeout ? 'Request Timed Out | Gyan VaniAi Blog' : 'Temporarily Unavailable | Gyan VaniAi Blog',
+            status: 'error',
+          });
         }
       } finally {
-        setLoading(false);
+        clearTimeout(timeoutId);
+        if (active) {
+          setLoading(false);
+        }
       }
     }
 
     fetchPost();
-  }, [id]);
+    return () => {
+      active = false;
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [id, retryCount]);
+
+  useEffect(() => {
+    if (fetchStatus !== 'not_found' || loading || post) return;
+    if (trackedNotFoundSlugRef.current === id) return;
+    trackedNotFoundSlugRef.current = id;
+    trackPageNotFound({
+      requested_path: `/blog/${id}`,
+      source: 'blog_missing',
+    });
+  }, [fetchStatus, loading, post, id]);
 
   useEffect(() => {
     if (post && post.status === 'published') {
@@ -428,10 +548,63 @@ export default function BlogPost() {
     );
   }
 
+  if (!post && fetchStatus === 'error') {
+    const errorHeading =
+      errorKind === 'timeout'
+        ? 'Article request timed out'
+        : errorKind === 'network'
+          ? 'Network connection issue'
+          : 'Article temporarily unavailable';
+    const errorDetail =
+      errorKind === 'timeout'
+        ? 'Our content service took too long to respond. Please retry in a moment.'
+        : errorKind === 'network'
+          ? 'We could not connect to our content service. Please check your connection and try again.'
+          : 'Our content service returned a temporary server error. Please retry shortly or browse our latest guides.';
+    return (
+      <>
+        <SeoHead
+          title={errorKind === 'timeout' ? 'Request Timed Out | Gyan VaniAi Blog' : 'Temporarily Unavailable | Gyan VaniAi Blog'}
+          description="We could not load this article right now. Please try again shortly."
+          noindex={true}
+        />
+        <div className="min-h-[65vh] flex flex-col items-center justify-center p-6 text-center max-w-xl mx-auto my-12">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
+            {errorHeading}
+          </h1>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+            {errorDetail}
+          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => setRetryCount((c) => c + 1)}
+              className="w-full sm:w-auto px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm transition-all shadow-sm"
+            >
+              Try Again
+            </button>
+            <Link
+              to="/blog"
+              className="w-full sm:w-auto px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold rounded-xl text-sm transition-colors"
+            >
+              Explore GyanVaniAi Articles
+            </Link>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   if (!post) {
     const portfolioUrl = `https://hkbharti77.website/#blog?article=${encodeURIComponent(id)}`;
     return (
-      <div className="min-h-[65vh] flex flex-col items-center justify-center p-6 text-center max-w-xl mx-auto my-12">
+      <>
+        <SeoHead
+          title="Article Not Found | Gyan VaniAi Blog"
+          description="This article could not be found on Gyan VaniAi."
+          noindex={true}
+        />
+        <div className="min-h-[65vh] flex flex-col items-center justify-center p-6 text-center max-w-xl mx-auto my-12">
         <div className="w-16 h-16 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sky-600 dark:text-sky-400 mb-5 shadow-xs">
           <Globe size={30} />
         </div>
@@ -457,6 +630,7 @@ export default function BlogPost() {
           </Link>
         </div>
       </div>
+      </>
     );
   }
 

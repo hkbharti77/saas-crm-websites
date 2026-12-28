@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, Folder } from 'lucide-react';
 import { slugify } from '../utils/slugify';
 import SeoHead from '../components/SeoHead';
 import NotFound from './NotFound';
+import { notifyRouteMetaReady } from '../utils/routeSeoMeta';
 import { API_BASE_URL } from '../config/apiConfig';
 import './Blog.css';
 
@@ -12,13 +13,15 @@ export default function CategoryPage() {
   const [category, setCategory] = useState(null);
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const [fetchStatus, setFetchStatus] = useState('loading');
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
 
     async function fetchCategoryAndPosts() {
       setLoading(true);
+      setFetchStatus('loading');
       try {
         const cmsApiBase = API_BASE_URL;
 
@@ -27,12 +30,25 @@ export default function CategoryPage() {
           fetch(`${cmsApiBase}/api/public/categories`),
           fetch(`${cmsApiBase}/api/public/posts?category=${encodeURIComponent(slug)}&limit=50`),
         ]);
+        if (!active) return;
+
+        // Do not emit 404 when CMS backend is temporarily unreachable or failing (5xx/429)
+        if (!catRes.ok && catRes.status !== 404 && !postsRes.ok && postsRes.status !== 404) {
+          setFetchStatus('error');
+          notifyRouteMetaReady({
+            pathname: `/category/${slug}`,
+            title: 'Category Temporarily Unavailable | GyanVaniAi Blog',
+            status: 'error',
+          });
+          return;
+        }
 
         let resolvedName = slug;
         let resolvedCategory = null;
 
         if (catRes.ok) {
           const catData = await catRes.json();
+          if (!active) return;
           const found = (catData.categories || []).find(
             (c) => slugify(c.name) === slug || c.name.toLowerCase() === slug.toLowerCase()
           );
@@ -45,34 +61,69 @@ export default function CategoryPage() {
         let categoryPosts = [];
         if (postsRes.ok) {
           const postsData = await postsRes.json();
+          if (!active) return;
           categoryPosts = postsData.posts || [];
         }
 
         // If no posts found directly with slug, retry with resolved full name
         if (categoryPosts.length === 0 && resolvedName !== slug) {
           const retryRes = await fetch(`${cmsApiBase}/api/public/posts?category=${encodeURIComponent(resolvedName)}&limit=50`);
+          if (!active) return;
           if (retryRes.ok) {
             const retryData = await retryRes.json();
+            if (!active) return;
             categoryPosts = retryData.posts || [];
           }
         }
 
         if (categoryPosts.length === 0 && !resolvedCategory) {
-          setNotFound(true);
+          if (catRes.ok && postsRes.ok) {
+            setFetchStatus('not_found');
+            notifyRouteMetaReady({
+              pathname: `/category/${slug}`,
+              title: 'Page Not Found | Gyan VaniAi',
+              status: 'not_found',
+            });
+          } else {
+            setFetchStatus('error');
+            notifyRouteMetaReady({
+              pathname: `/category/${slug}`,
+              title: 'Category Temporarily Unavailable | GyanVaniAi Blog',
+              status: 'error',
+            });
+          }
           return;
         }
 
-        setCategory(resolvedCategory || { name: resolvedName, slug });
+        const nextCategory = resolvedCategory || { name: resolvedName, slug };
+        setCategory(nextCategory);
         setBlogs(categoryPosts);
+        setFetchStatus('loaded');
+        notifyRouteMetaReady({
+          pathname: `/category/${slug}`,
+          title: `${nextCategory.name} Articles | GyanVaniAi Blog`,
+          status: 'ok',
+        });
       } catch (error) {
+        if (!active) return;
         console.error('Error fetching category page:', error);
-        setNotFound(true);
+        setFetchStatus('error');
+        notifyRouteMetaReady({
+          pathname: `/category/${slug}`,
+          title: 'Category Temporarily Unavailable | GyanVaniAi Blog',
+          status: 'error',
+        });
       } finally {
-        setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     }
 
     fetchCategoryAndPosts();
+    return () => {
+      active = false;
+    };
   }, [slug]);
 
   if (loading) {
@@ -88,7 +139,26 @@ export default function CategoryPage() {
     );
   }
 
-  if (notFound) return <NotFound />;
+  if (fetchStatus === 'error') {
+    return (
+      <div className="blog-container" style={{ textAlign: 'center', padding: '5rem 1.5rem' }}>
+        <SeoHead
+          title="Category Temporarily Unavailable | GyanVaniAi Blog"
+          description="We could not load this category right now. Please try again later."
+          noindex={true}
+        />
+        <h1>Category temporarily unavailable</h1>
+        <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem' }}>
+          Please try again shortly or browse all articles.
+        </p>
+        <Link to="/blog" className="blog-load-more-btn" style={{ marginTop: '1.5rem', display: 'inline-block' }}>
+          ← View All Articles
+        </Link>
+      </div>
+    );
+  }
+
+  if (fetchStatus === 'not_found') return <NotFound source="missing_category" />;
 
   const pageTitle = category ? `${category.name} Articles | GyanVaniAi Blog` : 'Category | GyanVaniAi Blog';
   const pageDesc = category?.description || `Browse all articles in the ${category?.name || slug} category on GyanVaniAi Blog.`;
