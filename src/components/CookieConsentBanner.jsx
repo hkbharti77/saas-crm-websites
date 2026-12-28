@@ -34,71 +34,80 @@ const COOKIE_CATEGORIES = [
     key: 'necessary',
     label: 'Strictly Necessary',
     shortLabel: 'Essential',
-    summary: 'Authentication tokens, CSRF guard & load balancing',
+    summary: 'Site security, login sessions, and live support chat',
     description:
-      'Required for core website functions: session management, security, load balancing, and fraud prevention. Cannot be disabled.',
+      'Keeps the website working safely and powers our live support chat. These cannot be turned off.',
     alwaysOn: true,
     legalBasis: 'Legitimate Interest — GDPR Art.6(1)(f)',
-    retention: 'Session / 24h',
+    retention: 'Session / 24h (chat saved until cleared)',
     icon: Lock,
-    examples: [{ name: 'gyanvani_session', purpose: 'Authentication session token', duration: '24h', provider: '1st Party' }],
+    examples: [
+      { name: 'gyanvani_session', purpose: 'Keeps your session active and secure', duration: '24h', provider: '1st Party' },
+      {
+        name: 'Support Chat Widget',
+        purpose: 'Saves your chat history so messages stay after reload',
+        duration: 'Until cleared',
+        provider: '1st Party',
+      },
+    ],
   },
   {
     key: 'functional',
     label: 'Functional',
     shortLabel: 'Functional',
-    summary: 'Saved theme mode, language settings & form convenience',
-    description: 'Enables enhanced features: theme preferences, language settings, form auto-fill, and media embeds. (Core Gyan VaniAi support chat stays available even if declined.)',
+    summary: 'Remembers your theme, language, and form settings',
+    description:
+      'Saves choices like dark/light mode, language, and form details. (Live support chat stays on under Strictly Necessary.)',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / DPDP Act 2023 §6',
     retention: '30 days',
     icon: Sparkles,
-    examples: [{ name: 'gyanvani_prefs', purpose: 'UI preferences & theme', duration: '30d', provider: '1st Party' }],
+    examples: [{ name: 'gyanvani_prefs', purpose: 'Remembers your theme and display settings', duration: '30d', provider: '1st Party' }],
   },
   {
     key: 'analytics',
     label: 'Analytics & Performance',
     shortLabel: 'Analytics',
-    summary: 'GA4 page telemetry, error monitoring & Core Web Vitals',
-    description: 'Helps us understand visitor behaviour: pages visited, time on site, error tracking, and A/B testing.',
+    summary: 'Shows which pages work best and helps fix errors',
+    description: 'Helps us understand which pages visitors use and how fast the site loads so we can improve it.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / CCPA §1798.120',
     retention: '90 days',
     icon: BarChart3,
     examples: [
-      { name: '_ga', purpose: 'Google Analytics visitor ID', duration: '2yr', provider: 'Google' },
-      { name: '_gid', purpose: 'GA session ID', duration: '24h', provider: 'Google' },
+      { name: '_ga', purpose: 'Counts visits and page views', duration: '2yr', provider: 'Google' },
+      { name: '_gid', purpose: 'Tracks activity during your current visit', duration: '24h', provider: 'Google' },
     ],
   },
   {
     key: 'sessionReplay',
     label: 'Session Replay & Heatmaps',
     shortLabel: 'Session Replay',
-    summary: 'Anonymised click & scroll diagnostics via Clarity',
+    summary: 'Shows clicks and scrolling to help improve design',
     description:
-      'Captures anonymised user interaction telemetry (mouse movements, clicks, scrolling) via Microsoft Clarity to identify interface friction and UX defects.',
+      'Records anonymous clicks and scrolling with Microsoft Clarity so we can find and fix confusing parts of the site.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) & ePrivacy Art.5(3) / DPDP Act 2023 §6',
     retention: '30 days',
     icon: Eye,
     examples: [
-      { name: '_clck', purpose: 'Microsoft Clarity user identifier', duration: '1yr', provider: 'Microsoft' },
-      { name: '_clsk', purpose: 'Microsoft Clarity session state', duration: '24h', provider: 'Microsoft' },
+      { name: '_clck', purpose: 'Identifies repeat visits anonymously', duration: '1yr', provider: 'Microsoft' },
+      { name: '_clsk', purpose: 'Groups actions from a single visit', duration: '24h', provider: 'Microsoft' },
     ],
   },
   {
     key: 'marketing',
     label: 'Marketing & Personalisation',
     shortLabel: 'Marketing',
-    summary: 'Campaign attribution & Meta conversion matching',
-    description: 'Delivers relevant ads and measures campaign performance. May share data with third-party ad networks.',
+    summary: 'Measures ads and campaign results',
+    description: 'Helps us see if our ads work and show more relevant offers. May share data with ad partners.',
     alwaysOn: false,
     legalBasis: 'Consent — GDPR Art.6(1)(a) / DPDP Act 2023 §6',
     retention: '365 days',
     icon: Megaphone,
     examples: [
-      { name: '_fbp', purpose: 'Meta Pixel — ad targeting', duration: '90d', provider: 'Meta' },
-      { name: 'fr', purpose: 'Facebook ad tracking', duration: '90d', provider: 'Meta' },
+      { name: '_fbp', purpose: 'Tracks ad performance', duration: '90d', provider: 'Meta' },
+      { name: 'fr', purpose: 'Shows more relevant ads', duration: '90d', provider: 'Meta' },
     ],
   },
 ];
@@ -577,7 +586,12 @@ const CookieConsentBanner = () => {
                             </span>
                             <h4>{cat.label}</h4>
                             <span className="cookie-cat-count">
-                              {cat.examples.length} {cat.examples.length === 1 ? 'cookie' : 'cookies'}
+                              {cat.examples.length}{' '}
+                              {cat.key === 'necessary'
+                                ? 'items'
+                                : cat.examples.length === 1
+                                  ? 'cookie'
+                                  : 'cookies'}
                             </span>
                             <ChevronDown
                               size={15}
@@ -615,7 +629,7 @@ const CookieConsentBanner = () => {
                             <table>
                               <thead>
                                 <tr>
-                                  <th>Cookie</th>
+                                  <th>{cat.key === 'necessary' ? 'Cookie / Storage' : 'Cookie'}</th>
                                   <th>Purpose</th>
                                   <th>Duration</th>
                                   <th>Provider</th>
